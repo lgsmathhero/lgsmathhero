@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LGS Kampı">
+<meta name="theme-color" content="#0F172A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>LGS Kampı</title>
+<meta name="claude:search" content="Bir 8. sınıf öğrencisinin LGS ve bursluluk sınavına hazırlanırken günlük görevlerini işaretlediği, deneme netlerini girdiği ve hata kartları tuttuğu oyunlaştırılmış çalışma takip uygulaması. İlk açılışta telefon kurulumu gibi adım adım sorularla kişisel program kurar. Renkli ders kartları, ilerleme halkaları ve konu haritası var.">
+<style>
+:root{--bg:#0F172A;--card:#1E293B;--card2:#273449;--tx:#F1F5F9;--mut:#94A3B8;--ok:#22C55E;--gold:#FACC15}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+header{padding:16px 16px 4px}
+h1{font-size:24px;margin:0}
+h2{font-size:18px;margin:18px 16px 8px}
+.mut{color:var(--mut);font-size:14px}
+.quote{margin:10px 16px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#7C3AED,#2563EB);font-weight:600;font-size:17px}
+.chips{display:flex;gap:8px;padding:0 16px;flex-wrap:wrap}
+.chip{background:var(--card);border-radius:14px;padding:8px 12px;font-size:14px}
+.chip b{font-size:20px;color:var(--gold)}
+.rings{display:flex;align-items:center;gap:16px;margin:12px 16px;background:var(--card);border-radius:20px;padding:14px}
+.rings .leg div{font-size:14px;margin:3px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.daynav{display:flex;justify-content:space-between;align-items:center;margin:10px 16px}
+.daynav button{background:var(--card);color:var(--tx);border:0;border-radius:12px;padding:8px 14px;font-size:18px}
+.task{display:flex;gap:12px;align-items:center;margin:8px 16px;padding:14px;border-radius:18px;background:var(--card);border-left:8px solid var(--c);position:relative}
+.task .ic{font-size:30px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb,var(--c) 25%,transparent)}
+.task .t{flex:1}.task .t div:first-child{font-weight:600}
+.task.done{opacity:.55}.task.done .t div:first-child{text-decoration:line-through}
+.task .chk{width:34px;height:34px;border-radius:50%;border:3px solid var(--c);display:flex;align-items:center;justify-content:center;font-size:20px}
+.task.done .chk{background:var(--c)}
+.btn{display:block;width:calc(100% - 32px);margin:10px 16px;padding:14px;border:0;border-radius:16px;font-size:17px;font-weight:700;color:#fff;background:#2563EB}
+.btn.help{background:#F97316}.btn.sec{background:var(--card2)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0B1222;border-top:1px solid #1f2a3d;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 0 10px;font-size:12px}
+nav button span{display:block;font-size:22px}
+nav button.on{color:var(--tx)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.sheet .in{background:var(--card);width:100%;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+label{display:block;margin:10px 0 4px;color:var(--mut);font-size:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0F172A;color:var(--tx);font-size:17px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));background:#16A34A;color:#fff;padding:14px;border-radius:16px;font-weight:700;text-align:center;transform:translateY(-150%);transition:.3s;z-index:10}
+.toast.on{transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 16px}
+.tile{border-radius:14px;padding:12px;font-size:14px;font-weight:600;min-height:64px;position:relative}
+.tile small{display:block;font-weight:400;opacity:.85;margin-top:4px}
+.card{background:var(--card);border-radius:18px;margin:8px 16px;padding:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid #334155;text-align:left;vertical-align:top}
+.big{font-size:44px;text-align:center}
+.xp{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));background:var(--card);border-radius:14px;padding:6px 10px;font-weight:700}
+.ob{position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#1e3a8a,#0F172A 60%);display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));z-index:20;overflow:auto}
+.ob .dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}.ob .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33}.ob .dots i.on{background:#fff;width:22px;border-radius:4px}
+.ob .em{font-size:72px;text-align:center;margin:10px 0}
+.ob h1{font-size:30px;text-align:center;margin:6px 0 8px}.ob p{text-align:center;color:#CBD5E1;font-size:17px;margin:0 0 18px}
+.ob .body{flex:1;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hello{font-size:64px;font-weight:800;text-align:center;margin-top:22vh;background:linear-gradient(90deg,#60A5FA,#F472B6,#FACC15,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fade .8s ease}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.opt{background:#ffffff14;border:2px solid #ffffff22;color:#fff;border-radius:18px;padding:14px 16px;font-size:17px;min-width:44%;text-align:center}
+.opt.on{background:#2563EB;border-color:#93C5FD}
+.opt small{display:block;color:#CBD5E1;font-size:13px;margin-top:2px}
+.ob .next{margin-top:18px;padding:16px;border:0;border-radius:18px;background:#fff;color:#0F172A;font-size:18px;font-weight:800}
+.ob .next:disabled{opacity:.35}
+.ob .back{background:none;border:0;color:#CBD5E1;font-size:16px;margin-top:10px}
+.ob input{font-size:20px;text-align:center;padding:16px;border-radius:16px}
+.arow{display:flex;align-items:center;gap:8px;margin:6px 0}.arow .opt{min-width:70px;padding:12px 8px}.arow input{flex:1;padding:10px;font-size:17px;text-align:center}.arow span{color:#CBD5E1}
+.orow{background:#ffffff14;border-radius:16px;padding:10px;margin:8px 0}.orow select,.orow input{padding:10px;font-size:16px}.orow .row{margin-top:6px}
+.sum{background:#ffffff14;border-radius:18px;padding:14px 16px;margin:6px 0;font-size:16px}
+@media (min-width:700px){
+#app{max-width:720px;margin:0 auto}
+nav{max-width:720px;margin:0 auto;border-radius:18px 18px 0 0;border:1px solid #1f2a3d;border-bottom:0}
+.sheet{align-items:center}
+.sheet .in{max-width:640px;margin:0 auto;border-radius:24px;max-height:85vh}
+.toast{max-width:560px;margin:0 auto}
+.ob>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="sheet" class="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sheetIn"></div></div>
+<script>
+const P = {"faz1_gunluk": [{"date": "2026-12-22", "weekday": "Salı", "week": 1, "type": "okul", "headline": "Okul + tenis günü", "total_minutes": 113, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Çarpanlar ve Katlar: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "konu+soru", "title": "Mevsimler ve İklim: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Türkçe", "kind": "konu+soru", "title": "Fiilimsiler: kısa tekrar + soru", "target": 10, "unit": "soru", "minutes": 15, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-23", "weekday": "Çarşamba", "week": 1, "type": "okul_kisa", "headline": "Okul + tenis + kondisyon günü (kısa plan)", "total_minutes": 98, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Üslü İfadeler: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Bir Kahraman Doğuyor: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "İnkılap", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-24", "weekday": "Perşembe", "week": 1, "type": "okul", "headline": "Okul + tenis günü", "total_minutes": 113, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Çarpanlar ve Katlar: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "konu+soru", "title": "Mevsimler ve İklim: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Türkçe", "kind": "konu+soru", "title": "Söz Gruplarında Anlam / Deyim-Atasözü: kısa tekrar + soru", "target": 10, "unit": "soru", "minutes": 15, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-25", "weekday": "Cuma", "week": 1, "type": "okul_kisa", "headline": "Okul + tenis + kondisyon günü (kısa plan)", "total_minutes": 98, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Üslü İfadeler: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Bir Kahraman Doğuyor: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "İnkılap", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-26", "weekday": "Cumartesi", "week": 1, "type": "deneme", "headline": "PROVA 1: 2020 LGS (tamamı 1. dönem konuları)", "total_minutes": 135, "tasks": [{"subject": "Türkçe", "kind": "deneme", "title": "2020 LGS Türkçe (20) + İnkılap (10): 45 dk", "target": 30, "unit": "soru", "minutes": 45, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "deneme", "title": "2020 LGS Matematik (20) + Fen (20): 80 dk", "target": 40, "unit": "soru", "minutes": 80, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "deneme_kaydi", "title": "Doğru/Yanlış/Boş gir, net hesapla", "target": 1, "unit": "kayıt", "minutes": 10, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-27", "weekday": "Pazar", "week": 1, "type": "analiz", "headline": "Prova analizi: yanlışları konuya bağla", "total_minutes": 135, "tasks": [{"subject": "Genel", "kind": "analiz", "title": "2020 provasındaki her yanlışı konusuyla işaretle", "target": 1, "unit": "kayıt", "minutes": 30, "color": "#64748B", "icon": "⭐"}, {"subject": "Matematik", "kind": "konu+soru", "title": "En çok yanlış çıkan 2 konudan MEB çalışma kitabı soruları", "target": 30, "unit": "soru", "minutes": 60, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Genel", "kind": "acik_uclu", "title": "Açık uçlu: prova yanlışlarından 3'ünü yazarak çöz", "target": 3, "unit": "soru", "minutes": 20, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-28", "weekday": "Pazartesi", "week": 2, "type": "okul_kisa", "headline": "Okul + tenis + kondisyon günü (kısa plan)", "total_minutes": 98, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Kareköklü İfadeler: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "konu+soru", "title": "Basınç: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-29", "weekday": "Salı", "week": 2, "type": "okul", "headline": "Okul + tenis günü", "total_minutes": 113, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Kareköklü İfadeler: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Millî Uyanış: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Türkçe", "kind": "konu+soru", "title": "Söz Sanatları: kısa tekrar + soru", "target": 10, "unit": "soru", "minutes": 15, "color": "#EF4444", "icon": "📖"}, {"subject": "İnkılap", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-30", "weekday": "Çarşamba", "week": 2, "type": "okul_kisa", "headline": "Okul + tenis + kondisyon günü (kısa plan)", "total_minutes": 98, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Veri Analizi: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "konu+soru", "title": "Basınç: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2026-12-31", "weekday": "Perşembe", "week": 2, "type": "okul", "headline": "Okul + tenis günü", "total_minutes": 113, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Kareköklü İfadeler: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Millî Uyanış: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Türkçe", "kind": "konu+soru", "title": "Cümlenin Ögeleri: kısa tekrar + soru", "target": 10, "unit": "soru", "minutes": 15, "color": "#EF4444", "icon": "📖"}, {"subject": "İnkılap", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-01", "weekday": "Cuma", "week": 2, "type": "tatil", "headline": "Yılbaşı: hafif gün", "total_minutes": 55, "tasks": [{"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "hiz", "title": "Dört işlem hız seti", "target": 3, "unit": "set", "minutes": 10, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "gorsel", "title": "1. dönem zihin haritası: Matematik (6 konu tek sayfa)", "target": 1, "unit": "harita", "minutes": 20, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-02", "weekday": "Cumartesi", "week": 2, "type": "deneme", "headline": "Karma mini deneme: MEB çalışma kitapları", "total_minutes": 145, "tasks": [{"subject": "Matematik", "kind": "deneme", "title": "Ünite 1-2'den karışık", "target": 25, "unit": "soru", "minutes": 50, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "deneme", "title": "Ünite 1-3'ten karışık", "target": 20, "unit": "soru", "minutes": 30, "color": "#22C55E", "icon": "🧪"}, {"subject": "İnkılap", "kind": "deneme", "title": "Ünite 1-2'den karışık", "target": 20, "unit": "soru", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "deneme", "title": "Karışık + paragraf", "target": 25, "unit": "soru", "minutes": 40, "color": "#EF4444", "icon": "📖"}]}, {"date": "2027-01-03", "weekday": "Pazar", "week": 2, "type": "tekrar", "headline": "Zayıf konu günü + görsel özet", "total_minutes": 120, "tasks": [{"subject": "Genel", "kind": "analiz", "title": "Mini denemenin yanlışlarını konuya bağla", "target": 1, "unit": "kayıt", "minutes": 20, "color": "#64748B", "icon": "⭐"}, {"subject": "Matematik", "kind": "konu+soru", "title": "En zayıf matematik konusu", "target": 25, "unit": "soru", "minutes": 50, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "gorsel", "title": "Fen zihin haritası: Mevsimler, DNA, Basınç", "target": 1, "unit": "harita", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}]}, {"date": "2027-01-04", "weekday": "Pazartesi", "week": 3, "type": "okul_kisa", "headline": "Okul + tenis + kondisyon günü (kısa plan)", "total_minutes": 98, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Cebirsel İfadeler ve Özdeşlikler: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Millî Bir Destan: Ya İstiklal Ya Ölüm!: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "İnkılap", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-05", "weekday": "Salı", "week": 3, "type": "okul", "headline": "Okul + tenis günü", "total_minutes": 113, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Basit Olayların Olma Olasılığı: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "konu+soru", "title": "Madde ve Endüstri: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Türkçe", "kind": "konu+soru", "title": "Cümle Türleri: kısa tekrar + soru", "target": 10, "unit": "soru", "minutes": 15, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-06", "weekday": "Çarşamba", "week": 3, "type": "okul_kisa", "headline": "Okul + tenis + kondisyon günü (kısa plan)", "total_minutes": 98, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Cebirsel İfadeler ve Özdeşlikler: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Millî Bir Destan: Ya İstiklal Ya Ölüm!: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "İnkılap", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-07", "weekday": "Perşembe", "week": 3, "type": "okul", "headline": "Okul + tenis günü", "total_minutes": 113, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Basit Olayların Olma Olasılığı: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "konu+soru", "title": "Madde ve Endüstri: konu kartı + soru", "target": 15, "unit": "soru", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Türkçe", "kind": "konu+soru", "title": "Metin Türleri: kısa tekrar + soru", "target": 10, "unit": "soru", "minutes": 15, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-08", "weekday": "Cuma", "week": 3, "type": "okul_kisa", "headline": "Okul + tenis + kondisyon günü (kısa plan)", "total_minutes": 98, "tasks": [{"subject": "Matematik", "kind": "hiz", "title": "Isınma: dört işlem hız seti (Math Hero)", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Cebirsel İfadeler ve Özdeşlikler: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Millî Bir Destan: Ya İstiklal Ya Ölüm!: konu kartı + soru", "target": 10, "unit": "soru", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf (kitapçığın günlük asgarisi)", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "İnkılap", "kind": "acik_uclu", "title": "Açık uçlu: 1 soruyu şıkları kapatıp çözümünü yaz", "target": 1, "unit": "soru", "minutes": 10, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Genel", "kind": "hata_defteri", "title": "Hata defteri: bugünkü yanlışları renkli kartlara geçir", "target": 1, "unit": "kayıt", "minutes": 5, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-09", "weekday": "Cumartesi", "week": 3, "type": "deneme", "headline": "PROVA 2: 2023 LGS (tamamı 1. dönem konuları)", "total_minutes": 135, "tasks": [{"subject": "Türkçe", "kind": "deneme", "title": "2023 LGS Türkçe (20) + İnkılap (10): 45 dk", "target": 30, "unit": "soru", "minutes": 45, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "deneme", "title": "2023 LGS Matematik (20) + Fen (20): 80 dk", "target": 40, "unit": "soru", "minutes": 80, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Genel", "kind": "deneme_kaydi", "title": "Doğru/Yanlış/Boş gir, 2020 ile karşılaştır", "target": 1, "unit": "kayıt", "minutes": 10, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-10", "weekday": "Pazar", "week": 3, "type": "analiz", "headline": "İki provayı karşılaştır: son haftanın listesi çıkar", "total_minutes": 130, "tasks": [{"subject": "Genel", "kind": "analiz", "title": "İki provada da yanlış çıkan konular = son hafta listesi", "target": 1, "unit": "liste", "minutes": 30, "color": "#64748B", "icon": "⭐"}, {"subject": "Matematik", "kind": "konu+soru", "title": "Listedeki ilk matematik konusu", "target": 25, "unit": "soru", "minutes": 50, "color": "#3B82F6", "icon": "🔢"}, {"subject": "İnkılap", "kind": "gorsel", "title": "İnkılap zaman şeridi: 1881-1923 renkli tek sayfa", "target": 1, "unit": "harita", "minutes": 25, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}]}, {"date": "2027-01-11", "weekday": "Pazartesi", "week": 4, "type": "tekrar", "headline": "Son hafta listesi: iki provada da yanlış çıkan konular", "total_minutes": 115, "tasks": [{"subject": "Matematik", "kind": "konu+soru", "title": "Listedeki matematik konusu", "target": 20, "unit": "soru", "minutes": 35, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "konu+soru", "title": "Listedeki fen konusu", "target": 15, "unit": "soru", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Listedeki inkılap konusu", "target": 15, "unit": "soru", "minutes": 20, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Genel", "kind": "acik_uclu", "title": "Açık uçlu: 1 soru", "target": 1, "unit": "soru", "minutes": 10, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-12", "weekday": "Salı", "week": 4, "type": "deneme", "headline": "MEBİ 3. deneme (11-17 Ocak penceresi; tarihi MEBİ'de kontrol et)", "total_minutes": 165, "tasks": [{"subject": "Genel", "kind": "deneme", "title": "MEBİ 3. LGS denemesi: sadece 1. dönem sorularını say", "target": 1, "unit": "deneme", "minutes": 155, "color": "#64748B", "icon": "⭐"}, {"subject": "Genel", "kind": "deneme_kaydi", "title": "Doğru/Yanlış/Boş gir", "target": 1, "unit": "kayıt", "minutes": 10, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-13", "weekday": "Çarşamba", "week": 4, "type": "tekrar", "headline": "Son hafta listesi: iki provada da yanlış çıkan konular", "total_minutes": 115, "tasks": [{"subject": "Matematik", "kind": "konu+soru", "title": "Listedeki matematik konusu", "target": 20, "unit": "soru", "minutes": 35, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "konu+soru", "title": "Listedeki fen konusu", "target": 15, "unit": "soru", "minutes": 25, "color": "#22C55E", "icon": "🧪"}, {"subject": "İnkılap", "kind": "konu+soru", "title": "Listedeki inkılap konusu", "target": 15, "unit": "soru", "minutes": 20, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf", "target": 20, "unit": "paragraf", "minutes": 25, "color": "#EF4444", "icon": "📖"}, {"subject": "Genel", "kind": "acik_uclu", "title": "Açık uçlu: 1 soru", "target": 1, "unit": "soru", "minutes": 10, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-14", "weekday": "Perşembe", "week": 4, "type": "tekrar", "headline": "Açık uçlu günü", "total_minutes": 70, "tasks": [{"subject": "Matematik", "kind": "acik_uclu", "title": "Çözüm adımlarını yazarak 3 soru", "target": 3, "unit": "soru", "minutes": 25, "color": "#3B82F6", "icon": "🔢"}, {"subject": "Fen", "kind": "acik_uclu", "title": "Nedenini açıklayarak 2 soru (basınç, DNA)", "target": 2, "unit": "soru", "minutes": 15, "color": "#22C55E", "icon": "🧪"}, {"subject": "İnkılap", "kind": "acik_uclu", "title": "Kısa cevap: 3 olay, tarih ve sonucu", "target": 3, "unit": "soru", "minutes": 15, "color": "#F59E0B", "icon": "🏛️"}, {"subject": "Türkçe", "kind": "acik_uclu", "title": "Bir paragrafın ana fikrini kendi cümlenle yaz", "target": 2, "unit": "soru", "minutes": 15, "color": "#EF4444", "icon": "📖"}]}, {"date": "2027-01-15", "weekday": "Cuma", "week": 4, "type": "hafif", "headline": "Hafif tekrar: kartlara ve haritalara bak", "total_minutes": 58, "tasks": [{"subject": "Genel", "kind": "gorsel", "title": "Dört dersin zihin haritalarını gözden geçir", "target": 4, "unit": "harita", "minutes": 30, "color": "#64748B", "icon": "⭐"}, {"subject": "Türkçe", "kind": "paragraf", "title": "Paragraf", "target": 15, "unit": "paragraf", "minutes": 20, "color": "#EF4444", "icon": "📖"}, {"subject": "Matematik", "kind": "hiz", "title": "Dört işlem hız seti", "target": 2, "unit": "set", "minutes": 8, "color": "#3B82F6", "icon": "🔢"}]}, {"date": "2027-01-16", "weekday": "Cumartesi", "week": 4, "type": "hafif", "headline": "Sınav arifesi: hafif, erken uyku", "total_minutes": 40, "tasks": [{"subject": "Genel", "kind": "gorsel", "title": "Hata defteri kartlarına son bakış", "target": 1, "unit": "tur", "minutes": 30, "color": "#64748B", "icon": "⭐"}, {"subject": "Genel", "kind": "hazirlik", "title": "Kimlik, kalem, silgi, su; sınav yerini kontrol et; 22.00 uyku", "target": 1, "unit": "liste", "minutes": 10, "color": "#64748B", "icon": "⭐"}]}, {"date": "2027-01-17", "weekday": "Pazar", "week": 4, "type": "sinav", "headline": "ANADOLU LİSESİ BURSLULUK SINAVI · 150 dk · 90 soru", "total_minutes": 150, "tasks": [{"subject": "Genel", "kind": "sinav", "title": "Sınav: Türkçe 25, Matematik 25, Fen 20, İnkılap 20 (açık uçlu + test)", "target": 1, "unit": "sınav", "minutes": 150, "color": "#64748B", "icon": "⭐"}]}], "faz2_haftalik": [{"start": "2027-01-18", "end": "2027-01-24", "title": "Toparlanma ve sınav analizi", "matematik": "Bursluluk sorularındaki yanlışlar", "fen": "Bursluluk yanlışları", "inkilap": "Bursluluk yanlışları", "turkce": "Paragraf her gün 20", "din_ingilizce": "Din: Kader İnancı · İng: 1. dönem kelime kartları", "deneme": "Yok", "not_": "Sonuç ne olursa olsun kutlama haftası. 22 Ocak karne."}, {"start": "2027-01-25", "end": "2027-01-31", "title": "Yarıyıl tatili 1: 1. dönem genel tekrar", "matematik": "Çarpanlar, Üslü, Karekök", "fen": "Mevsimler, DNA", "inkilap": "Ünite 1-2", "turkce": "Fiilimsiler, anlam konuları", "din_ingilizce": "Din: Zekât ve Sadaka · İng: Friendship, Teen Life", "deneme": "2 deneme (tatil)", "not_": "Tenis kampı varsa günlük plan 90 dk'ya iner."}, {"start": "2027-02-01", "end": "2027-02-07", "title": "Yarıyıl tatili 2: 1. dönem genel tekrar", "matematik": "Veri, Olasılık, Cebirsel ifadeler", "fen": "Basınç, Madde ve Endüstri", "inkilap": "Ünite 3", "turkce": "Cümle türleri, yazım-noktalama", "din_ingilizce": "Din: 1. dönem soru · İng: In the Kitchen, On the Phone", "deneme": "2 deneme (tatil)", "not_": ""}, {"start": "2027-02-08", "end": "2027-02-14", "title": "2. dönem başlıyor", "matematik": "Doğrusal Denklemler", "fen": "Basit Makineler", "inkilap": "Atatürkçülük ve Çağdaşlaşan Türkiye", "turkce": "Fiilde çatı", "din_ingilizce": "Din/İng: okulun haftalık konusu, 10'ar soru", "deneme": "1 deneme", "not_": ""}, {"start": "2027-02-15", "end": "2027-02-21", "title": "MEBİ 4. deneme haftası", "matematik": "Doğrusal Denklemler (eğim, grafik)", "fen": "Basit Makineler", "inkilap": "Ünite 4 devam", "turkce": "Anlatım bozuklukları", "din_ingilizce": "Okulla paralel", "deneme": "MEBİ 4. deneme", "not_": "2025'te doğrusal denklemden 3 soru çıktı."}, {"start": "2027-02-22", "end": "2027-02-28", "title": "Eşitsizlikler", "matematik": "Eşitsizlikler", "fen": "Enerji Dönüşümleri ve Çevre Bilimi", "inkilap": "Demokratikleşme Çabaları", "turkce": "Paragraf ağırlıklı", "din_ingilizce": "Okulla paralel", "deneme": "1 deneme", "not_": ""}, {"start": "2027-03-01", "end": "2027-03-07", "title": "MEBİ 5. deneme haftası", "matematik": "Üçgenler", "fen": "Enerji Dönüşümleri", "inkilap": "Ünite 5 devam", "turkce": "Sözel mantık / görsel okuma", "din_ingilizce": "Okulla paralel", "deneme": "MEBİ 5. deneme", "not_": ""}, {"start": "2027-03-08", "end": "2027-03-14", "title": "Ara tatil (8-12 Mart)", "matematik": "Üçgenler (Pisagor, üçgen eşitsizliği) + 1. dönem tekrar", "fen": "1. dönem tekrar", "inkilap": "1. dönem tekrar", "turkce": "Paragraf + dil bilgisi karışık", "din_ingilizce": "Din/İng tekrar", "deneme": "2 deneme", "not_": "Tatil haftası: konu yok, tekrar ve deneme."}, {"start": "2027-03-15", "end": "2027-03-21", "title": "Eşlik ve Benzerlik", "matematik": "Eşlik ve Benzerlik", "fen": "Elektrik Yükleri ve Elektrik Enerjisi", "inkilap": "Atatürk Dönemi Dış Politika", "turkce": "Paragraf", "din_ingilizce": "Okulla paralel", "deneme": "1 deneme", "not_": ""}, {"start": "2027-03-22", "end": "2027-03-28", "title": "MEBİ 6. deneme haftası", "matematik": "Dönüşüm Geometrisi", "fen": "Elektrik", "inkilap": "Ünite 6 devam", "turkce": "Sözel mantık", "din_ingilizce": "Okulla paralel", "deneme": "MEBİ 6. deneme", "not_": ""}, {"start": "2027-03-29", "end": "2027-04-04", "title": "Geometrik Cisimler", "matematik": "Geometrik Cisimler", "fen": "Elektrik + 2. dönem tekrar", "inkilap": "Atatürk'ün Ölümü ve Sonrası", "turkce": "Paragraf", "din_ingilizce": "Okulla paralel", "deneme": "1 deneme", "not_": ""}, {"start": "2027-04-05", "end": "2027-04-11", "title": "2. dönem konuları tamam", "matematik": "Geometrik Cisimler + karma", "fen": "2. dönem karma", "inkilap": "Ünite 4-6 karma", "turkce": "Karışık", "din_ingilizce": "Din/İng 2. dönem", "deneme": "2 deneme", "not_": "Bu haftadan sonra yeni konu yok."}, {"start": "2027-04-12", "end": "2027-04-18", "title": "Genel tekrar 1", "matematik": "Zayıf 2 konu (hata defterinden)", "fen": "Zayıf 2 konu", "inkilap": "Zayıf ünite", "turkce": "Paragraf 25/gün", "din_ingilizce": "Din/İng 15'er soru", "deneme": "2 deneme", "not_": ""}, {"start": "2027-04-19", "end": "2027-04-25", "title": "MEBİ 7. deneme haftası", "matematik": "Zayıf konular", "fen": "Zayıf konular", "inkilap": "Zayıf ünite", "turkce": "Paragraf", "din_ingilizce": "Din/İng", "deneme": "MEBİ 7. + 1 deneme", "not_": ""}, {"start": "2027-04-26", "end": "2027-05-02", "title": "Genel tekrar 2", "matematik": "Karekök, Üslü, Doğrusal denklem (en sık çıkanlar)", "fen": "Madde ve Endüstri, DNA (en sık çıkanlar)", "inkilap": "Millî Uyanış (en sık)", "turkce": "Paragraf + sözel mantık", "din_ingilizce": "Din: kader, zekât · İng: karışık", "deneme": "2 deneme", "not_": ""}, {"start": "2027-05-03", "end": "2027-05-09", "title": "Genel tekrar 3", "matematik": "Geometri karma", "fen": "Basınç, Basit makineler", "inkilap": "Karma", "turkce": "Karışık", "din_ingilizce": "Karışık", "deneme": "3 deneme", "not_": ""}, {"start": "2027-05-10", "end": "2027-05-16", "title": "MEBİ 8. deneme haftası", "matematik": "Hata defteri", "fen": "Hata defteri", "inkilap": "Hata defteri", "turkce": "Paragraf", "din_ingilizce": "Karışık", "deneme": "MEBİ 8. + 2 deneme", "not_": ""}, {"start": "2027-05-17", "end": "2027-05-23", "title": "Deneme kampı 1", "matematik": "Hata defteri", "fen": "Hata defteri", "inkilap": "Hata defteri", "turkce": "Paragraf", "din_ingilizce": "Karışık", "deneme": "3 deneme", "not_": ""}, {"start": "2027-05-24", "end": "2027-05-30", "title": "MEBİ 9. deneme haftası", "matematik": "Hata defteri", "fen": "Hata defteri", "inkilap": "Hata defteri", "turkce": "Paragraf", "din_ingilizce": "Karışık", "deneme": "MEBİ 9. + 2 deneme", "not_": ""}, {"start": "2027-05-31", "end": "2027-06-06", "title": "MEBİ 10. deneme, son tam hafta", "matematik": "Formül ve kural kartları", "fen": "Zihin haritaları", "inkilap": "Zaman şeridi", "turkce": "Paragraf hafif", "din_ingilizce": "Kartlar", "deneme": "MEBİ 10. + 1 deneme", "not_": ""}, {"start": "2027-06-07", "end": "2027-06-13", "title": "Sınav haftası", "matematik": "Sadece kartlar", "fen": "Sadece haritalar", "inkilap": "Sadece zaman şeridi", "turkce": "Günde 10 paragraf", "din_ingilizce": "Yok", "deneme": "Yok (son 3 gün deneme yok)", "not_": "13 Haziran Pazar LGS. Cuma-Cumartesi hafif, erken uyku."}], "motivasyon": {"gun_baslangic": ["Bugünün görevi küçük, etkisi büyük. Hadi başlayalım!", "Şampiyonlar antrenmanı atlamaz, sen de bugünü atlamıyorsun.", "Kortta her top bir şans, masada her soru bir puan.", "Bir set daha, bir adım daha. Hedef seni bekliyor.", "Dün yaptığın üzerine bugün bir kat daha koy."], "gorev_bitti": ["Harika! Bir görev daha cepte. ✅", "Bu tempoyla rakiplerin seni ancak uzaktan görür.", "Ace! Bu soruları servis gibi geçtin. 🎾", "Beynin bugün bir kas daha kazandı. 💪"], "gun_bitti": ["Günü tamamladın, seri büyüyor! 🔥", "Bugün geleceğine yatırım yaptın. Gurur duy.", "Tam puan günü! Akşam babana göster, gurur duysun. 👏"], "yanlis_cok": ["Yanlış, öğrenmenin ilk adımı. Kartını çıkar, yarın bu soru senin.", "En iyi oyuncular da çift hata yapar; fark, sonraki serviste.", "Bugünkü yanlış yarının doğrusu. Hata defterine yaz, geç."], "seri_koptu": ["Bir gün kaçtı, sezon bitmedi. Bugün yeniden başla!", "Maçı tek puan kaybetmek bitirmez. Hadi geri dönüyoruz."], "deneme_oncesi": ["Bu bir prova; sonuç değil, harita. Rahat ol, elinden geleni yap.", "Süreyi yönet, kolaydan başla, inatlaşma. Sen hazırsın."], "deneme_sonrasi_artis": ["Netin arttı! Emeğin görünür oldu. 📈", "Grafik yukarı bakıyor, sen de öyle!"], "deneme_sonrasi_dusus": ["Bu deneme sana hangi kartları tekrarlayacağını söyledi. Bilgi bu!", "Düşüşler yükselişin parçası. Analize geç, gerisi gelir."], "sinav_geri_sayim": ["{gun} gün kaldı. Her gün bir tuğla.", "{gun} gün sonra o salona hazır gireceksin."]}, "ders_renkleri": {"Matematik": "#3B82F6", "Türkçe": "#EF4444", "Fen": "#22C55E", "İnkılap": "#F59E0B", "Din": "#8B5CF6", "İngilizce": "#EC4899", "Genel": "#64748B"}, "ders_ikonlari": {"Matematik": "🔢", "Türkçe": "📖", "Fen": "🧪", "İnkılap": "🏛️", "Din": "🕊️", "İngilizce": "🌍", "Genel": "⭐"}};
+const KEY = "lgsKamp.v1";
+const SUB = P.ders_renkleri, ICO = P.ders_ikonlari;
+const LGSACIK=()=>todayISO()>="2027-01-18";
+const D4=["Türkçe","Matematik","Fen","İnkılap"];
+const DERSLER = ["Türkçe","Matematik","Fen","İnkılap","Din","İngilizce"];
+const DERSLER_ALL = ["Türkçe","Matematik","Fen","İnkılap","Din","İngilizce"];
+const dersler=()=>LGSACIK()?DERSLER_ALL:D4;
+const DONEM1={"Matematik":6,"Fen":4,"İnkılap":3,"Türkçe":9};
+// Bursluluk sınavları (tarihler okul siteleri ve haberlerden, 20-21 Aralık 2026'da okundu)
+const SINAVLAR=[
+ {id:"anadolu",ad:"İSTEK Vakfı Bursluluk",tarih:"2027-01-17",not:"150 dk · Tr 25, Mat 25, Fen 20, İnk 20"},
+ {id:"doga",ad:"Doğa Koleji",tarih:"2027-01-10",not:"haberden, okuldan teyit et"}
+];
+const sinavListem=()=>[...SINAVLAR.filter(s=>(S.sinavlar||[]).includes(s.id)),...(S.ekSinav||[])].sort((a,b)=>a.tarih.localeCompare(b.tarih));
+const KONULAR = {
+ "Matematik":["Çarpanlar ve Katlar","Üslü İfadeler","Kareköklü İfadeler","Veri Analizi","Olasılık","Cebirsel İfadeler ve Özdeşlikler","Doğrusal Denklemler","Eşitsizlikler","Üçgenler","Eşlik ve Benzerlik","Dönüşüm Geometrisi","Geometrik Cisimler"],
+ "Fen":["Mevsimler ve İklim","DNA ve Genetik Kod","Basınç","Madde ve Endüstri","Basit Makineler","Enerji Dönüşümleri","Elektrik"],
+ "İnkılap":["Bir Kahraman Doğuyor","Millî Uyanış","Millî Bir Destan","Atatürkçülük","Demokratikleşme","Dış Politika","Atatürk'ün Ölümü"],
+ "İngilizce":["Friendship","Teen Life","In the Kitchen","On the Phone","The Internet","Adventures","Tourism","Chores","Science","Natural Forces"],
+ "Din":["Kader İnancı","Zekât ve Sadaka","Din ve Hayat","Hz. Muhammed'in Örnekliği","Kur'an-ı Kerim ve Özellikleri"],
+ "Türkçe":["Fiilimsiler","Sözcükte Anlam","Deyim ve Atasözü","Cümlenin Ögeleri","Söz Sanatları","Yazım ve Noktalama","Cümlede Anlam","Metin Türleri","Cümle Türleri","Fiilde Çatı","Anlatım Bozukluğu","Paragraf"]
+};
+try{if(/bastan/.test(location.hash+location.search)){localStorage.removeItem(KEY);history.replaceState(null,"",location.pathname)}}catch(e){}
+let S = load();
+S.phone="";S.apikey="";S.queue=[];if(!S.sinavlar)S.sinavlar=["anadolu"];if(!S.ekSinav)S.ekSinav=[];
+if(typeof S.hedef==="string"){S.hedefYaz=S.hedef;S.hedef=[]}if(typeof S.saat==="string")S.saat=S.saat?[S.saat]:[];
+if(!S.ozel)S.ozel=[];if(!S.antGun)S.antGun={};
+const antFor=(iso,wd)=>S.antGun&&(iso in S.antGun)?S.antGun[iso]:(S.antSaat||{})[wd]||null;
+const antDayTxt=iso=>{const a=antFor(iso,new Date(iso+"T12:00:00").getDay());return a?(a.s&&a.e?a.s+"–"+a.e:a.s||"saati yazılmadı"):""};if(!S.ozelGun)S.ozelGun={};
+const ozelFor=(iso,wd)=>S.ozelGun&&S.ozelGun[iso]?S.ozelGun[iso]:(S.ozel||[]).filter(o=>o.gun===wd);
+// ---- günlük ders saatleri: her gün için Meriç kendisi yazar, antrenman ve özel derse göre ----
+if(!S.dersSaat){S.dersSaat={};if((S.saat||[]).length)[1,2,3,4,5,6,0].forEach(v=>S.dersSaat[v]={s:S.saat[0],e:""})}if(!S.dersGun)S.dersGun={};
+const dk=t=>{if(!t)return null;const[h,m]=t.split(":").map(Number);return h*60+m},sa=n=>String(Math.floor(n/60)%24).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+const dersFor=(iso,wd)=>S.dersGun&&(iso in S.dersGun)?S.dersGun[iso]:(S.dersSaat||{})[wd]||null;
+const dersTxt=o=>o&&o.s?(o.e?o.s+"–"+o.e:o.s+"'te başla"):"";
+// o günün antrenman ve özel dersleriyle çakışanları döndürür
+function dersCakisma(d,ant,ozl){if(!d||!d.s)return[];const s=dk(d.s),e=dk(d.e)||s+60;const r=[];
+ if(ant&&ant.s){const as=dk(ant.s),ae=dk(ant.e)||as+90;if(s<ae&&e>as)r.push("antrenman "+dersTxt(ant))}
+ (ozl||[]).forEach(o=>{if(!o.s)return;const os=dk(o.s),oe=dk(o.e)||os+60;if(s<oe&&e>os)r.push(o.ders+" özel dersi "+dersTxt(o))});return r}
+// antrenmana ve özel derse göre öneri: antrenman bitince 1 saat dinlen, sonra 90 dk ders
+function dersOneri(ant,ozl){let s=17*60;if(ant&&ant.s){const as=dk(ant.s),ae=dk(ant.e)||as+90;if(ae+60<=21*60)s=ae+60;else if(as-120>=16*60)s=as-120;else s=Math.max(16*60,as-90)}
+ const ok=x=>!dersCakisma({s:sa(x),e:sa(x+90)},ant,ozl).length;let k=0;while(!ok(s)&&k<12){s+=30;k++}return{s:sa(s),e:sa(s+90)}}
+function dersGunSatir(v,i){const a=(S.antSaat||{})[v],oz=(S.ozel||[]).filter(o=>o.gun===v),d=(S.dersSaat||{})[v]||{s:"",e:""};const c=dersCakisma(d,a,oz);
+ const bilgi=[a?`🎾 ${a.s&&a.e?a.s+"–"+a.e:"antrenman"}`:"",...oz.map(o=>`🧑‍🏫 ${o.ders} ${dersTxt(o)}`)].filter(Boolean).join(" · ")||"antrenman yok";
+ return `<div style="margin:8px 0;padding:8px;border-radius:12px;background:#ffffff0a"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${GUN[i]}</b><span style="color:#CBD5E1">${esc(bilgi)}</span></div><div class="arow" style="margin:6px 0 0"><input type="time" value="${esc(d.s)}" onchange="dersYaz(${v},'s',this.value)"><span>–</span><input type="time" value="${esc(d.e)}" onchange="dersYaz(${v},'e',this.value)"></div>${c.length?`<div style="color:#FBBF24;font-size:13px;margin-top:4px">⚠️ ${esc(c.join(", "))} ile çakışıyor</div>`:""}</div>`}
+function dersYaz(v,k,val){S.dersSaat=S.dersSaat||{};S.dersSaat[v]=S.dersSaat[v]||{s:"",e:""};S.dersSaat[v][k]=val;save();render()}
+function dersOneriDoldur(hepsi){S.dersSaat=S.dersSaat||{};[1,2,3,4,5,6,0].forEach(v=>{if(hepsi||!(S.dersSaat[v]&&S.dersSaat[v].s))S.dersSaat[v]=dersOneri((S.antSaat||{})[v],(S.ozel||[]).filter(o=>o.gun===v))});save();render()}
+function dersSaatBody(){return `<button class="opt" style="width:100%;margin-bottom:4px" onclick="dersOneriDoldur(${Object.keys(S.dersSaat||{}).length?1:0})">✨ Antrenmanıma göre öner</button>${GUNI.map((v,i)=>dersGunSatir(v,i)).join("")}`}
+if(!S.antSaat){S.antSaat={};(S.antrenman||[]).forEach(v=>S.antSaat[v]={s:"",e:""})}
+const hedefTxt=()=>[...(S.hedef||[]),S.hedefYaz].filter(Boolean).join(", "), saatTxt=()=>dersTxt(dersFor(todayISO(),new Date().getDay()));
+let view = "bugun", cur = todayISO();
+
+function DEF(){return {name:"",ozetUrl:"",kq:[],sinavlar:["anadolu"],ekSinav:[],phone:"",apikey:"",xp:0,log:{},denemeler:[],hatalar:[],queue:[],setup:false,hedef:[],hedefYaz:"",zor:[],kolay:[],antrenman:[],antSaat:{},ozel:[],ozelGun:{},antGun:{},saat:[],tempo:"orta",motive:[]}}
+function load(){try{return Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return DEF()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function todayISO(d){d=d||new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function addDays(iso,n){const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return todayISO(d)}
+function daysTo(iso){return Math.round((new Date(iso+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/864e5)}
+function trDate(iso){return new Date(iso+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}
+function pick(arr,seed){let h=0;for(const c of (seed||""))h=(h*31+c.charCodeAt(0))>>>0;return arr[h%arr.length]}
+function rnd(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// ---- Plan: Faz 1 gün gün, Faz 2 haftalık şablondan ----
+function basePlan(iso){
+  const f1 = P.faz1_gunluk.find(d=>d.date===iso);
+  if(f1) return f1;
+  const w = P.faz2_haftalik.find(w=>iso>=w.start && iso<=w.end);
+  if(!w) return null;
+  const wd = new Date(iso+"T12:00:00").getDay(); // 0 Pazar
+  const T=(subject,kind,title,target,unit,minutes)=>({subject,kind,title,target,unit,minutes,color:SUB[subject],icon:ICO[subject]});
+  const tatil = /tatil/i.test(w.title);
+  if(iso==="2027-06-13") return {date:iso,headline:"LGS GÜNÜ · Başarılar şampiyon!",tasks:[T("Genel","sinav","LGS: sözel 09.30, sayısal 11.30",1,"sınav",155)]};
+  if(wd===6 && !/Yok/.test(w.deneme)) return {date:iso,headline:"Turnuva günü: deneme",tasks:[T("Genel","deneme",`Deneme (${w.deneme})`,1,"deneme",155),T("Genel","deneme_kaydi","Sonuçları Deneme ekranına gir",1,"kayıt",10)]};
+  if(wd===0) return {date:iso,headline:"Analiz ve hata kartları günü",tasks:[T("Genel","analiz","Haftanın yanlışlarını hata kartına çevir",1,"kayıt",30),T("Matematik","konu+soru",w.matematik,25,"soru",50),T("Türkçe","paragraf","Paragraf",20,"paragraf",25),T("Din","konu+soru","Din kültürü",10,"soru",15),T("İngilizce","konu+soru","İngilizce kelime + soru",10,"soru",15)]};
+  const alt = wd%2 ? "Fen":"İnkılap";
+  const kisa = !tatil && !!antFor(iso,wd);
+  const t=[T("Matematik","hiz","Isınma: dört işlem hız seti",2,"set",8),
+   T("Matematik","konu+soru",w.matematik,kisa?10:15,"soru",25),
+   T(alt,"konu+soru",alt==="Fen"?w.fen:w.inkilap,kisa?10:15,"soru",25),
+   T("Türkçe","paragraf","Paragraf ("+w.turkce+")",20,"paragraf",25)];
+  if(!kisa) t.push(T(wd%2?"Din":"İngilizce","konu+soru",w.din_ingilizce,10,"soru",15));
+  t.push(T("Genel","acik_uclu","Açık uçlu: 1 soruyu şıkları kapatıp yaz",1,"soru",10));
+  return {date:iso,type:"okul2",headline:w.title+(kisa?" · kısa gün":""),tasks:t};
+}
+
+const TEMPO={esnek:.7,orta:1,simsiki:1.3};
+function dayPlan(iso){
+  const b=basePlan(iso); if(!b) return null;
+  const p=JSON.parse(JSON.stringify(b)); const wd=new Date(iso+"T12:00:00").getDay();
+  const okul=["okul","okul_kisa","okul2"].includes(p.type);
+  const antr=!!antFor(iso,wd);
+  if(p.type==="okul"||p.type==="okul_kisa"){
+    if(antr){p.tasks=p.tasks.filter(t=>!(t.subject==="Türkçe"&&t.kind==="konu+soru"));p.headline="Okul + antrenman günü (kısa plan)"}
+    else p.headline="Okul günü (tam plan)";
+  }
+  const ex=sinavListem().filter(s=>s.tarih===iso&&s.id!=="anadolu");
+  if(ex.length){p.headline="🎓 Sınav günü: "+ex.map(s=>s.ad).join(", ");p.tasks=[...ex.map(s=>({subject:"Genel",kind:"sinav",title:`${s.ad} bursluluk sınavı${s.not?" ("+s.not+")":""}`,target:1,unit:"sınav",minutes:120,color:SUB.Genel,icon:"🎓"})),{subject:"Genel",kind:"gorsel",title:"Sınavdan önce: hata kartlarına 15 dk hafif bakış",target:1,unit:"tur",minutes:15,color:SUB.Genel,icon:ICO.Genel},{subject:"Genel",kind:"analiz",title:"Sınavdan sonra: aklında kalan zor soruları not et",target:1,unit:"kayıt",minutes:10,color:SUB.Genel,icon:ICO.Genel}];p.total_minutes=p.tasks.reduce((a,t)=>a+t.minutes,0);return p}
+  const m=TEMPO[S.tempo]||1;
+  p.tasks.forEach(t=>{if(["konu+soru","paragraf"].includes(t.kind)&&t.unit!=="deneme")t.target=Math.max(5,Math.round(t.target*m/5)*5)});
+  const f1=iso<="2027-01-17", dn=Math.floor(new Date(iso+"T12:00:00")/864e5);
+  let zl=S.zor||[]; if(f1){const ex=zl.filter(z=>["Matematik","Türkçe","Fen","İnkılap"].includes(z)); if(ex.length) zl=ex;}
+  const zor=zl.length?zl[dn%zl.length]:null;
+  if(okul&&!antr&&zor&&SUB[zor]){p.tasks.splice(p.tasks.length-1,0,{subject:zor,kind:"konu+soru",title:`Ekstra güç: ${zor} (en çok zorlandığın ders)`,target:10,unit:"soru",minutes:15,color:SUB[zor],icon:ICO[zor]})}
+  ozelFor(iso,wd).slice().sort((x,y)=>(y.s||"99").localeCompare(x.s||"99")).forEach(o=>{
+    if(!/deneme|sınav|SINAV|LGS GÜNÜ/i.test(p.headline)){const k=p.tasks.findIndex(t=>t.subject===o.ders&&t.kind==="konu+soru");if(k>=0)p.tasks.splice(k,1)}
+    const dk=o.s&&o.e?Math.max(30,(+o.e.slice(0,2)*60+ +o.e.slice(3))-(+o.s.slice(0,2)*60+ +o.s.slice(3))):60;
+    p.tasks.unshift({subject:o.ders,kind:"ozel_ders",title:`Özel ders: ${o.ders}${o.s?" ("+o.s+(o.e?"–"+o.e:"")+")":""}`,target:1,unit:"ders",minutes:dk,color:SUB[o.ders],icon:"🧑‍🏫"})});
+  p.total_minutes=p.tasks.reduce((a,t)=>a+t.minutes,0);
+  return p;
+}
+const isSoru = t=>["konu+soru","paragraf","deneme"].includes(t.kind) && ["soru","paragraf"].includes(t.unit);
+
+// ---- İstatistik ----
+function dayStats(iso){
+  const p=dayPlan(iso); if(!p) return {done:0,total:0,soru:0,hedef:0,d:0,y:0,acik:0};
+  const L=S.log[iso]||{}; let done=0,soru=0,hedef=0,d=0,y=0,acik=0;
+  p.tasks.forEach((t,i)=>{const l=L[i];if(isSoru(t))hedef+=t.target;if(l&&l.done){done++;if(isSoru(t)){soru+=(l.d||0)+(l.y||0);d+=l.d||0;y+=l.y||0}if(t.kind==="acik_uclu")acik++}});
+  return {done,total:p.tasks.length,soru,hedef,d,y,acik};
+}
+function streak(){let n=0,iso=todayISO();const s0=dayStats(iso);if(!(s0.total&&s0.done===s0.total))iso=addDays(iso,-1);
+  while(true){const s=dayStats(iso);if(s.total&&s.done===s.total){n++;iso=addDays(iso,-1)}else break}return n}
+function topicSolved(){const m={};for(const iso in S.log){const p=dayPlan(iso);if(!p)continue;p.tasks.forEach((t,i)=>{const l=S.log[iso][i];if(!l||!l.done)return;const k=Object.values(KONULAR).flat().find(k=>t.title.toLowerCase().includes(k.toLowerCase().split(" ")[0].slice(0,6)));if(k)m[k]=(m[k]||0)+((l.d||0)+(l.y||0)||t.target)})}return m}
+
+// ---- dışarıya mesaj gönderimi kaldırıldı: her şey bu cihazda kalır ----
+function wa(){}
+function flush(){}
+// ---- e-posta özeti kaldırıldı: kayıtlar yalnız cihazda, rapor ekranında ----
+function kayit(){}
+function flushK(){}
+const ad=()=>S.name||"Şampiyon";
+
+// ---- UI ----
+function toast(msg,color){const t=document.getElementById("toast");t.textContent=msg;t.style.background=color||"#16A34A";t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
+function openSheet(html){document.getElementById("sheetIn").innerHTML=html;document.getElementById("sheet").classList.add("on")}
+function closeSheet(){document.getElementById("sheet").classList.remove("on")}
+function ring(r,pct,color){const c=2*Math.PI*r;return `<circle r="${r}" cx="60" cy="60" fill="none" stroke="${color}33" stroke-width="11"/><circle r="${r}" cx="60" cy="60" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,pct))}" transform="rotate(-90 60 60)"/>`}
+
+function renderNav(){const tabs=[["bugun","🎯","Bugün"],["meb","📘","MEB"],["oyun","🎮","Oyun"],["deneme","🏆","Deneme"],["hata","📒","Defter"],["rapor","📊","Rapor"],["plan","📅","Plan"]];
+  document.getElementById("nav").innerHTML=tabs.map(([k,i,l])=>`<button class="${view===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join("")}
+function go(v){if(v!=="maraton"&&typeof M!=="undefined")M=null;if(v!=="mebsoru"&&typeof MB!=="undefined")MB=null;if(v!=="oyun"&&typeof G!=="undefined"&&G){clearInterval(G.tm);G=null}view=v;render();scrollTo(0,0)}
+
+function render(){if(S.setup&&typeof odulKontrol==="function"&&(S.oduller||[]).some(r=>!r.acik&&S.xp>=r.xp))odulKontrol();renderNav();const a=document.getElementById("app");
+ if(!S.setup){document.getElementById("nav").innerHTML="";a.innerHTML=vKurulum();return}
+if(view==="maraton"||view==="mebsoru"||view==="denemesoru")document.getElementById("nav").innerHTML="";
+ a.innerHTML=({bugun:vBugun,oyun:vOyun,maraton:vMaraton,meb:vMeb,mebsoru:vMebSoru,haftalik:vHaftalik,deneme:vDeneme,denemesoru:vDenemeSoru,denemeincele:vDenemeIncele,hata:vHata,harita:vHarita,rapor:vRapor,plan:vPlan,ayar:vAyar})[view]()}
+
+function vBugun(){
+ const p=dayPlan(cur), st=dayStats(cur), L=S.log[cur]||{};
+ const quote = st.total&&st.done===st.total ? pick(P.motivasyon.gun_bitti,cur) : pick(P.motivasyon.gun_baslangic,cur);
+ const b=daysTo("2027-01-17"), l=daysTo("2027-06-13");
+ let h=`<header><div class="xp">⭐ ${S.xp} XP · 🔥 ${streak()}</div><h1>Merhaba ${esc(ad())} 👋</h1><div class="mut">${trDate(cur)}${(()=>{const t=dersTxt(dersFor(cur,new Date(cur+"T12:00:00").getDay()));return t?` · ⏰ Ders saatin: ${esc(t)}`:""})()}</div>${hedefTxt()?`<div class="mut">🎯 Hedef: ${esc(hedefTxt())}</div>`:""}${antDayTxt(cur)?`<div class="mut">🎾 Antrenman: ${esc(antDayTxt(cur))}</div>`:""}</header>
+ ${(()=>{const hh=new Date().getHours();const yap=(S.sabahGun||[]).includes(todayISO());return cur===todayISO()&&hh>=5&&hh<11?`<button class="btn" style="background:linear-gradient(90deg,#F59E0B,#DB2777);font-size:19px" onclick="maratonBasla()">${yap?"✅ Sabah maratonu tamam · tekrar oyna":"🌅 Sabah Maratonu: 2 hikâye, 6 soru, 1 sandık"}</button>`:""})()}
+ ${typeof geceKart==="function"&&cur===todayISO()&&geceVakti()?geceKart():""}${typeof mebSay==="function"&&BANK&&cur===todayISO()?(()=>{const s=mebSay();return `<div class="card" style="border-left:8px solid #3B82F6" onclick="go('meb')">📘 <b>MEB soruları</b> · bugün ${s.tekrar} tekrar, ${Math.min(S.mebGunluk||12,s.yeni)} yeni<div class="mut">Öğrenilen: ${s.ogr}/${s.top} · Dokun ve başla</div></div>`})():""}
+ <div class="quote">${esc(quote)}</div>
+ ${typeof kocGunun==="function"?`<div class="card" style="border-left:8px solid #FACC15">🧢 <b>Koçundan</b><div style="margin-top:6px">${esc(kocGunun(cur))}</div></div>`:""}
+ <div class="chips">${sinavListem().filter(s=>daysTo(s.tarih)>=0).map(s=>`<div class="chip">🎓 ${esc(s.ad)} <b>${daysTo(s.tarih)}</b> gün</div>`).join("")}${LGSACIK()&&l>=0?`<div class="chip">🏁 LGS <b>${l}</b> gün</div>`:""}</div>`;
+ if(cur>"2027-01-17"&&!LGSACIK()) return h+`<div class="daynav"><button onclick="cur=addDays(cur,-1);render()">‹</button><b>${trDate(cur)}</b><span></span></div><div class="card" style="text-align:center"><div class="big">🔒</div><b>LGS planı 18 Ocak'ta açılacak</b><div class="mut" style="margin-top:6px">Şimdi tek hedef bursluluk sınavları. Sonra hep birlikte yeni sezona başlayacağız.</div></div><button class="btn sec" onclick="cur=todayISO();render()">Bugüne dön</button>`;
+ if(!p) return h+`<div class="card">Bu gün için plan yok.</div>`;
+ h+=`<div class="rings"><svg width="120" height="120" viewBox="0 0 120 120">${ring(50,st.total?st.done/st.total:0,"#22C55E")}${ring(36,st.hedef?st.soru/st.hedef:0,"#3B82F6")}${ring(22,st.acik?1:0,"#F59E0B")}</svg>
+  <div class="leg"><div><span class="dot" style="background:#22C55E"></span>Görev ${st.done}/${st.total}</div><div><span class="dot" style="background:#3B82F6"></span>Soru ${st.soru}/${st.hedef}</div><div><span class="dot" style="background:#F59E0B"></span>Açık uçlu ${st.acik?"✓":"–"}</div>${st.soru?`<div class="mut">Doğru oranı %${Math.round(100*st.d/Math.max(1,st.soru))}</div>`:""}</div></div>
+ <div class="daynav"><button onclick="cur=addDays(cur,-1);render()">‹</button><b>${esc(p.headline)}</b><button onclick="cur=addDays(cur,1);render()">›</button></div>`;
+ p.tasks.forEach((t,i)=>{const l=L[i]||{};h+=`<div class="task ${l.done?"done":""}" style="--c:${t.color}" onclick="tapTask(${i})"><div class="ic">${t.icon}</div><div class="t"><div>${esc(t.title)}</div><div class="mut">${t.subject} · ${t.target} ${t.unit} · ${t.minutes} dk${l.done&&isSoru(t)?` · ✅ ${l.d||0} D / ${l.y||0} Y`:""}</div></div><div class="chk">${l.done?"✓":""}</div></div>`});
+ h+=`<div class="row" style="margin:10px 16px"><button class="btn sec" style="margin:0;width:auto" onclick="antDuzenle()">🎾 Antrenmanı değiştir</button><button class="btn sec" style="margin:0;width:auto" onclick="ozelDuzenle()">🧑‍🏫 Özel dersi değiştir</button><button class="btn sec" style="margin:0;width:auto" onclick="dersDuzenle()">⏰ Ders saatini değiştir</button></div><button class="btn help" onclick="konuSecAc()">🔁 Bir konuyu tekrar çöz</button>`;
+ if(cur!==todayISO()) h+=`<button class="btn sec" onclick="cur=todayISO();render()">Bugüne dön</button>`;
+ return h;
+}
+function tapTask(i,elle){const p=dayPlan(cur),t=p.tasks[i],L=S.log[cur]=S.log[cur]||{};const l=L[i];
+ {const dm=t.title.match(/^(20\d\d) LGS (Matematik|Türkçe)/);if(dm&&!elle&&!(l&&l.done)&&typeof denBasla==="function"){openSheet(`<div class="big">📝</div><h2 style="margin:6px 0">${esc(t.title)}</h2><div class="mut">Bu deneme uygulamanın içinde hazır. Cevaplarını işaretle; doğru, yanlış ve net kendiliğinden hesaplanır, görev de kendiliğinden işaretlenir.</div><button class="btn" onclick="closeSheet();denBasla('lgs${dm[1]}',${dm[2]==="Matematik"?0:1})">▶️ Uygulamada çöz</button><button class="btn sec" onclick="closeSheet();tapTask(${i},1)">Kâğıtta çözdüm, elle gireceğim</button>`);return}}
+ if(l&&l.done){L[i]={done:false};S.xp=Math.max(0,S.xp-10);save();render();return}
+ if(isSoru(t)){openSheet(`<div class="big">${t.icon}</div><h2 style="margin:6px 0">${esc(t.title)}</h2><div class="mut">Hedef ${t.target} ${t.unit}</div>
+  <div class="row"><div><label>Doğru</label><input id="fd" type="number" inputmode="numeric" min="0"></div><div><label>Yanlış</label><input id="fy" type="number" inputmode="numeric" min="0"></div></div>
+  <button class="btn" onclick="finish(${i})">Tamamladım 💪</button>`);setTimeout(()=>document.getElementById("fd")?.focus(),200)}
+ else finish(i);
+}
+function finish(i){const L=S.log[cur]=S.log[cur]||{};const e=document.getElementById("fd");
+ const d=e?+e.value||0:0,y=e?+(document.getElementById("fy").value)||0:0;
+ const before=dayStats(cur);L[i]={done:true,d,y,at:Date.now()};S.xp+=10+Math.round(d/2);save();closeSheet();
+ const st=dayStats(cur);
+ {const t=dayPlan(cur).tasks[i];kayit("gorev",{tarih:cur,ders:t.subject,baslik:t.title,d,y,gun:{done:st.done,total:st.total,soru:st.soru,d:st.d}})}
+ if(y>d&&y>3) toast(rnd(P.motivasyon.yanlis_cok),"#F97316"); else toast(rnd(P.motivasyon.gorev_bitti));
+ if(st.done===st.total&&before.done!==before.total){S.xp+=50;save();setTimeout(()=>toast("🏆 "+rnd(P.motivasyon.gun_bitti),"#7C3AED"),2700);
+  wa(`✅ ${ad()} bugünün planını bitirdi (${trDate(cur)})\n📚 ${st.total} görev · ${st.soru} soru · %${Math.round(100*st.d/Math.max(1,st.soru))} doğru\n🔥 Seri: ${streak()} gün · ⭐ ${S.xp} XP`)}
+ render();
+}
+let ANT=null;
+function antDuzenle(){const wd=new Date(cur+"T12:00:00").getDay();const a=antFor(cur,wd);ANT=a?{s:a.s,e:a.e}:null;antSheet()}
+function antSheet(){openSheet(`<div class="big">🎾</div><h2 style="margin:0 0 4px">${trDate(cur)}</h2><div class="mut">Sadece bu günü değiştirir, her haftaki düzenin aynı kalır.</div>
+ <div class="row" style="margin-top:10px"><button class="btn ${ANT?"":"sec"}" style="margin:0;width:auto" onclick="ANT=ANT||{s:'',e:''};antSheet()">Antrenman var</button><button class="btn ${ANT?"sec":""}" style="margin:0;width:auto" onclick="ANT=null;antSheet()">Bugün yok</button></div>
+ ${ANT?`<div class="row" style="margin-top:10px"><div><label>Başlangıç</label><input type="time" value="${esc(ANT.s)}" oninput="ANT.s=this.value"></div><div><label>Bitiş</label><input type="time" value="${esc(ANT.e)}" oninput="ANT.e=this.value"></div></div>`:""}
+ <button class="btn" onclick="S.antGun[cur]=ANT?{s:ANT.s,e:ANT.e}:null;save();closeSheet();render();toast('Bugünün planı güncellendi')">Kaydet</button>${(cur in S.antGun)?`<button class="btn sec" onclick="delete S.antGun[cur];save();closeSheet();render()">Her haftaki düzene dön</button>`:""}`)}
+let DS=null;
+function dersDuzenle(){const wd=new Date(cur+"T12:00:00").getDay();const d=dersFor(cur,wd);DS=d?{s:d.s,e:d.e}:{s:"",e:""};dersSheet()}
+function dersSheet(){const wd=new Date(cur+"T12:00:00").getDay();const c=dersCakisma(DS,antFor(cur,wd),ozelFor(cur,wd));openSheet(`<div class="big">⏰</div><h2 style="margin:0 0 4px">${trDate(cur)}</h2><div class="mut">Sadece bu günün ders saatini değiştirir, her haftaki düzenin aynı kalır.${antDayTxt(cur)?` Bugün antrenman: ${esc(antDayTxt(cur))}.`:""}</div>
+ <div class="row" style="margin-top:10px"><div><label>Başlangıç</label><input type="time" value="${esc(DS.s)}" onchange="DS.s=this.value;dersSheet()"></div><div><label>Bitiş</label><input type="time" value="${esc(DS.e)}" onchange="DS.e=this.value;dersSheet()"></div></div>
+ ${c.length?`<div style="color:#FBBF24;margin-top:6px">⚠️ ${esc(c.join(", "))} ile çakışıyor</div>`:""}
+ <button class="btn sec" onclick="DS=dersOneri(antFor(cur,${wd}),ozelFor(cur,${wd}));dersSheet()">✨ Antrenmanıma göre öner</button>
+ <button class="btn" onclick="S.dersGun[cur]={s:DS.s,e:DS.e};save();closeSheet();render();toast('Bugünün ders saati güncellendi')">Kaydet</button>${(cur in S.dersGun)?`<button class="btn sec" onclick="delete S.dersGun[cur];save();closeSheet();render()">Her haftaki düzene dön</button>`:""}`)}
+let OZT=[];
+function ozelDuzenle(){const wd=new Date(cur+"T12:00:00").getDay();OZT=JSON.parse(JSON.stringify(ozelFor(cur,wd)));ozelSheet()}
+function ozelSheet(){openSheet(`<div class="big">🧑‍🏫</div><h2 style="margin:0 0 4px">${trDate(cur)}</h2><div class="mut">Sadece bu günü değiştirir, her haftaki düzenin aynı kalır.</div>`+OZT.map((o,i)=>`<div class="card" style="margin:8px 0"><select onchange="OZT[${i}].ders=this.value">${DERS6.map(([v,l])=>`<option value="${v}" ${o.ders===v?"selected":""}>${l}</option>`).join("")}</select><div class="row" style="margin-top:6px"><input type="time" value="${esc(o.s)}" oninput="OZT[${i}].s=this.value"><input type="time" value="${esc(o.e)}" oninput="OZT[${i}].e=this.value"><button class="btn sec" style="margin:0;width:56px;flex:0 0 56px" onclick="OZT.splice(${i},1);ozelSheet()">✕</button></div></div>`).join("")+
+ `<button class="btn sec" onclick="OZT.push({ders:'Matematik',s:'',e:''});ozelSheet()">+ Özel ders ekle</button><button class="btn" onclick="S.ozelGun[cur]=OZT.map(o=>({ders:o.ders,s:o.s,e:o.e}));save();closeSheet();render();toast('Bugünün planı güncellendi')">Kaydet</button>${S.ozelGun[cur]?`<button class="btn sec" onclick="delete S.ozelGun[cur];save();closeSheet();render()">Her haftaki düzene dön</button>`:""}`)}
+
+function vDeneme(){
+ const ds=S.denemeler;let h=`<header><h1>🏆 Turnuvalar</h1><div class="mut">Her deneme bir turnuva. Cevaplarını işaretle, doğru, yanlış ve net kendiliğinden hesaplansın. Net = doğru − yanlış ÷ 3</div></header>`+(typeof denemeKartlari==="function"?denemeKartlari():"")+`<h2>Netlerim</h2>`;
+ if(ds.length){const pts=ds.map(d=>{const n=Object.values(d.ders).reduce((s,v)=>s+v.d+v.y+v.b,0);return n?100*d.toplam/n:0});const mx=Math.max(...pts,10),mn=Math.min(...pts,0);const W=320,H=140;
+  const xy=pts.map((v,i)=>[20+i*(W-40)/Math.max(1,pts.length-1),H-15-(v-mn)/(mx-mn||1)*(H-30)]);
+  h+=`<div class="card"><svg viewBox="0 0 ${W} ${H}" width="100%"><polyline fill="none" stroke="#FACC15" stroke-width="4" points="${xy.map(p=>p.join(",")).join(" ")}"/>${xy.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#FACC15"/><text x="${p[0]}" y="${p[1]-10}" fill="#F1F5F9" font-size="12" text-anchor="middle">%${Math.round(pts[i])}</text>`).join("")}</svg><div class="mut" style="font-size:12px">Grafikte netin soru sayısına oranı var; böylece kısa ve tam denemeler yan yana karşılaştırılabiliyor.</div></div>`;
+  h+=ds.slice().reverse().map(d=>`<div class="card" ${d.did?`onclick="denInceleAc(${ds.indexOf(d)})"`:""}><b>${esc(d.ad)}</b> <span class="mut">${trDate(d.tarih)}</span><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${Object.entries(d.ders).map(([k,v])=>`<span class="chip" style="border-left:5px solid ${SUB[k]}">${ICO[k]} ${v.net.toFixed(2)}</span>`).join("")}</div><div style="margin-top:6px">Toplam net <b>${d.toplam.toFixed(2)}</b></div></div>`).join("")}
+ else h+=`<div class="card mut">İlk prova 26 Aralık: 2020 LGS. Yukarıdan başlat; bitirince netin burada grafiğe dönüşecek.</div>`;
+ h+=`<button class="btn sec" onclick="yeniDeneme()">+ Kâğıtta çözdüğün bir denemenin sonucunu elle gir</button>`;
+ return h;
+}
+function yeniDeneme(){openSheet(`<h2 style="margin:0 0 6px">Deneme sonucu</h2><label>Adı</label><input id="dad" placeholder="Örn: 2020 LGS provası"><label>Tarih</label><input id="dtar" type="date" value="${cur}">
+ ${dersler().map(k=>`<label>${ICO[k]} ${k} (doğru / yanlış / boş)</label><div class="row"><input id="d_${k}_d" type="number" inputmode="numeric" placeholder="D"><input id="d_${k}_y" type="number" inputmode="numeric" placeholder="Y"><input id="d_${k}_b" type="number" inputmode="numeric" placeholder="B"></div>`).join("")}
+ <button class="btn" onclick="saveDeneme()">Kaydet</button>`)}
+function saveDeneme(){const ders={};let toplam=0;
+ dersler().forEach(k=>{const g=s=>+document.getElementById(`d_${k}_${s}`).value||0;const d=g("d"),y=g("y"),b=g("b");if(d+y+b===0)return;const net=d-y/3;ders[k]={d,y,b,net};toplam+=net});
+ if(!Object.keys(ders).length)return;
+ const prev=S.denemeler[S.denemeler.length-1];const rec={ad:document.getElementById("dad").value||"Deneme",tarih:document.getElementById("dtar").value,ders,toplam};
+ S.denemeler.push(rec);S.xp+=100;save();closeSheet();
+ const fark=prev?rec.toplam-prev.toplam:null;
+ kayit("deneme",{tarih:rec.tarih,baslik:rec.ad,not:Object.entries(ders).map(([k,v])=>`${k}: ${v.d}D ${v.y}Y ${v.b}B = ${v.net.toFixed(2)} net`).join(" · ")+` · Toplam ${rec.toplam.toFixed(2)} net`});
+ toast(fark===null||fark>=0?rnd(P.motivasyon.deneme_sonrasi_artis):rnd(P.motivasyon.deneme_sonrasi_dusus),fark!==null&&fark<0?"#F97316":undefined);
+ wa(`🏆 ${ad()} deneme sonucu: ${rec.ad}\n`+Object.entries(ders).map(([k,v])=>`${ICO[k]} ${k}: ${v.d}D ${v.y}Y ${v.b}B → ${v.net.toFixed(2)} net`).join("\n")+`\n📊 Toplam ${rec.toplam.toFixed(2)} net`+(fark===null?"":` (${fark>=0?"+":""}${fark.toFixed(2)})`));
+ render();
+}
+
+function due(c){const days=[1,3,7,14];const n=c.reviews.length;if(n>=days.length)return null;return addDays(c.created,days[n])}
+function vHata(){const t=todayISO();const dueCards=S.hatalar.filter(c=>due(c)&&due(c)<=t);
+ let h=`<header><h1>📒 Yanlış defterim</h1><div class="mut">MEB kitabındaki ve denemelerdeki yanlışların kendiliğinden buraya girer. Her gece günün son işi bu defterden tekrar.</div></header>${typeof defterHtml==="function"&&BANK?defterHtml():""}<h2>📸 Kendi kartların</h2><div class="mut" style="margin:0 16px">Başka kitaplardaki yanlışlarını fotoğrafla ekle. 1, 3, 7 ve 14 gün sonra karşına çıkar.</div><button class="btn" onclick="yeniKart()">+ Yeni kart (fotoğraflı)</button>`;
+ if(dueCards.length){h+=`<h2>Bugün tekrar: ${dueCards.length} kart</h2>`;h+=dueCards.map(c=>kartHTML(c,true)).join("")}
+ else h+=`<div class="card">Bugün tekrar edilecek kart yok. ${S.hatalar.length?"Harika gidiyorsun! 🎾":"İlk yanlışını karta çevir."}</div>`;
+ const rest=S.hatalar.filter(c=>!dueCards.includes(c));if(rest.length)h+=`<h2>Tüm kartlar (${S.hatalar.length})</h2>`+rest.slice().reverse().map(c=>kartHTML(c,false)).join("");
+ return h}
+function kartHTML(c,rev){return `<div class="card" style="border-left:8px solid ${SUB[c.ders]}"><b>${ICO[c.ders]} ${esc(c.konu)}</b> <span class="mut">${esc(c.ders)}</span>${c.foto?`<img src="${c.foto}" style="width:100%;border-radius:12px;margin-top:8px">`:""}<div style="margin-top:6px">💡 ${esc(c.not)}</div>${rev?`<div class="row" style="margin-top:8px"><button class="btn" style="margin:0;width:auto;background:#16A34A" onclick="review('${c.id}',true)">Bildim ✅</button><button class="btn" style="margin:0;width:auto;background:#F97316" onclick="review('${c.id}',false)">Yine zor 🔁</button></div>`:`<div class="mut">Sonraki tekrar: ${due(c)?trDate(due(c)):"tamamlandı 🏅"}</div>`}</div>`}
+function yeniKart(){openSheet(`<h2 style="margin:0 0 6px">Yeni hata kartı</h2><label>Ders</label><select id="kd" onchange="document.getElementById('kk').innerHTML=(KONULAR[this.value]||[]).map(k=>'<option>'+k+'</option>').join('')">${dersler().map(d=>`<option>${d}</option>`).join("")}</select>
+ <label>Konu</label><select id="kk">${KONULAR.Matematik.map(k=>`<option>${k}</option>`).join("")}</select>
+ <label>Sorunun fotoğrafı</label><input id="kf" type="file" accept="image/*" capture="environment">
+ <label>Doğrusu ne? Tuzak neydi?</label><textarea id="kn" rows="3"></textarea><button class="btn" onclick="saveKart()">Kartı kaydet</button>`)}
+function saveKart(){const f=document.getElementById("kf").files[0];const base={id:Date.now().toString(36),ders:document.getElementById("kd").value,konu:document.getElementById("kk").value||"Genel",not:document.getElementById("kn").value,created:todayISO(),reviews:[]};
+ const done=foto=>{base.foto=foto;S.hatalar.push(base);S.xp+=5;try{save()}catch(e){base.foto=null;save();toast("Fotoğraf sığmadı, kart fotoğrafsız kaydedildi","#F97316")}closeSheet();render()};
+ if(!f)return done(null);const img=new Image();img.onload=()=>{const s=Math.min(1,700/img.width);const c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);done(c.toDataURL("image/jpeg",.6))};img.src=URL.createObjectURL(f)}
+function review(id,ok){const c=S.hatalar.find(c=>c.id===id);if(ok){c.reviews.push(todayISO());S.xp+=5;toast("Bu soru artık senin! 💪")}else{c.created=todayISO();c.reviews=[];toast("Sorun değil, yarın tekrar karşına çıkacak.","#F97316")}save();render()}
+
+function vHarita(){const m=topicSolved();let h=`<header><h1>🗺️ Konu haritası</h1><div class="mut">Çalıştıkça adalar renklenir. Koyu renk = ustalık.${LGSACIK()?"":" Şimdilik bursluluk sınavının konuları: dört dersin 1. dönemi."}</div></header>`;
+ for(const [ders,ks0] of Object.entries(KONULAR)){if(!LGSACIK()&&!DONEM1[ders])continue;const ks=LGSACIK()?ks0:ks0.slice(0,DONEM1[ders]);h+=`<h2>${ICO[ders]} ${ders}</h2><div class="grid">`+ks.map(k=>{const n=m[k]||0;const a=Math.min(1,.12+n/120);const hata=S.hatalar.filter(c=>c.konu===k&&due(c)).length;return `<div class="tile" style="background:color-mix(in srgb,${SUB[ders]} ${Math.round(a*100)}%,#1E293B)">${esc(k)}<small>${n} soru${n>=120?" · 🏅":""}${hata?` · 🗂️${hata}`:""}</small></div>`}).join("")+`</div>`}
+ return h}
+
+function vPlan(){let h=`<header><h1>📅 Plan</h1><div class="mut">Bursluluk kampı: 17 Ocak'a kadar gün gün</div></header>`;
+ h+=`<h2>Bursluluk kampı</h2>`+P.faz1_gunluk.map(d=>`<div class="card" onclick="cur='${d.date}';go('bugun')"><b>${trDate(d.date)}</b><div class="mut">${esc(d.headline)} · ${d.total_minutes} dk</div><div style="margin-top:4px">${d.tasks.map(t=>t.icon).join(" ")}</div></div>`).join("");
+ h+=!LGSACIK()?`<h2>LGS yolu</h2><div class="card">🔒 LGS planı 18 Ocak'ta açılacak.</div>`:`<h2>LGS yolu</h2>`+P.faz2_haftalik.map(w=>`<div class="card" onclick="cur='${w.start}';go('bugun')"><b>${w.start.slice(8)}.${w.start.slice(5,7)} · ${esc(w.title)}</b><div style="margin-top:6px;font-size:14px">🔢 ${esc(w.matematik)}<br>🧪 ${esc(w.fen)}<br>🏛️ ${esc(w.inkilap)}<br>📖 ${esc(w.turkce)}<br>🏆 ${esc(w.deneme)}</div></div>`).join("");
+ h+=`<button class="btn sec" onclick="go('ayar')">⚙️ Ayarlar</button>`;return h}
+
+function vHaftalik(){const a=OB.find(s=>s.em==="🎾"),o=OB.find(s=>s.em==="🧑‍🏫");
+ return `<header><h1>🗓️ Haftalık saatler</h1><div class="mut">Her hafta tekrar eden düzen. Tek bir günü değiştirmek için o günün ekranındaki düğmeleri kullan.</div></header><div class="card"><h2 style="margin:0 0 8px">🎾 Antrenman</h2>${a.body()}</div><div class="card"><h2 style="margin:0 0 8px">🧑‍🏫 Özel dersler</h2>${o.body()}</div><div class="card"><h2 style="margin:0 0 8px">⏰ Ders saatlerim</h2>${dersSaatBody()}</div><button class="btn" onclick="toast('Kaydedildi');go('bugun')">Tamam</button>`}
+function vAyar(){return `<header><h1>⚙️ Ayarlar</h1><div class="mut">Bir kere doldurulur.</div></header><div class="card">
+ <label>Oyuncunun adı</label><input id="an" value="${esc(S.name)}">
+ <button class="btn" onclick="saveAyar()">Kaydet</button>
+ <div class="mut">Ad yalnızca bu cihazda saklanır.</div></div><button class="btn sec" onclick="OBi=OB.findIndex(s=>s.em==='🎓');S.setup=false;save();render()">🎓 Sınavlarımı düzenle</button>${odulAyar()}<button class="btn sec" onclick="go('haftalik')">🗓️ Haftalık antrenman, özel ders ve ders saatleri</button><button class="btn sec" onclick="S.setup=false;OBi=0;save();render()">🔄 Kurulumu baştan yap</button><button class="btn sec" style="border-color:#DC2626" onclick="sifirlaSor()">🧹 Her şeyi silip sıfırdan başla</button>`}
+function sifirlaSor(){openSheet(`<div class="big">🧹</div><h2 style="margin:0 0 6px">Her şey silinsin mi?</h2><div class="mut">Bu cihazdaki bütün kayıtlar silinir: ad, puanlar, görevler, denemeler ve yanlış defteri. Uygulama ilk açılış ekranından başlar. Bu geri alınamaz.</div><button class="btn" style="background:#DC2626" onclick="sifirla()">Evet, sıfırdan başla</button><button class="btn sec" onclick="closeSheet()">Vazgeç</button>`)}
+function sifirla(){try{localStorage.removeItem(KEY)}catch(e){}S=DEF();OBi=0;view="bugun";cur=todayISO();closeSheet();render();scrollTo(0,0)}
+function saveAyar(){S.name=document.getElementById("an").value.trim();S.phone="";S.apikey="";S.queue=[];S.ozetUrl="";S.kq=[];save();toast("Kaydedildi");view="bugun";render()}
+
+
+// ---- İlk açılış: iPhone kurulumu gibi ----
+let OBi=0; const GUN=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"], GUNI=[1,2,3,4,5,6,0];
+const HELLO=["Merhaba","Hello","Bonjour","Hola","Ciao","Hallo","Merhaba"];
+function chips(key,list,multi,max){const cur=S[key];return `<div class="opts">${list.map(([v,l,s])=>{const on=multi?(cur||[]).includes(v):cur===v;return `<button class="opt ${on?"on":""}" onclick='obPick(${JSON.stringify(key)},${JSON.stringify(v)},${multi?1:0},${max||0})'>${l}${s?`<small>${s}</small>`:""}</button>`}).join("")}</div>`}
+function obAnt(v){S.antSaat=S.antSaat||{};if(S.antSaat[v])delete S.antSaat[v];else S.antSaat[v]={s:"",e:""};S.antrenman=Object.keys(S.antSaat).map(Number);save();render()}
+const antTxt=v=>{const a=(S.antSaat||{})[v];return a?(a.s&&a.e?a.s+"–"+a.e:a.s||"saati yazılmadı"):""};
+function obPick(key,v,multi,max){if(multi){const a=S[key]=(S[key]||[]).slice();const i=a.indexOf(v);if(i>=0)a.splice(i,1);else{if(max&&a.length>=max)a.shift();a.push(v)}}else S[key]=v;save();render()}
+const DERS6=[["Matematik","🔢 Matematik"],["Türkçe","📖 Türkçe"],["Fen","🧪 Fen"],["İnkılap","🏛️ İnkılap"],["İngilizce","🌍 İngilizce"],["Din","🕊️ Din Kültürü"]];
+const DERS4=DERS6.slice(0,4);
+const OB=[
+ {hello:true},
+ {em:"👋",h:"Önce seni tanıyalım: adın ne?",p:"Adın yalnız bu cihazda saklanır.",body:()=>`<input id="obn" placeholder="Adın" value="${esc(S.name)}" oninput="S.name=this.value;save();document.getElementById('obnext').disabled=!this.value.trim()">`,ok:()=>S.name.trim()},
+ {em:"🎓",h:()=>`${esc(ad())}, hangi sınavlara gireceksin?`,p:"Birden fazla seçebilirsin. Tarihleri babanla okulun sitesinden kontrol edin.",body:()=>`<div class="opts">${SINAVLAR.map(s=>{const on=(S.sinavlar||[]).includes(s.id);return `<button class="opt ${on?"on":""}" style="min-width:100%;text-align:left" onclick="obPick('sinavlar','${s.id}',1,0)">${esc(s.ad)} · ${new Date(s.tarih+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}<small>${esc(s.not)}</small></button>`}).join("")}</div>${(S.ekSinav||[]).map((s,i)=>`<div class="sum">🎓 ${esc(s.ad)} · ${esc(s.tarih)} <button class="opt" style="min-width:auto;padding:4px 10px" onclick="S.ekSinav.splice(${i},1);save();render()">✕</button></div>`).join("")}<div class="row" style="margin-top:10px"><input id="esa" placeholder="Başka sınav (okul adı)"><input id="est" type="date" value="2027-01-10"></div><button class="opt" style="width:100%;margin-top:8px" onclick="const a=document.getElementById('esa').value.trim(),t=document.getElementById('est').value;if(a&&t){S.ekSinav.push({id:'ek'+Date.now(),ad:a,tarih:t,not:''});save();render()}">+ Sınavı ekle</button>`,ok:()=>sinavListem().length},
+ {em:"🎯",h:()=>`${esc(ad())}, hedefin ne?`,p:"Birden fazla seçebilirsin. Hayal ettiğin okul ya da puan.",body:()=>chips("hedef",[["Fen Lisesi","🔬 Fen Lisesi"],["Anadolu Lisesi","🏫 Anadolu Lisesi"],["Bursluluk","🎓 Bursluluk"],["Spor + iyi bir okul","🎾 Spor + okul"]],1,0)+`<input style="margin-top:12px" placeholder="ya da kendin yaz (örn: 480 puan)" value="${esc(S.hedefYaz)}" oninput="S.hedefYaz=this.value;save();document.getElementById('obnext').disabled=!hedefTxt()">`,ok:()=>hedefTxt()},
+ {em:"💪",h:"Hangi ders seni biraz zorluyor?",p:"Dürüst ol, kimse görmüyor 😄 İstediğin kadar seç. Her gün sırayla birine ekstra güç bloğu koyacağız.",body:()=>chips("zor",DERS4,1,0),ok:()=>(S.zor||[]).length},
+ {em:"⭐",h:"Peki en sevdiklerin hangileri?",p:"Birden fazla seçebilirsin. Zor günlerde onlarla ısınırız.",body:()=>chips("kolay",DERS4,1,0),ok:()=>(S.kolay||[]).length},
+ {em:"🎾",h:"Antrenmanların ne zaman?",p:"Antrenman olan günlere dokun, başlangıç ve bitiş saatini yaz. O günler planın kısa olacak.",body:()=>GUNI.map((v,i)=>{const a=(S.antSaat||{})[v];return `<div class="arow"><button class="opt ${a?"on":""}" onclick="obAnt(${v})">${GUN[i]}</button>${a?`<input type="time" value="${esc(a.s)}" oninput="S.antSaat[${v}].s=this.value;save()"><span>–</span><input type="time" value="${esc(a.e)}" oninput="S.antSaat[${v}].e=this.value;save()">`:`<span style="flex:1">antrenman yok</span>`}</div>`}).join(""),ok:()=>true},
+ {em:"🧑‍🏫",h:"Özel derslerin var mı?",p:"Varsa her zamanki gün ve saatini ekle. Saat değişirse o gün ana ekrandaki düğmeyle düzeltirsin.",body:()=>(S.ozel||[]).map((o,i)=>`<div class="orow"><div class="row"><select onchange="S.ozel[${i}].gun=+this.value;save()">${GUNI.map((v,k)=>`<option value="${v}" ${o.gun===v?"selected":""}>${GUN[k]}</option>`).join("")}</select><select onchange="S.ozel[${i}].ders=this.value;save()">${DERS6.map(([v,l])=>`<option value="${v}" ${o.ders===v?"selected":""}>${l}</option>`).join("")}</select></div><div class="row"><input type="time" value="${esc(o.s)}" oninput="S.ozel[${i}].s=this.value;save()"><input type="time" value="${esc(o.e)}" oninput="S.ozel[${i}].e=this.value;save()"><button class="opt" style="min-width:auto;flex:0 0 52px" onclick="S.ozel.splice(${i},1);save();render()">✕</button></div></div>`).join("")+`<button class="opt" style="width:100%" onclick="S.ozel.push({gun:6,ders:'Matematik',s:'',e:''});save();render()">+ Özel ders ekle</button>`,ok:()=>true,nextLabel:()=>(S.ozel||[]).length?"Devam":"Özel dersim yok"},
+ {em:"⏰",h:"Her gün ne zaman ders çalışacaksın?",p:"Her günün yanında antrenmanın ve özel dersin yazıyor. Onlara göre başlangıç ve bitiş saatini sen yaz. İstersen önce öneriye bas, sonra değiştir.",body:()=>dersSaatBody(),ok:()=>GUNI.every(v=>(S.dersSaat||{})[v]&&S.dersSaat[v].s),nextLabel:()=>GUNI.every(v=>(S.dersSaat||{})[v]&&S.dersSaat[v].s)?"Devam":"Her güne bir başlangıç saati yaz"},
+ {em:"🚀",h:"Hangi tempo sana uyar?",p:"Kitapçıktaki üç program. Sonra değiştirebilirsin.",body:()=>chips("tempo",[["esnek","🟢 Esnek","günde ~70 dk"],["orta","🟡 Orta Şeker","günde ~100 dk"],["simsiki","🔴 Sımsıkı","günde ~130 dk"]]),ok:()=>S.tempo},
+ {em:"🏅",h:"Seni ne motive eder?",p:"İstediğin kadar seç.",body:()=>chips("motive",[["seri","🔥 Seri yakalamak"],["xp","⭐ XP ve rozetler"],["grafik","📈 Netimin yükselmesi"],["baba","👨‍👦 Babamın tebriği"]],1,0),ok:()=>true},
+ {em:"🎉",h:()=>`Programın hazır, ${esc(ad())}!`,p:"Bunları sen seçtin:",body:()=>{const tp={esnek:"Esnek",orta:"Orta Şeker",simsiki:"Sımsıkı"}[S.tempo];const ag=GUNI.filter(v=>(S.antSaat||{})[v]).map(v=>GUN[GUNI.indexOf(v)]+" "+antTxt(v)).join(", ")||"yok";
+   const cak=GUNI.filter(v=>dersCakisma((S.dersSaat||{})[v],(S.antSaat||{})[v],(S.ozel||[]).filter(o=>o.gun===v)).length).map(v=>GUN[GUNI.indexOf(v)]);
+   const ds=GUNI.map((v,i)=>GUN[i]+" "+dersTxt((S.dersSaat||{})[v])).join(", ");
+   return `<div class="sum">🎯 Hedef: <b>${esc(hedefTxt())}</b></div><div class="sum">💪 Ekstra güç: <b>${(S.zor||[]).join(", ")}</b></div><div class="sum">⭐ Sevdiklerin: <b>${(S.kolay||[]).join(", ")}</b></div><div class="sum">🎾 Antrenman (o günler kısa plan): <b>${esc(ag)}</b></div>${(S.ozel||[]).length?`<div class="sum">🧑‍🏫 Özel ders: <b>${esc(S.ozel.map(o=>GUN[GUNI.indexOf(o.gun)]+" "+o.ders+(o.s?" "+o.s:"")).join(", "))}</b></div>`:""}${cak.length?`<div class="sum">⚠️ ${esc(cak.join(", "))} günü ders saatin antrenman ya da özel dersle çakışıyor. Geri dönüp değiştirebilirsin.</div>`:""}<div class="sum">⏰ Ders saatlerin: <b>${esc(ds)}</b> · ${tp}</div>${sinavListem().map(s=>`<div class="sum">🎓 ${esc(s.ad)}: <b>${daysTo(s.tarih)}</b> gün kaldı</div>`).join("")}`},ok:()=>true,nextLabel:()=>"Başlayalım! 🚀"}
+];
+function vKurulum(){const st=OB[OBi];
+ if(st.hello){setTimeout(()=>{const e=document.getElementById("hel");if(!e)return;let k=0;clearInterval(window._hi);window._hi=setInterval(()=>{const e2=document.getElementById("hel");if(!e2){clearInterval(window._hi);return}k=(k+1)%HELLO.length;e2.style.animation="none";e2.offsetHeight;e2.style.animation="";e2.textContent=HELLO[k]},1400)},50);
+  return `<div class="ob"><div class="hello" id="hel">${HELLO[0]}</div><p style="margin-top:20px">LGS Kampı'na hoş geldin! Bursluluk kampı başlıyor 🎓</p><div style="flex:1"></div><button class="next" onclick="obNext()">Başlayalım</button></div>`}
+ const f=v=>typeof v==="function"?v():v;
+ return `<div class="ob"><div class="dots">${OB.slice(1).map((_,i)=>`<i class="${i===OBi-1?"on":""}"></i>`).join("")}</div><div class="body"><div class="em">${st.em}</div><h1>${f(st.h)}</h1><p>${f(st.p)}</p>${st.body()}</div>
+ <button class="next" id="obnext" ${st.ok()?"":"disabled"} onclick="obNext()">${st.nextLabel?st.nextLabel():"Devam"}</button><button class="back" onclick="OBi--;render()">‹ Geri</button></div>`}
+function obNext(){clearInterval(window._hi);if(OBi<OB.length-1){OBi++;render();scrollTo(0,0);return}
+ S.setup=true;S.xp+=20;save();kayit("kurulum",{not:"Kurulum tamamlandı"});view="bugun";cur=todayISO();if(!dayPlan(cur))cur="2026-12-22";render();toast("🏁 "+rnd(P.motivasyon.gun_baslangic));
+ wa(`🎉 ${ad()} LGS Kampı'nı kurdu!\n🎓 Sınavlar: ${sinavListem().map(s=>s.ad+" "+s.tarih.slice(8)+"."+s.tarih.slice(5,7)).join(", ")}\n🎯 Hedef: ${hedefTxt()}\n💪 Zorlandığı: ${(S.zor||[]).join(", ")}\n⏰ Çalışma saati: ${saatTxt()} · Tempo: ${({esnek:"Esnek",orta:"Orta Şeker",simsiki:"Sımsıkı"})[S.tempo]}`)}
+
+// ---- Sabah Turu: ödüllü soru-cevap oyunları ----
+// Oyun turları yalnız MEB LGS çalışma kitaplarındaki sorulardan oluşur (meb/bank.json); uygulama kendi sorusunu üretmez.
+function rint(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function near(x,arr){const s=new Set([String(x)]);const out=[];for(const v of shuffle(arr)){if(!s.has(String(v))){s.add(String(v));out.push(v)}if(out.length===3)break}while(out.length<3){const v=x+rint(1,9)*(Math.random()<.5?-1:1);if(!s.has(String(v))){s.add(String(v));out.push(v)}}return out}
+function gcd(a,b){return b?gcd(b,a%b):a}
+const dersOyun=()=>["Karışık",...(typeof mebDersler==="function"&&mebDersler().length?mebDersler():D4)];
+function soruUret(ders){
+ if(typeof BANK==="undefined"||!BANK)return [];
+ const ds=ders==="Karışık"?(typeof mebDersler==="function"?mebDersler():D4):[ders];
+ const havuz=BANK.q.filter(q=>ds.includes(q.d));
+ const st=q=>(S.meb||{})[q.id];
+ // önce hiç görmediği veya yanlış yaptığı sorular, sonra diğerleri
+ const once=shuffle(havuz.filter(q=>!st(q)||((st(q).w||0)>0&&!(st(q).b>0)))),sonra=shuffle(havuz.filter(q=>!once.includes(q)));
+ return once.concat(sonra).slice(0,OYUN_N).map(q=>({meb:true,m:q,d:q.d,a:q.a,opts:["A","B","C","D"],ex:""}));
+}
+const OYUN_N=5,OYUN_SN=120;
+const sabahMi=()=>{const h=new Date().getHours();return h>=6&&h<9};
+let G=null;
+function vOyun(){
+ if(G&&G.i<G.q.length) return oyunSoru();
+ if(G&&G.done) return oyunSonuc();
+ const o=S.oyun||(S.oyun={tur:0,sabah:0,kusursuz:0,enIyiSeri:0,sandik:""});
+ const sab=sabahMi(), sandikHazir=sab&&o.sandik!==todayISO();
+ const rewards=(S.oduller||[]).slice().sort((a,b)=>a.xp-b.xp);const next=rewards.find(r=>!r.acik);
+ return `<header><h1>🎮 Oyun</h1><div class="mut">${sab?"🌅 Sabah turu saati! Tüm XP iki katı.":"Sabah 06.00-09.00 arası oynarsan XP iki katı."}</div></header>
+ <div class="card" style="border-left:8px solid #FACC15">🧢 ${esc(kocGunun(todayISO()))}</div>
+ ${sandikHazir?`<div class="quote">🎁 Bugünün sabah sandığı seni bekliyor: ilk turu bitir, +50 XP kap!</div>`:""}
+ ${next?`<div class="card">🏆 Sıradaki ödül: <b>${esc(next.ad)}</b><div style="background:#0F172A;border-radius:10px;height:14px;margin-top:8px;overflow:hidden"><div style="height:100%;width:${Math.min(100,100*S.xp/next.xp)}%;background:linear-gradient(90deg,#FACC15,#F97316)"></div></div><div class="mut">${S.xp} / ${next.xp} XP</div></div>`:(rewards.length?`<div class="card">🏆 Tüm ödülleri açtın! Babandan yenisini iste 😄</div>`:`<div class="card mut">🏆 Baban Ayarlar'dan ödül ekleyebilir (örn: sinema gecesi, 1500 XP).</div>`)}
+ <button class="btn" style="background:linear-gradient(90deg,#F59E0B,#DB2777)" onclick="maratonBasla()">🌅 Sabah Maratonu · hikâye + soru + sandık</button><div class="card mut">Sabah serisi: ${sabahSerisi()} gün · Rozetler: ${(S.sabahRozet||[]).join(", ")||"henüz yok"} (4, 14 ve 23 sabah üst üste)</div>
+ <h2>Hangi turu oynayalım?</h2><div class="grid">${dersOyun().map(d=>`<div class="tile" style="background:${d==="Karışık"?"linear-gradient(135deg,#7C3AED,#2563EB)":SUB[d]}" onclick="oyunBasla('${d}')">${d==="Karışık"?"🎲":ICO[d]} ${d}<small>${OYUN_N} MEB sorusu · ${OYUN_SN/60} dk</small></div>`).join("")}</div>
+ <h2>Rozetler</h2><div class="card">${rozetler().map(r=>`<span class="chip" style="display:inline-block;margin:4px;opacity:${r.ok?1:.35}">${r.ic} ${r.ad}</span>`).join("")}</div>
+ <div class="card mut">Toplam ${o.tur} tur · ${o.sabah} sabah turu · en iyi seri ${o.enIyiSeri}</div>`;
+}
+function rozetler(){const o=S.oyun||{};return [
+ {ic:"🐦",ad:"Erken Kuş (5 sabah turu)",ok:(o.sabah||0)>=5},{ic:"🌅",ad:"Sabah Şampiyonu (20 sabah turu)",ok:(o.sabah||0)>=20},
+ {ic:"💯",ad:"Kusursuz Tur",ok:(o.kusursuz||0)>=1},{ic:"🔥",ad:"10'luk Seri",ok:(o.enIyiSeri||0)>=10},{ic:"🎾",ad:"Ace Ustası (50 tur)",ok:(o.tur||0)>=50}]}
+function oyunBasla(d){const q=soruUret(d);if(!q.length){toast("MEB soruları yükleniyor, birkaç saniye sonra tekrar dene","#334155");return}G={d,q,i:0,dogru:0,seri:0,maxSeri:0,xp:0,sabah:sabahMi(),cevap:null};render();zamanla()}
+function zamanla(){clearInterval(G&&G.tm);if(!G)return;G.kalan=OYUN_SN;G.tm=setInterval(()=>{if(!G||G.cevap!==null){clearInterval(G&&G.tm);return}G.kalan--;const e=document.getElementById("kalan");if(e){e.textContent=G.kalan;e.parentElement.style.width=(G.kalan/OYUN_SN*100)+"%"}if(G.kalan<=0){clearInterval(G.tm);cevapla(-1)}},1000)}
+function oyunSoru(){const s=G.q[G.i];const c=SUB[s.d]||"#64748B";
+ return `<header><div class="mut">${G.d} turu · Soru ${G.i+1}/${G.q.length} · 🔥 ${G.seri} · ⭐ +${G.xp}</div></header>
+ <div style="margin:8px 16px;background:#1E293B;border-radius:10px;height:12px;overflow:hidden"><div style="height:100%;width:100%;background:${c};transition:width 1s linear"><span id="kalan" style="display:none">${G.kalan??OYUN_SN}</span></div></div>
+ <div class="mut" style="margin:0 16px 4px">${ICO[s.d]||""} ${esc(mebAd(s.m))}</div><div style="margin:4px 4px;background:#fff;border-radius:12px;overflow:hidden;border-left:5px solid ${c}" onclick="MB={q:[s.m],i:0};mebBuyut();MB=null">${mebResim(s.m)}</div>
+ <div class="row" style="margin:10px 12px;gap:8px">${s.opts.map((o,k)=>{let bg="";if(G.cevap!==null){if(o===s.a)bg="background:#16A34A";else if(k===G.cevap)bg="background:#DC2626"}return `<button class="btn sec" style="margin:0;font-size:22px;${bg}" ${G.cevap!==null?"disabled":""} onclick="cevapla(${k})">${o}</button>`}).join("")}</div>
+ ${G.cevap!==null?`<div class="card">${G.cevap>=0&&s.opts[G.cevap]===s.a?"✅ Doğru!":G.cevap<0?"⏰ Süre bitti. Doğrusu <b>"+s.a+"</b>. 📒 Yanlış defterine ekledim.":"💡 Doğrusu <b>"+s.a+"</b>. 📒 Yanlış defterine ekledim."}</div><button class="btn" onclick="sonraki()">${G.i+1<G.q.length?"Sıradaki ›":"Sonucu gör 🏁"}</button>`:""}`}
+function cevapla(k){if(!G||G.cevap!==null)return;clearInterval(G.tm);G.cevap=k;const s=G.q[G.i];
+ if(s.meb){const ok=k>=0&&typeof mebCevapla==="function"?mebCevapla(s.m,s.opts[k]):k>=0&&s.opts[k]===s.a;if(!ok&&typeof defterEkle==="function")defterEkle(s.m.id)}
+ if(k>=0&&s.opts[k]===s.a){G.dogru++;G.seri++;G.maxSeri=Math.max(G.maxSeri,G.seri);const kat=Math.min(3,1+Math.floor(G.seri/3));const x=10*kat*(G.sabah?2:1)+Math.round(Math.max(0,G.kalan||0)/12);G.xp+=x;if(G.seri%3===0)toast(`🔥 ${G.seri} seri! Puan çarpanı x${kat}`,"#F97316")}
+ else G.seri=0;render()}
+function sonraki(){G.i++;G.cevap=null;if(G.i>=G.q.length){bitir();return}render();zamanla()}
+function bitir(){const o=S.oyun||(S.oyun={tur:0,sabah:0,kusursuz:0,enIyiSeri:0,sandik:""});const once=rozetler().filter(r=>r.ok).length;
+ o.tur++;if(G.sabah)o.sabah++;if(G.dogru===G.q.length)o.kusursuz++;o.enIyiSeri=Math.max(o.enIyiSeri,G.maxSeri);
+ let bonus=0;if(G.sabah&&o.sandik!==todayISO()){o.sandik=todayISO();bonus=50}if(G.dogru===G.q.length)bonus+=50;
+ G.bonus=bonus;S.xp+=G.xp+bonus;G.yeniRozet=rozetler().filter(r=>r.ok).length>once;G.done=true;save();
+ const yeni=odulKontrol();
+ kayit("oyun",{ders:G.d,baslik:(G.sabah?"Sabah turu · ":"")+G.d,d:G.dogru,y:G.q.length-G.dogru});
+ if(G.sabah||G.dogru===G.q.length||yeni.length) wa(`${G.sabah?"🌅 Sabah turu":"🎮 Oyun turu"}: ${ad()} ${G.d} · ${G.dogru}/${G.q.length} doğru · +${G.xp+bonus} XP${G.dogru===G.q.length?" · 💯 kusursuz!":""}`);
+ render()}
+function oyunSonuc(){const p=G.dogru/G.q.length;const msg=p===1?"💯 Kusursuz tur! Efsanesin!":p>=.7?rnd(P.motivasyon.gorev_bitti):rnd(P.motivasyon.yanlis_cok);
+ return `<header><h1>🏁 Tur bitti</h1></header><div class="big" style="margin-top:20px">${p===1?"🏆":p>=.7?"🎉":"💪"}</div>
+ <div class="card" style="text-align:center"><div style="font-size:40px;font-weight:800">${G.dogru}/${G.q.length}</div><div>+${G.xp} XP${G.bonus?` · 🎁 bonus +${G.bonus}`:""}${G.sabah?" · 🌅 sabah x2":""}</div><div class="mut">En uzun seri: ${G.maxSeri}</div></div>
+ <div class="quote">${esc(msg)}</div>${G.yeniRozet?`<div class="card">🏅 Yeni rozet kazandın!</div>`:""}
+ <button class="btn" onclick="oyunBasla(G.d)">Bir tur daha 🔁</button><button class="btn sec" onclick="G=null;render()">Oyun menüsü</button>`}
+// Baba ödülleri: Ayarlar'da tanımlanır, XP eşiği geçilince açılır
+function odulKontrol(){const yeni=[];(S.oduller||[]).forEach(r=>{if(!r.acik&&S.xp>=r.xp){r.acik=todayISO();yeni.push(r)}});if(yeni.length){save();yeni.forEach((r,i)=>{setTimeout(()=>toast(`🎁 Ödül kazandın: ${r.ad}!`,"#7C3AED"),3000*(i+1));wa(`🎁 ${ad()} bir ödülü hak etti: ${r.ad} (${r.xp} XP)`)})}return yeni}
+function odulEkle(){const a=document.getElementById("oa").value.trim(),x=+document.getElementById("ox").value;if(!a||!x)return;(S.oduller=S.oduller||[]).push({ad:a,xp:x,acik:null});save();odulKontrol();render()}
+function odulAyar(){return `<div class="card"><h2 style="margin:0 0 6px">🎁 Ödüller (baba)</h2><div class="mut">XP eşiğine ulaşınca ödül açılır ve kutlama ekranı çıkar.</div>${(S.oduller||[]).map((r,i)=>`<div class="row" style="margin-top:8px;align-items:center"><div>${r.acik?"✅":"🔒"} ${esc(r.ad)} · ${r.xp} XP</div><button class="btn sec" style="margin:0;flex:0 0 52px" onclick="S.oduller.splice(${i},1);save();render()">✕</button></div>`).join("")}
+ <div class="row" style="margin-top:10px"><input id="oa" placeholder="Ödül (örn: sinema gecesi)"><input id="ox" type="number" inputmode="numeric" placeholder="XP" style="flex:0 0 90px"></div><button class="btn" onclick="odulEkle()">Ödül ekle</button></div>`}
+
+// ---- Koçundan: destekleyici, motive edici konuşmalar ----
+const KOC=[
+ "Bugün biraz daha çalışmak, yarın seçebileceğin kapıların sayısını artırır. Hangi kapıdan gireceğine sen karar vereceksin.",
+ "Bugün attığın küçük adımlar, yıllar sonra dönüp baktığında hayatının yönünü değiştiren adımlar olabilir. Bugünü küçümseme.",
+ "Şampiyonlar maç günü doğmaz; sessiz antrenmanlarda yetişir. Bugünkü 30 soru, senin sessiz antrenmanın.",
+ "Kimse seni başkalarıyla kıyaslamıyor. Tek rakibin dünkü sen. Bugün ondan bir sayı önde bitir.",
+ "Zor gelen konu, aslında sana en çok puan kazandıracak konu. Zorlandığın yerde büyüyorsun.",
+ "Yorgun olduğun gün yaptığın çalışma, en değerli çalışmadır. Bugün yalnızca ilk görevi bitir, gerisi gelir.",
+ "Hata yapmak öğrenmenin parçası. Her yanlış, sınav günü sana yanlış yaptırmayacak bir ders.",
+ "Kortta bir puanı kaybetmek maçı kaybetmek değildir. Kötü geçen bir gün de sezonu bitirmez. Yarın yeniden servis senin.",
+ "Bugün 1 saat odaklanmak, 3 saat dağınık çalışmaktan değerlidir. Telefonu uzağa koy, sadece 25 dakika başla.",
+ "Hayal ettiğin okul seni bekliyor. Her tamamladığın görev, o okulun kapısına doğru bir adım.",
+ "Disiplin, motivasyon bittiğinde seni devam ettiren şeydir. Bugün canın istemese de başla; istek çalışırken gelir.",
+ "Sen hem kortta hem masada savaşan birisin. İkisini birlikte yürütmek kolay değil ve sen bunu yapıyorsun. Gurur duy.",
+ "Büyük hedefler, küçük günlerin toplamıdır. Bugün o günlerden biri.",
+ "Bugün çözdüğün her soru, sınav salonunda tanıdık bir yüz gibi karşına çıkacak.",
+ "Çalışmak bazen sıkıcıdır, ama hedefe ulaşmanın verdiği his her şeye değer. O anı hayal et.",
+ "Ailen seninle gurur duyuyor; sadece sonuç için değil, gösterdiğin emek için.",
+ "Bir set daha. Bir soru daha. Bir paragraf daha. Fark, bu 'bir daha'larda oluşuyor.",
+ "Zihnin bir kas gibi; düzenli çalıştıkça güçleniyor. Bugün antrenman günü.",
+ "Sınav günü sakin olan, hazırlık günlerinde düzenli olandır. Bugünkü düzenin, o günkü sakinliğin olacak.",
+ "Bugün istediğin kadar mükemmel olmak zorunda değilsin. Sadece dünden biraz daha iyi ol.",
+ "Başarı tesadüf değildir; her gün tekrarlanan küçük seçimlerin sonucudur. Bugünkü seçimin: başlamak.",
+ "İnsan neye emek verirse onu büyütür. Bugün geleceğine emek ver.",
+ "Molalar da planın parçası. Çalış, dinlen, yeniden çalış. Böyle kazanılır.",
+ "Unutma: bugün yorulduğun her dakika, haziranda gülümseyeceğin bir an olarak geri dönecek.",
+];
+const kocGunun=iso=>KOC[Math.floor(new Date(iso+"T12:00:00")/864e5)%KOC.length];
+
+// ---- Sabah Maratonu: hikâye + soru + ödül (sosyal medya yerine) ----
+// Oyuncu bilgileri kaynaklardan kontrol edildi (22 Aralık 2026). Her şey Türkçe.
+const HIKAYE=[
+ {e:"🎾",o:"Naomi Osaka",renk:"linear-gradient(160deg,#DB2777,#7C3AED)",stat:"4",sl:"Grand Slam",m:"Naomi 2018 ve 2020'de US Open'ı, 2019 ve 2021'de Avustralya Açık'ı kazandı. Dört Grand Slam finali, dördünde de kupa. 2019'da dünya 1 numarası oldu."},
+ {e:"🔁",o:"Naomi Osaka",renk:"linear-gradient(160deg,#F97316,#DB2777)",stat:"2025",sl:"geri dönüş yılı",m:"Naomi anne olduktan sonra kortlara döndü. 2025'te Montreal'de finale çıktı, US Open'da Coco Gauff'u yenip yarı finale kadar yükseldi. Ara vermek, bitirmek değil."},
+ {e:"👑",o:"Serena Williams",renk:"linear-gradient(160deg,#111827,#7C3AED)",stat:"23",sl:"Grand Slam tekler",m:"Serena 23 Grand Slam tekler şampiyonluğu kazandı; Açık Dönem'de bir kadın oyuncunun ulaştığı en yüksek sayı bu. İlkini 1999 US Open finalinde Martina Hingis'i yenerek aldı."},
+ {e:"💪",o:"Serena Williams",renk:"linear-gradient(160deg,#0EA5E9,#1E3A8A)",stat:"2017",sl:"Avustralya Açık",m:"Serena 2017 Avustralya Açık'ı hamileyken kazandı, finalde ablası Venus'u yendi. Turnuva boyunca tek yaptığı, önündeki maça odaklanmaktı."},
+ {e:"🥇",o:"Serena Williams",renk:"linear-gradient(160deg,#16A34A,#065F46)",stat:"319",sl:"hafta dünya 1 numarası",m:"319 hafta dünya 1 numarası. Altı yıldan fazla en tepede. Orada şansla kalınmaz; her hafta aynı işi yeniden yapmak gerekir."},
+ {e:"🇹🇷",o:"Zeynep Sönmez",renk:"linear-gradient(160deg,#DC2626,#7F1D1D)",stat:"6-2 6-1",sl:"ilk WTA şampiyonluğu",m:"Zeynep Sönmez, Kasım 2024'te Meksika'daki Mérida turnuvasını 22 yaşında kazandı. Dünya 127 numarasıyken girdiği turnuvayı finalde 6-2, 6-1'le bitirdi."},
+ {e:"🧱",o:"Rafael Nadal",renk:"linear-gradient(160deg,#EA580C,#7C2D12)",stat:"14",sl:"Roland Garros kupası",m:"Rafa, Roland Garros'u 14 kez kazandı. Aynı turnuva, aynı toprak kort, 14 kupa. Doğru yapılan tekrar, kimsenin kopyalayamayacağı bir şeye dönüşür."},
+ {e:"⚡",o:"Carlos Alcaraz",renk:"linear-gradient(160deg,#2563EB,#0F172A)",stat:"19",sl:"yaşında dünya 1 numarası",m:"Carlos Alcaraz 2022'yi 19 yaşında dünya 1 numarası olarak bitirdi; bunu başaran en genç oyuncu oldu. O seviyeye bir günde değil, her gün biraz ekleyerek geldi."},
+];
+const ROZET_SABAH=[{n:4,ad:"Osaka Rozeti",ic:"🎾",ack:"4 sabah üst üste, Naomi'nin 4 Grand Slam'i kadar"},{n:14,ad:"Rafa Rozeti",ic:"🧱",ack:"14 sabah üst üste, 14 Roland Garros"},{n:23,ad:"Serena Rozeti",ic:"👑",ack:"23 sabah üst üste, 23 Grand Slam"}];
+let M=null;
+function sabahSerisi(){const g=(S.sabahGun||[]);let n=0,iso=todayISO();if(!g.includes(iso))iso=addDays(iso,-1);while(g.includes(iso)){n++;iso=addDays(iso,-1)}return n}
+function maratonBasla(){const dn=Math.floor(new Date(todayISO()+"T12:00:00")/864e5);const h1=HIKAYE[(dn*2)%HIKAYE.length],h2=HIKAYE[(dn*2+1)%HIKAYE.length];
+ const mq=(typeof mebSet==="function"&&BANK)?mebSet(6):[];if(mq.length<6){toast("MEB soruları yükleniyor, birkaç saniye sonra tekrar dene","#334155");return}const q=mq.map(m=>({t:"meb",m}));
+ M={i:0,dogru:0,xp:0,adim:[{t:"giris"},{t:"hik",h:h1},...q.slice(0,3),{t:"hik",h:h2},...q.slice(3,6),{t:"sandik"}],cevap:null};
+ view="maraton";render()}
+function vMaraton(){if(!M)return vOyun();const a=M.adim[M.i];const N=M.adim.length;
+ const bar=`<div style="display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px">${M.adim.map((_,k)=>`<div style="flex:1;height:4px;border-radius:2px;background:${k<M.i?"#fff":k===M.i?"#ffffffcc":"#ffffff33"}"></div>`).join("")}</div>`;
+ const wrap=(bg,inner,tap)=>`<div class="ob" style="background:${bg};padding:0" ${tap?'onclick="mIleri()"':""}>${bar}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px 30px">${inner}</div></div>`;
+ if(a.t==="giris"){const sr=sabahSerisi();return wrap("radial-gradient(circle at 50% 20%,#F59E0B,#7C2D12 70%)",`<div class="em">🌅</div><h1 style="font-size:34px;text-align:center">Günaydın ${esc(ad())}!</h1><p style="text-align:center;color:#FDE68A">Telefonu eline aldın, o zaman ilk 10 dakika bizim 😄<br>2 tenis hikâyesi, 6 soru, 1 sandık.</p><div class="sum" style="text-align:center">🔥 Sabah serin: <b>${sr}</b> gün</div><p style="text-align:center;margin-top:20px;opacity:.8">Devam etmek için dokun</p>`,true)}
+ if(a.t==="hik"){const h=a.h;return wrap(h.renk,`<div style="font-size:14px;opacity:.85">Sabah hikâyesi · ${esc(h.o)}</div><div style="font-size:92px;font-weight:900;line-height:1;margin:18px 0 4px">${esc(h.stat)}</div><div style="font-size:18px;font-weight:700;opacity:.9">${esc(h.sl)}</div><div style="font-size:48px;margin:14px 0">${h.e}</div><p style="text-align:left;color:#fff;font-size:20px;line-height:1.45">${esc(h.m)}</p><p style="text-align:center;margin-top:24px;opacity:.75;font-size:14px">Devam için dokun</p>`,true)}
+ if(a.t==="soru"){const s=a.s;const c=SUB[s.d]||"#64748B";
+  return wrap("#0F172A",`<div class="mut" style="margin-bottom:8px">${ICO[s.d]} ${s.d} · ⭐ +${M.xp}</div><div class="card" style="margin:0 0 10px;border-left:8px solid ${c};font-size:21px;font-weight:700">${esc(s.q)}</div>${s.opts.map((o,k)=>{let bg="";if(M.cevap!==null){if(o===s.a)bg="background:#16A34A";else if(k===M.cevap)bg="background:#DC2626"}return `<button class="btn sec" style="margin:6px 0;width:100%;text-align:left;${bg}" ${M.cevap!==null?"disabled":""} onclick="mCevap(${k})">${esc(o)}</button>`}).join("")}${M.cevap!==null?`<div class="card" style="margin:8px 0">${s.opts[M.cevap]===s.a?"✅ Ace!":"💡 Doğrusu: <b>"+esc(s.a)+"</b>"}<div class="mut">${esc(s.ex)}</div></div><button class="btn" style="width:100%;margin:6px 0" onclick="mIleri()">Devam ›</button>`:""}`,false)}
+ if(a.t==="meb"){const q=a.m;const c=SUB[q.d]||"#64748B";
+  return wrap("#0F172A",`<div class="mut" style="margin-bottom:6px">${ICO[q.d]||""} ${esc(mebAd(q))} · ⭐ +${M.xp}</div><div style="background:#fff;border-radius:12px;overflow:hidden;border-left:6px solid ${c}" onclick="event.stopPropagation();MB={q:[q],i:0};mebBuyut();MB=null">${mebResim(q)}</div><div class="row" style="gap:8px;margin-top:10px">${["A","B","C","D"].map(hf=>{let bg="";if(M.cevap!==null){if(hf===q.a)bg="background:#16A34A";else if(hf===M.cevap)bg="background:#DC2626"}return `<button class="btn sec" style="margin:0;font-size:22px;${bg}" ${M.cevap!==null?"disabled":""} onclick="mMeb('${hf}')">${hf}</button>`}).join("")}</div>${M.cevap!==null?`<div class="card" style="margin:8px 0">${M.cevap===q.a?"✅ Ace!":"💡 Doğrusu <b>"+q.a+"</b>, yarın tekrar gelecek."}</div><button class="btn" style="width:100%;margin:6px 0" onclick="mIleri()">Devam ›</button>`:""}`,false)}
+ if(a.t==="sandik"){return wrap("radial-gradient(circle at 50% 30%,#FACC15,#7C3AED 75%)",M.acildi?`<div class="em">🏆</div><h1 style="text-align:center">${M.dogru}/6 doğru</h1><p style="text-align:center">+${M.xp} XP${M.bonus?` · sandıktan +${M.bonus}`:""}</p>${M.rozet?`<div class="sum" style="text-align:center">🏅 Yeni rozet: <b>${esc(M.rozet.ad)}</b><br><small>${esc(M.rozet.ack)}</small></div>`:""}<div class="sum">🧢 ${esc(kocGunun(todayISO()))}</div><button class="btn" style="width:100%;margin-top:14px" onclick="M=null;go('bugun')">Bugünün planına geç 🎯</button>`:`<div class="em" style="font-size:110px">🎁</div><h1 style="text-align:center">Sandığı aç!</h1><p style="text-align:center">Sabah maratonunu bitirdin.</p><button class="next" onclick="mSandik()">Aç</button>`,false)}
+}
+function mMeb(h){if(M.cevap!==null)return;M.cevap=h;const q=M.adim[M.i].m;if(mebCevapla(q,h)){M.dogru++;M.xp+=15*(sabahMi()?2:1)}else{M.yanlis=(M.yanlis||[]).concat(mebAd(q));if(typeof defterEkle==="function")defterEkle(q.id)}render()}
+function mIleri(){if(!M)return;if((M.adim[M.i].t==="soru"||M.adim[M.i].t==="meb")&&M.cevap===null)return;M.i++;M.cevap=null;if(M.i>=M.adim.length)M.i=M.adim.length-1;render()}
+function mCevap(k){if(M.cevap!==null)return;M.cevap=k;const s=M.adim[M.i].s;if(s.opts[k]===s.a){M.dogru++;M.xp+=10*(sabahMi()?2:1)}render()}
+function mSandik(){const t=todayISO();S.sabahGun=S.sabahGun||[];const ilk=!S.sabahGun.includes(t);if(ilk)S.sabahGun.push(t);
+ M.bonus=ilk?50:0;S.xp+=M.xp+M.bonus;const sr=sabahSerisi();S.sabahRozet=S.sabahRozet||[];
+ const yeni=ROZET_SABAH.find(r=>sr>=r.n&&!S.sabahRozet.includes(r.ad));if(yeni){S.sabahRozet.push(yeni.ad);M.rozet=yeni}
+ M.acildi=true;save();odulKontrol();
+ kayit("oyun",{ders:"Karışık",baslik:"Sabah Maratonu",d:M.dogru,y:6-M.dogru,not:(M.yanlis||[]).length?"Yanlışlar: "+M.yanlis.join("; "):""});
+ wa(`🌅 ${ad()} sabah maratonunu bitirdi: ${M.dogru}/6 doğru · +${M.xp+M.bonus} XP · seri ${sr} gün${yeni?` · 🏅 ${yeni.ad}`:""}`);render()}
+
+// ---- MEB Soru Bankası: kitaptaki sorular, kitabın cevap anahtarı, aralıklı tekrar ----
+let BANK=null;const MEB_ARA=[0,1,3,7,14,30];
+function mebYukle(){fetch("meb/bank.json").then(r=>r.json()).then(b=>{BANK=b;if(view==="bugun"||view==="meb")render()}).catch(()=>{})}
+function mebDurum(id){S.meb=S.meb||{};return S.meb[id]}
+function mebDersler(){if(!BANK)return[];const ds=[...new Set(BANK.q.map(q=>q.d))];return LGSACIK()?ds:ds.filter(d=>D4.includes(d))}
+// sınavda çok soru çıkan konular daha sık gelir: LGS'nin 1. dönem ağırlıklı sınavlarındaki (2020, 2023) konu dağılımı ve bursluluk sınavının ders soru sayıları (Türkçe 25, Matematik 25, Fen 20, İnkılap 20)
+const MEB_DERS_SORU={"Türkçe":25,"Matematik":25,"Fen":20,"İnkılap":20};
+const MEB_SIK={m1:7,m2:6.5,m3:6.5,f1:3.5,f2:5,f3:2.5,f4:4,i1:2,i2:3,i3:2.5,t1:1,t2:1,t3:1,t4:1};
+function mebSinavSoru(k){const kk=BANK.kitaplar.find(x=>x.k===k);if(!kk)return 0;const top=BANK.kitaplar.filter(x=>x.d===kk.d).reduce((a,x)=>a+(MEB_SIK[x.k]||1),0);return (MEB_DERS_SORU[kk.d]||20)*(MEB_SIK[k]||1)/top}
+// konunun ağırlığı: sınavdaki payı × (Meriç'in kendi değerlendirmesi, 8 cevaptan sonra gerçek doğru oranı)
+function mebAgirlik(k,st){let f={iyi:0.8,orta:1,zor:1.3}[(S.oz||{})[k]]||1;if(st&&st.n>=8)f=Math.max(0.6,Math.min(1.6,1+(0.8-st.acc)));return mebSinavSoru(k)*f}
+function mebSet(n,ders,kon){if(!BANK)return[];const t=todayISO();let qs=BANK.q.filter(q=>mebDersler().includes(q.d)&&(!ders||q.d===ders)&&(!kon||q.k===kon));
+ const due=qs.filter(q=>{const s=mebDurum(q.id);return s&&s.due<=t&&s.b<5}).sort((a,b)=>mebDurum(a.id).due<mebDurum(b.id).due?-1:1);
+ const yeni=qs.filter(q=>!mebDurum(q.id));
+ // yeni soruları konulara ağırlığa göre dağıt: her boşluğa, ağırlığına göre en az görülmüş konu
+ const byK={};yeni.forEach(q=>(byK[q.k]=byK[q.k]||[]).push(q));const ST={};mebKonuStat().forEach(o=>ST[o.k]=o);
+ const W={},G={};Object.keys(byK).forEach(k=>{W[k]=Math.max(0.01,mebAgirlik(k,ST[k]));G[k]=(ST[k]||{gor:0}).gor});const ny=[];
+ const rvMax=Math.round(n*2/3);
+ while(ny.length<n-Math.min(rvMax,due.length)){const ks=Object.keys(byK).filter(k=>byK[k].length);if(!ks.length)break;
+  ks.sort((a,b)=>G[a]/W[a]-G[b]/W[b]);const k=ks[0];ny.push(byK[k].shift());G[k]++}
+ const rv=due.slice(0,n-ny.length);return rv.concat(ny).slice(0,n)}
+function mebSay(){if(!BANK)return{tekrar:0,yeni:0,ogr:0,top:0};const t=todayISO();const qs=BANK.q.filter(q=>mebDersler().includes(q.d));let tekrar=0,yeni=0,ogr=0;
+ qs.forEach(q=>{const s=mebDurum(q.id);if(!s)yeni++;else{if(s.due<=t&&s.b<5)tekrar++;if(s.b>=3)ogr++}});return{tekrar,yeni,ogr,top:qs.length}}
+function mebCevapla(q,harf){S.meb=S.meb||{};const s=S.meb[q.id]||{b:0,n:0,w:0};s.n++;const ok=harf===q.a;
+ if(ok)s.b=Math.min(5,s.b+1);else{s.b=0;s.w++}s.due=addDays(todayISO(),ok?MEB_ARA[s.b]:1);s.son=todayISO();S.meb[q.id]=s;
+ S.mebGun=S.mebGun||{};const g=S.mebGun[todayISO()]||{d:0,y:0};ok?g.d++:g.y++;S.mebGun[todayISO()]=g;save();return ok}
+// soru görselleri birkaç soruluk paketlerde: p=paket, y=paketteki yeri, h/w=boyut, P=paket yüksekliği
+function mebResim(q){const tik=q.id?` onclick="event.stopPropagation();soruBuyutId('${q.id}')" style="cursor:zoom-in"`:"";if(!q.p)return `<img src="${q.img}" alt="Soru ${q.no}"${tik} style="width:100%;display:block">`;const pos=q.P>q.h?(100*q.y/(q.P-q.h)):0;return `<div${tik}><div role="img" aria-label="Soru ${q.no}" style="width:100%;aspect-ratio:${q.w}/${q.h};background:#fff url(${q.p}) no-repeat;background-size:100% auto;background-position:0 ${pos.toFixed(4)}%"></div></div>`}
+// --- soruyu tam ekranda büyüt: kırpıp keskin resim olarak gösterir, + ve − ile ya da çift dokunuşla yakınlaşır ---
+let ZM={z:1,src:""};
+function soruBuyutId(id){const q=typeof soruBul==="function"?soruBul(id):(BANK?BANK.q.find(x=>x.id===id):null);if(q)soruBuyut(q)}
+function soruBuyut(q){let o=document.getElementById("zoomv");if(!o){o=document.createElement("div");o.id="zoomv";o.style.cssText="position:fixed;inset:0;z-index:99;background:#0B1220;display:flex;flex-direction:column";document.body.appendChild(o)}
+ ZM.z=1;o.innerHTML=`<div style="display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid #ffffff1a"><button class="chip" style="font-size:22px;min-width:48px" onclick="zoomAyar(-1)" aria-label="Küçült">−</button><button class="chip" style="font-size:22px;min-width:48px" onclick="zoomAyar(1)" aria-label="Büyüt">+</button><span id="zoomt" class="mut" style="flex:1;text-align:center">%100</span><button class="chip" style="font-size:16px" onclick="zoomKapat()">Kapat ✕</button></div><div id="zooms" style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff"><img id="zoomi" alt="Soru ${q.no}" style="display:block;width:min(100%,1000px);max-width:none;margin:0 auto" ondblclick="zoomAyar(ZM.z>=2?-9:1)"></div><div class="mut" style="text-align:center;padding:6px 10px calc(8px + env(safe-area-inset-bottom));font-size:13px">+ ile büyüt, parmağınla kaydır. Çift dokunuş da büyütür.</div>`;
+ o.style.display="flex";const img=document.getElementById("zoomi");
+ if(!q.p){img.src=q.img;return}
+ const im=new Image();im.onload=()=>{const sc=im.naturalWidth/q.w,c=document.createElement("canvas");c.width=im.naturalWidth;c.height=Math.round(q.h*sc);c.getContext("2d").drawImage(im,0,Math.round(q.y*sc),c.width,c.height,0,0,c.width,c.height);try{img.src=c.toDataURL("image/png")}catch(e){img.src=q.p}};im.src=q.p}
+function zoomAyar(d){const L=[1,1.5,2,3];let i=L.indexOf(ZM.z);i=Math.max(0,Math.min(L.length-1,d<-1?0:i+d));const s=document.getElementById("zooms"),img=document.getElementById("zoomi");if(!s||!img)return;const cx=(s.scrollLeft+s.clientWidth/2)/s.scrollWidth,cy=(s.scrollTop+s.clientHeight/2)/s.scrollHeight;ZM.z=L[i];img.style.width=Math.round(ZM.z*Math.min(s.clientWidth||1000,1000))+"px";document.getElementById("zoomt").textContent="%"+Math.round(ZM.z*100);s.scrollLeft=cx*s.scrollWidth-s.clientWidth/2;s.scrollTop=cy*s.scrollHeight-s.clientHeight/2}
+function zoomKapat(){const o=document.getElementById("zoomv");if(o){o.style.display="none";o.innerHTML=""}}
+function mebAd(q){if(!q.k){const d=typeof denBul==="function"?denBul(String(q.id).split(":")[1]):null;return `${q.d} · ${d?d.ad:"deneme"} · soru ${q.no}`}const k=BANK.kitaplar.find(x=>x.k===q.k);return `${q.d} ${k?k.u+(q.d==="Türkçe"?". tema":". ünite"):""} · soru ${q.no}`}
+// --- günlük soru sayısını Meriç seçer: her seçeneğin sınava kadar ne getirdiğini gösterir ---
+const MEB_TEMPO=[{n:12,ad:"Hafif",dk:20},{n:24,ad:"Dengeli",dk:35},{n:36,ad:"Güçlü",dk:55},{n:48,ad:"Tam gaz",dk:70}];
+function mebTahmin(n){if(!BANK)return null;const gun=Math.max(1,daysTo("2027-01-17"));const t=todayISO();
+ const qs=BANK.q.filter(q=>mebDersler().includes(q.d));const top=qs.length;
+ const bas=qs.filter(q=>mebDurum(q.id)).map(q=>{const s=mebDurum(q.id);return{b:s.b,due:Math.max(0,daysTo(s.due))}});
+ const yeni0=top-bas.length;let gor=0,otur=0,R=3;
+ for(let r=0;r<R;r++){let x=(r+1)*2654435761>>>0;const rnd=()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296};
+  const st=bas.map(o=>({b:o.b,due:o.due}));let yeni=yeni0;
+  for(let d=0;d<gun;d++){const due=st.filter(o=>o.due<=d&&o.b<5).sort((a,b)=>a.due-b.due);const rvMax=Math.round(n*2/3);
+   let ny=Math.min(yeni,n-Math.min(rvMax,due.length));const rv=due.slice(0,n-ny);yeni-=ny;
+   const bugun=rv.concat(Array.from({length:ny},()=>{const o={b:0,due:d};st.push(o);return o}));
+   bugun.forEach(o=>{const ok=rnd()<0.75;o.b=ok?Math.min(5,o.b+1):0;o.due=d+(ok?MEB_ARA[o.b]:1)})}
+  gor+=st.length;otur+=st.filter(o=>o.b>=2).length}
+ return{gun,top,gor:Math.round(gor/R),otur:Math.round(otur/R)}}
+function mebTempoHtml(){const sec=S.mebGunluk;const gun=Math.max(1,daysTo("2027-01-17"));
+ return `<div class="mut" style="margin-bottom:10px">Sınava <b>${gun} gün</b> var, kitapta <b>${BANK.q.filter(q=>mebDersler().includes(q.d)).length}</b> soru. Her gün kaç soru çözeceğini sen seç. Aşağıdaki sayılar tahmin: yaklaşık 4 sorudan 3'ünü doğru yaptığını varsaydım. Yanlış yaptığın soru ertesi gün, doğru yaptığın birkaç gün sonra yine gelir; günün en az üçte biri hep yeni soru olur.</div>
+ ${MEB_TEMPO.map(o=>{const p=mebTahmin(o.n);const yuz=Math.round(100*p.gor/p.top);return `<button class="opt ${sec===o.n?"on":""}" style="min-width:100%;text-align:left;margin:6px 0" onclick="mebTempoSec(${o.n})"><b>${o.ad} · günde ${o.n} soru</b> <span style="opacity:.75">(yaklaşık ${o.dk} dk)</span><small style="display:block;margin-top:4px;line-height:1.45">Sınava kadar <b>${p.gor}</b> farklı soru görürsün (kitabın %${yuz}'i). Bunların yaklaşık <b>${p.otur}</b> tanesini en az iki kez doğru yapıp iyice oturtursun.${o.n===12?" Kalan sorular sınavdan önce hiç karşına çıkmaz.":o.n===48?" Her gün uzun bir oturum, antrenman günlerinde zorlayabilir.":""}</small></button>`}).join("")}
+ <div class="mut" style="margin-top:8px">Sabah Maratonu'ndaki 6 MEB sorusu bunlara ek. Seçimini istediğin zaman MEB ekranından değiştirebilirsin.</div>`}
+function mebTempoAc(){openSheet(`<h2 style="margin:0 0 6px">📘 Günde kaç soru?</h2>${mebTempoHtml()}<button class="btn sec" onclick="closeSheet()">Kapat</button>`)}
+function mebTempoSec(n){const eski=S.mebGunluk;S.mebGunluk=n;save();closeSheet();render();toast(`Günde ${n} soru seçtin 💪`);
+ if(eski!==n)kayit("tempo",{ders:"MEB",baslik:"Günlük MEB soru sayısı seçildi",not:`${eski?eski+" yerine ":""}günde ${n} soru`})}
+
+// --- set ekranı ---
+let MB=null;
+function mebBasla(ders,kon){if(!S.ozTarih){ozAc(true);return}if(!S.mebGunluk){mebTempoAc();return}const sec=mebSet(S.mebGunluk||12,ders,kon);if(!sec.length){toast("Bugünlük soru kalmadı, harika!");return}MB={q:sec,i:0,cev:null,d:0,y:0,yanlis:[]};view="mebsoru";render();scrollTo(0,0)}
+function vMebSoru(){if(!MB)return vMeb();const q=MB.q[MB.i];const s=mebDurum(q.id);const c=SUB[q.d]||"#64748B";
+ return `<div style="padding:calc(10px + env(safe-area-inset-top)) 14px 6px;display:flex;gap:4px">${MB.q.map((_,k)=>`<div style="flex:1;height:4px;border-radius:2px;background:${k<MB.i?"#22C55E":k===MB.i?c:"#ffffff22"}"></div>`).join("")}</div>
+ <div class="mut" style="margin:4px 16px">${ICO[q.d]||""} ${esc(mebAd(q))}${MB.gece?" · 📒 gece tekrarı":s?` · ${s.b>0?"tekrar":"dün kaçırdın, tekrar"}`:" · yeni"}</div>
+ <div style="margin:6px 4px;background:#fff;border-radius:12px;overflow:hidden;border-left:5px solid ${c}">${mebResim(q)}</div>
+ <div class="mut" style="margin:0 16px;font-size:12px">Soruya dokun, tam ekranda büyüsün.</div>
+ <div class="row" style="margin:10px 12px;gap:8px">${["A","B","C","D"].map(h=>{let bg="";if(MB.cev){if(h===q.a)bg="background:#16A34A";else if(h===MB.cev)bg="background:#DC2626"}return `<button class="btn sec" style="margin:0;font-size:22px;${bg}" ${MB.cev?"disabled":""} onclick="mebSec('${h}')">${h}</button>`}).join("")}</div>
+ ${MB.cev?`<div class="card">${MB.gece?(MB.cev===q.a?((S.defter||{})[q.id]?"✅ Doğru! Bir gece daha doğru yaparsan defterden çıkıyor.":"✅ Doğru! İki gece üst üste doğru: bu soru defterden çıktı 🎉"):"💡 Doğrusu <b>"+q.a+"</b>. Defterde kalıyor, yarın gece yine soracağım."):MB.cev===q.a?"✅ Doğru! Bu soru "+(MEB_ARA[(mebDurum(q.id)||{}).b]||30)+" gün sonra tekrar gelecek.":"💡 Doğrusu <b>"+q.a+"</b>. 📒 Yanlış defterine ekledim: bu gece son tekrarda yine soracağım, yarın da tekrar gelecek."}</div>
+ <div class="row" style="margin:0 12px;gap:8px"><button class="btn" style="margin:0" onclick="mebIleri()">${MB.i+1<MB.q.length?"Sonraki ›":"Bitir 🏁"}</button></div>`:""}
+ <button class="btn sec" onclick="MB=null;go('meb')">Çık</button>`}
+function mebBuyut(){soruBuyut(MB.q[MB.i])}
+function mebSec(h){if(MB.cev)return;MB.cev=h;const q=MB.q[MB.i];const ok=MB.gece?defterCevap(q.id,h===q.a):mebCevapla(q,h);if(ok){MB.d++;S.xp+=15*(typeof sabahMi==="function"&&sabahMi()?2:1)}else{MB.y++;MB.yanlis.push(q);if(!MB.gece)defterEkle(q.id)}save();render()}
+function mebIleri(){if(MB.i+1<MB.q.length){MB.i++;MB.cev=null;render();scrollTo(0,0);return}mebBitir()}
+function mebBitir(){const m=MB;if(m.gece){geceBitir(m);return}const top=m.d+m.y;const dersler=[...new Set(m.q.map(q=>q.d))];
+ kayit("meb",{ders:dersler.join(", "),baslik:"MEB kitabı soruları",d:m.d,y:m.y,not:m.yanlis.length?"Yanlışlar: "+m.yanlis.map(mebAd).join("; "):"Hepsi doğru"});
+ if(top>=6)wa(`📘 ${ad()} MEB kitabından ${top} soru çözdü: ${m.d} doğru, ${m.y} yanlış.${m.yanlis.length?" Yanlışlar yarın tekrar gelecek.":""}`);
+ MB=null;view="meb";render();toast(`${m.d}/${top} doğru · +${m.d*15} XP`);mebSonuc(m)}
+function vMeb(){const s=mebSay();if(!BANK)return `<header><h1>📘 MEB Soruları</h1></header><div class="card">Sorular yükleniyor. İnternet yoksa bir kez bağlanınca hep açılır.</div>`;
+ const dersler=mebDersler();
+ return `<header><h1>📘 MEB Soruları</h1><div class="mut">Sorular MEB'in LGS Çalışma Kitabı'ndan, cevaplar kitabın cevap anahtarından. Yanlış yaptığın soru ertesi gün, doğru yaptığın 1, 3, 7, 14 ve 30 gün sonra tekrar gelir.</div></header>
+ ${S.ozTarih?"":`<div class="card" style="border-left:8px solid #F59E0B"><b>🙋 Önce sen söyle: hangi konularda iyisin?</b><div class="mut" style="margin:6px 0">Her konu için bir dokunuş. Buna göre zorlandığın konulardan biraz daha çok soru gelir.</div><button class="btn" style="margin:0" onclick="ozAc(true)">Konuları değerlendir</button></div>`}
+ <button class="btn sec" onclick="go('rapor')">📊 Raporum: hangi konuda nasılım?</button>
+ ${geceKart()}
+ <div class="chips"><div class="chip">🔁 Bugün tekrar <b>${s.tekrar}</b></div><div class="chip">🆕 Yeni <b>${s.yeni}</b></div><div class="chip">🧠 Öğrenildi <b>${s.ogr}/${s.top}</b></div></div>
+ ${S.mebGunluk?"":`<div class="card"><b>📘 Önce günde kaç soru çözeceğini seç</b><div style="margin-top:8px">${mebTempoHtml()}</div></div>`}
+ <button class="btn" onclick="mebBasla()">▶️ Bugünün seti${S.mebGunluk?` (${Math.min(S.mebGunluk,s.tekrar+s.yeni)} soru)`:": önce günlük sayını seç"}</button>
+ ${BANK.kitaplar.filter(k=>dersler.includes(k.d)).map(k=>{const qs=BANK.q.filter(q=>q.k===k.k);const o=qs.filter(q=>(mebDurum(q.id)||{}).b>=3).length;const g=qs.filter(q=>mebDurum(q.id)).length;
+  return `<div class="card" style="border-left:8px solid ${SUB[k.d]||"#64748B"}"><b>${ICO[k.d]||""} ${esc(k.ad)}</b>${k.d!=="Türkçe"?`<div class="mut">📝 Sınavda tahminen ${Math.round(mebSinavSoru(k.k))} soru</div>`:""}<div class="mut">${g}/${qs.length} görüldü · ${o} öğrenildi</div><div style="height:8px;background:#ffffff22;border-radius:4px;margin-top:6px"><div style="height:8px;width:${Math.round(100*o/qs.length)}%;background:${SUB[k.d]||"#64748B"};border-radius:4px"></div></div><button class="btn sec" style="margin:8px 0 0" onclick="mebBasla('${k.d}','${k.k}')">Bu konudan çalış</button></div>`}).join("")}
+ <div class="card mut">Günlük soru sayısı: <b>${S.mebGunluk?S.mebGunluk:"henüz seçmedin"}</b>${S.mebGunluk?(()=>{const p=mebTahmin(S.mebGunluk);return ` · bu tempoyla sınava kadar yaklaşık ${p.gor} farklı soru`})():""} <button class="btn sec" style="width:auto;display:inline-block;margin:0 0 0 6px;padding:4px 12px" onclick="mebTempoAc()">${S.mebGunluk?"Değiştir":"Seç"}</button></div>`}
+
+
+// ---- Rapor: konu konu doğru oranı, yanlışlar, kendi değerlendirmesiyle karşılaştırma ----
+function mebKonuAd(k){return (k.ad.split(": ")[1]||k.ad)}
+function mebKonuStat(){if(!BANK)return[];return BANK.kitaplar.filter(k=>mebDersler().includes(k.d)).map(k=>{const qs=BANK.q.filter(q=>q.k===k.k);let gor=0,n=0,w=0,ogr=0,simdi=0;
+ qs.forEach(q=>{const s=mebDurum(q.id);if(!s)return;gor++;n+=s.n||0;w+=s.w||0;if(s.b>=3)ogr++;if(s.b===0)simdi++});return{k:k.k,d:k.d,u:k.u,ad:mebKonuAd(k),top:qs.length,gor,n,w,acc:n?(n-w)/n:null,ogr,simdi}})}
+const OZ=[["iyi","💪","İyiyim"],["orta","🙂","Orta"],["zor","😬","Zorlanıyorum"]];
+function ozAc(devam){S.oz=S.oz||{};const ks=BANK.kitaplar.filter(k=>mebDersler().includes(k.d));let h=`<h2 style="margin:0 0 6px">🙋 Hangi konularda iyisin?</h2><div class="mut" style="margin-bottom:8px">Dürüst ol, kimse not vermiyor. Zorlandığın konulardan biraz daha çok soru gelecek. Sonra cevapların ne dediğine bakıp karşılaştıracağız.</div>`;
+ let son="";ks.forEach(k=>{if(k.d!==son){h+=`<div style="margin:12px 0 4px;font-weight:700">${ICO[k.d]||""} ${k.d}</div>`;son=k.d}
+  h+=`<div style="margin:6px 0"><div style="font-size:14px">${k.u}. ${k.d==="Türkçe"?"tema":"ünite"}: ${esc(mebKonuAd(k))}</div><div class="row" style="gap:6px;margin-top:4px">${OZ.map(([v,e,l])=>`<button class="opt ${S.oz[k.k]===v?"on":""}" style="flex:1;min-width:0;margin:0;padding:6px 4px;font-size:13px" onclick="ozSec('${k.k}','${v}',${devam?1:0})">${e} ${l}</button>`).join("")}</div></div>`});
+ const tam=ks.every(k=>S.oz[k.k]);h+=`<button class="btn" ${tam?"":"disabled style=\"opacity:.5\""} onclick="ozKaydet(${devam?1:0})">${tam?"Kaydet":"Her konuya bir cevap ver"}</button><button class="btn sec" onclick="closeSheet()">Kapat</button>`;openSheet(h)}
+function ozSec(k,v,devam){const y=document.getElementById("sheetIn").scrollTop;S.oz=S.oz||{};S.oz[k]=v;save();ozAc(devam);document.getElementById("sheetIn").scrollTop=y}
+function ozKaydet(devam){S.ozTarih=todayISO();save();closeSheet();render();toast("Kaydettim. Bakalım cevapların ne diyecek 😉");
+ const ks=BANK.kitaplar.filter(k=>S.oz[k.k]);const say=v=>ks.filter(k=>S.oz[k.k]===v).map(k=>`${k.d} ${k.u}`).join(", ")||"yok";
+ kayit("oz",{ders:"MEB",baslik:"Kendi değerlendirmesi",not:`İyi: ${say("iyi")} · Zorlanıyor: ${say("zor")}`});if(devam&&!S.mebGunluk)mebTempoAc()}
+function yuzde(x){return x==null?"–":"%"+Math.round(100*x)}
+function renkAcc(x){return x==null?"#64748B":x>=0.8?"#22C55E":x>=0.6?"#F59E0B":"#EF4444"}
+function mebSonuc(m){if(!m.yanlis.length)return;const g={};m.yanlis.forEach(q=>{g[q.k]=g[q.k]||{d:q.d,n:0};g[q.k].n++});
+ openSheet(`<h2 style="margin:0 0 6px">🏁 Set bitti: ${m.d}/${m.d+m.y}</h2><div class="mut" style="margin-bottom:8px">Yanlışların 📒 yanlış defterine girdi, bu gece son tekrarda yine geliyor. Şimdi o konudan birkaç soru daha çözmek ister misin?</div>${Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,o])=>{const kk=BANK.kitaplar.find(x=>x.k===k);return `<div class="card" style="margin:6px 0;border-left:6px solid #EF4444">${ICO[o.d]||""} ${esc(o.d)} · ${esc(kk?mebKonuAd(kk):"")} · <b>${o.n} yanlış</b><button class="btn sec" style="margin:8px 0 0" onclick="closeSheet();konuTekrar('${o.d}','${k}')">🔁 Bu konuyu tekrar çöz</button></div>`}).join("")}<button class="btn sec" onclick="closeSheet()">Sonra</button>`)}
+// konu tekrarı: o üniteden 8 soru (önce tekrarı gelenler, sonra yeni)
+function konuTekrar(d,k){const sec=mebSet(8,d,k);if(!sec.length){toast("Bu konuda bugünlük soru kalmadı 💪");return}MB={q:sec,i:0,cev:null,d:0,y:0,yanlis:[],konu:k};view="mebsoru";render();scrollTo(0,0)}
+function konuSecAc(){const ks=mebKonuStat();openSheet(`<h2 style="margin:0 0 6px">🔁 Hangi konuyu tekrar çözelim?</h2><div class="mut" style="margin-bottom:8px">Seçtiğin konudan 8 soru gelir. Zorlandıkların üstte.</div>${ks.slice().sort((a,b)=>(a.acc==null?1:a.acc)-(b.acc==null?1:b.acc)).map(o=>`<button class="opt" style="min-width:100%;text-align:left;margin:4px 0;font-size:15px" onclick="closeSheet();konuTekrar('${o.d}','${o.k}')">${ICO[o.d]||""} ${esc(o.d)} · ${esc(o.ad)}<small>${o.n?yuzde(o.acc)+" doğru · "+o.w+" yanlış":"henüz çözülmedi"}</small></button>`).join("")}<button class="btn sec" onclick="closeSheet()">Kapat</button>`)}
+// ---- 📒 Yanlış defteri: her yanlış girer, her gece son tekrar defterden; iki gece üst üste doğru yapınca çıkar ----
+function defterEkle(id){S.defter=S.defter||{};const o=S.defter[id]||{e:todayISO(),y:0,s:0};o.y++;o.s=0;o.son="";S.defter[id]=o;save()}
+function defterCevap(id,ok){S.defter=S.defter||{};const o=S.defter[id];const t=todayISO();if(!o)return ok;
+ if(ok){if(o.son!==t){o.s++;o.son=t}if(o.s>=2){delete S.defter[id];S.defterCikan=(S.defterCikan||0)+1}}else{o.y++;o.s=0;o.son=t}
+ S.mebGun=S.mebGun||{};const g=S.mebGun[t]||{d:0,y:0};ok?g.d++:g.y++;S.mebGun[t]=g;save();return ok}
+function defterListe(){if(!BANK)return[];const t=todayISO();return Object.entries(S.defter||{}).map(([id,o])=>({q:(typeof soruBul==="function"?soruBul(id):BANK.q.find(x=>x.id===id)),o})).filter(x=>x.q)}
+function geceSorular(){const t=todayISO();return defterListe().filter(x=>x.o.son!==t||x.o.s===0).sort((a,b)=>((b.o.e===t)-(a.o.e===t))||(b.o.y-a.o.y)||((a.o.son||"").localeCompare(b.o.son||""))).slice(0,15).map(x=>x.q)}
+function geceVakti(){const h=new Date().getHours();return h>=20||h<4}
+function geceBasla(){const sec=geceSorular();if(!sec.length){toast(Object.keys(S.defter||{}).length?"Bu gecenin tekrarını bitirdin 🌙":"Defterin boş, harika! 🌙");return}MB={q:sec,i:0,cev:null,d:0,y:0,yanlis:[],gece:true};view="mebsoru";render();scrollTo(0,0)}
+function geceBitir(m){S.geceGun=S.geceGun||[];const t=todayISO();if(!S.geceGun.includes(t))S.geceGun.push(t);S.xp+=m.d*10;save();MB=null;view="hata";render();
+ const kalan=Object.keys(S.defter||{}).length;openSheet(`<div class="big">🌙</div><h2 style="margin:0 0 6px">Gece tekrarı bitti: ${m.d}/${m.d+m.y}</h2><div class="mut">Defterde ${kalan} soru kaldı. Toplam ${S.defterCikan||0} soru defterden çıktı. İyi geceler, yarın kortta da masada da güçlü ol 🎾</div><button class="btn" onclick="closeSheet()">Tamam</button>`)}
+function geceKart(){if(!BANK)return"";const n=Object.keys(S.defter||{}).length;const yap=(S.geceGun||[]).includes(todayISO());if(!n&&!yap)return"";
+ return `<div class="card" style="border-left:8px solid #6366F1" onclick="geceBasla()">🌙 <b>Gece tekrarı${yap?" tamam ✅":""}</b><div class="mut">${yap?"Bu geceki son tekrarı yaptın. İstersen bir tur daha.":`Günün son işi: yanlış defterinden ${geceSorular().length} soru. Yatmadan önce 10 dakika.`}</div></div>`}
+function defterHtml(){const L=defterListe();const g={};L.forEach(x=>{const gk=x.q.k||("d:"+String(x.q.id).split(":")[1]);(g[gk]=g[gk]||[]).push(x)});
+ return `<div class="card" style="border-left:8px solid #6366F1"><b>📒 MEB yanlışların (${L.length})</b><div class="mut" style="margin:4px 0 8px">Her yanlışın buraya girer. Her gece son tekrar bu defterden yapılır; iki gece üst üste doğru yaptığın soru defterden çıkar.${S.defterCikan?` Şimdiye kadar ${S.defterCikan} soru çıktı 💪`:""}</div>
+ <button class="btn" style="margin:0 0 8px" onclick="geceBasla()">🌙 Gece tekrarını başlat (${geceSorular().length} soru)</button>
+ ${L.length?Object.entries(g).map(([k,xs])=>{const kk=BANK.kitaplar.find(x=>x.k===k);const dn=k.startsWith("d:")&&typeof denBul==="function"?denBul(k.slice(2)):null;return `<div style="margin-top:10px"><b style="font-size:14px">${dn?"📝 "+esc(dn.ad)+" denemesi":`${ICO[xs[0].q.d]||""} ${esc(xs[0].q.d)} · ${esc(kk?mebKonuAd(kk):"")}`} (${xs.length})</b>${xs.map(x=>`<div style="margin-top:4px;padding:6px 8px;background:#ffffff0d;border-radius:8px" onclick="mebSoruGoster('${x.q.id}')">Soru ${x.q.no} <span class="mut">${dn?"· "+esc(x.q.d)+" ":""}· ${x.o.y} kez yanlış${x.o.s?" · 1 gece doğru":""}</span></div>`).join("")}${dn?"":`<button class="btn sec" style="margin:6px 0 0" onclick="konuTekrar('${xs[0].q.d}','${k}')">🔁 Bu konuyu tekrar çöz</button>`}</div>`}).join(""):`<div class="mut">Defterin boş. Yanlış yaptığın her MEB sorusu buraya gelecek.</div>`}</div>`}
+function mebSoruGoster(id){const q=typeof soruBul==="function"?soruBul(id):BANK.q.find(x=>x.id===id);const s=mebDurum(id)||{};const dk=(S.defter||{})[id];openSheet(`<div class="mut" style="margin-bottom:6px">${esc(mebAd(q))}${q.s?" · kitapta sayfa "+q.s:""} · ${q.k?(s.w||0):(dk?dk.y:0)} kez yanlış</div><div style="background:#fff;border-radius:12px;overflow:hidden">${mebResim(q)}</div><div class="card">Doğru cevap: <b>${q.a}</b>${!q.k?" · gece tekrarında karşına çıkacak":s.b>0?" · son denemende doğru yaptın ✅":" · yarın tekrar gelecek"}</div><button class="btn sec" onclick="closeSheet()">Kapat</button>`)}
+function mebYanlisBasla(){const ids=Object.keys(S.meb||{}).filter(id=>(S.meb[id].w||0)>0).sort((a,b)=>(S.meb[b].w-S.meb[a].w)||((S.meb[a].b||0)-(S.meb[b].b||0))).slice(0,S.mebGunluk||12);
+ const sec=ids.map(id=>BANK.q.find(q=>q.id===id)).filter(Boolean);if(!sec.length){toast("Henüz yanlışın yok 💪");return}MB={q:sec,i:0,cev:null,d:0,y:0,yanlis:[]};view="mebsoru";render();scrollTo(0,0)}
+function vRapor(){if(!BANK)return `<header><h1>📊 Rapor</h1></header><div class="card">Sorular yükleniyor.</div>`;
+ const ks=mebKonuStat();const T=ks.reduce((a,o)=>({n:a.n+o.n,w:a.w+o.w,gor:a.gor+o.gor,ogr:a.ogr+o.ogr,top:a.top+o.top}),{n:0,w:0,gor:0,ogr:0,top:0});
+ const gun=[];for(let i=6;i>=0;i--){const d=addDays(todayISO(),-i);gun.push([d,(S.mebGun||{})[d]||{d:0,y:0}])}const mx=Math.max(1,...gun.map(([,g])=>g.d+g.y));
+ const yeter=ks.filter(o=>o.n>=4);const zayif=yeter.filter(o=>o.acc<0.75).sort((a,b)=>a.acc-b.acc).slice(0,3);const guclu=yeter.filter(o=>o.acc>=0.8).sort((a,b)=>b.acc-a.acc).slice(0,3);
+ const yanlis=Object.keys(S.meb||{}).filter(id=>(S.meb[id].w||0)>0).map(id=>BANK.q.find(q=>q.id===id)).filter(Boolean).sort((a,b)=>(S.meb[b.id].w-S.meb[a.id].w)||((S.meb[a.id].b||0)-(S.meb[b.id].b||0)));
+ const dersler=[...new Set(ks.map(o=>o.d))].map(d=>{const o=ks.filter(x=>x.d===d);const n=o.reduce((a,x)=>a+x.n,0),w=o.reduce((a,x)=>a+x.w,0);return{d,n,acc:n?(n-w)/n:null,gor:o.reduce((a,x)=>a+x.gor,0),top:o.reduce((a,x)=>a+x.top,0)}});
+ const karsi=ks.filter(o=>S.oz&&S.oz[o.k]&&o.n>=6).map(o=>{const v=S.oz[o.k];if(v==="iyi"&&o.acc<0.65)return `<div class="card" style="margin:6px 0;border-left:6px solid #F59E0B">💪 "İyiyim" dedin: <b>${esc(o.d)} · ${esc(o.ad)}</b>. Cevapların ${yuzde(o.acc)} doğru, burada biraz daha tekrar lazım.</div>`;
+  if(v==="zor"&&o.acc>=0.8)return `<div class="card" style="margin:6px 0;border-left:6px solid #22C55E">😬 "Zorlanıyorum" dedin: <b>${esc(o.d)} · ${esc(o.ad)}</b>. Cevapların ${yuzde(o.acc)} doğru. Sandığından iyisin! 🎾</div>`;return ""}).join("");
+ return `<header><h1>📊 Raporum</h1><div class="mut">MEB kitabındaki her cevabın buraya işleniyor: hangi konuda iyisin, nerede yanlış yapıyorsun.</div></header>
+ <div class="chips"><div class="chip">✏️ Çözülen <b>${T.n}</b></div><div class="chip">🎯 Doğru <b>${yuzde(T.n?(T.n-T.w)/T.n:null)}</b></div><div class="chip">🧠 Öğrenildi <b>${T.ogr}/${T.top}</b></div><div class="chip">👀 Görülen <b>${T.gor}</b></div></div>
+ ${T.n?"":`<div class="card">Henüz soru çözmedin. İlk setten sonra rapor dolmaya başlar.<button class="btn" style="margin:8px 0 0" onclick="go('meb')">📘 MEB sorularına git</button></div>`}
+ <div class="card"><b>📅 Son 7 gün</b><div style="display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:8px">${gun.map(([d,g])=>{const t=g.d+g.y;return `<div style="flex:1;text-align:center;font-size:11px"><div style="height:${Math.round(70*t/mx)}px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px;overflow:hidden">${g.y?`<div style="height:${Math.round(70*g.y/mx)}px;background:#EF4444"></div>`:""}${g.d?`<div style="height:${Math.round(70*g.d/mx)}px;background:#22C55E"></div>`:""}</div><div class="mut" style="font-size:11px">${["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"][new Date(d+"T00:00:00").getDay()]}</div></div>`}).join("")}</div><div class="mut" style="font-size:12px">Yeşil doğru, kırmızı yanlış.</div></div>
+ ${zayif.length?`<div class="card" style="border-left:8px solid #EF4444"><b>⚠️ En çok zorlandığın konular</b>${zayif.map(o=>`<div style="margin-top:8px">${ICO[o.d]||""} ${esc(o.d)} · <b>${esc(o.ad)}</b><div class="mut">${yuzde(o.acc)} doğru · ${o.w} yanlış · ${o.simdi} soru hâlâ tekrar bekliyor</div><button class="btn sec" style="margin:6px 0 0" onclick="mebBasla('${o.d}','${o.k}')">Bu konudan çalış</button></div>`).join("")}</div>`:""}
+ ${guclu.length?`<div class="card" style="border-left:8px solid #22C55E"><b>💪 İyi gittiğin konular</b>${guclu.map(o=>`<div style="margin-top:6px">${ICO[o.d]||""} ${esc(o.d)} · <b>${esc(o.ad)}</b> <span class="mut">${yuzde(o.acc)} doğru</span></div>`).join("")}</div>`:""}
+ ${karsi?`<div class="card"><b>🙋 Sen ne dedin, cevapların ne diyor?</b>${karsi}</div>`:""}
+ <div class="card"><b>📚 Ders ders</b>${dersler.map(o=>`<div style="margin-top:8px">${ICO[o.d]||""} ${esc(o.d)} <span class="mut">· ${o.gor}/${o.top} görüldü · ${yuzde(o.acc)} doğru</span><div style="height:8px;background:#ffffff22;border-radius:4px;margin-top:4px"><div style="height:8px;width:${o.acc==null?0:Math.round(100*o.acc)}%;background:${renkAcc(o.acc)};border-radius:4px"></div></div></div>`).join("")}</div>
+ <div class="card"><b>🧩 Konu konu</b><div class="mut" style="font-size:12px">📝 sınavda tahmini soru sayısı · 🙋 senin değerlendirmen</div>${ks.map(o=>`<div style="margin-top:10px;padding-left:8px;border-left:4px solid ${renkAcc(o.acc)}"><div style="font-size:14px">${ICO[o.d]||""} ${esc(o.d)} ${o.u} · <b>${esc(o.ad)}</b></div><div class="mut" style="font-size:12px">${o.n?`${yuzde(o.acc)} doğru · ${o.w} yanlış · `:"henüz çözülmedi · "}${o.gor}/${o.top} görüldü${o.d!=="Türkçe"?` · 📝 ${Math.round(mebSinavSoru(o.k))}`:""}${S.oz&&S.oz[o.k]?` · 🙋 ${OZ.find(z=>z[0]===S.oz[o.k])[1]}`:""}</div></div>`).join("")}</div>
+ <div class="card" style="border-left:8px solid #EF4444"><b>🔁 Yanlış yaptığın sorular (${yanlis.length})</b>${yanlis.length?`<div class="mut" style="font-size:12px">Dokun, soruyu ve doğru cevabı gör.</div>${yanlis.slice(0,12).map(q=>{const s=S.meb[q.id];return `<div style="margin-top:6px;padding:6px 8px;background:#ffffff0d;border-radius:8px" onclick="mebSoruGoster('${q.id}')">${ICO[q.d]||""} ${esc(mebAd(q))} <span class="mut">· ${s.w} kez yanlış ${s.b>0?"· şimdi doğru ✅":"· tekrar bekliyor"}</span></div>`}).join("")}<button class="btn" style="margin:10px 0 0" onclick="go('hata')">📒 Yanlış defterini aç</button>`:`<div class="mut">Henüz yanlışın yok.</div>`}</div>
+ <div class="card" style="border-left:8px solid #6366F1" onclick="go('hata')"><b>📒 Yanlış defteri: ${Object.keys(S.defter||{}).length} soru</b><div class="mut">Her gece son tekrar buradan. ${(S.geceGun||[]).includes(todayISO())?"Bu geceki tekrar tamam ✅":"Bu geceki tekrar bekliyor."} Dokun, defteri aç.</div></div>
+ <button class="btn sec" onclick="ozAc(false)">🙋 ${S.ozTarih?"Kendimi yeniden değerlendir":"Hangi konularda iyiyim? Söyle"}</button>
+ <button class="btn sec" onclick="go('harita')">🗺️ Konu haritası</button>`}
+mebYukle();
+
+// MEB denemeleri: süreli çözüm, otomatik puanlama, inceleme, yanlış defteri
+let DEN=null,DT=null,DI=null;
+// 20 soruluk kısa denemeler: 2023 ve 2020 LGS'nin 140 sorusundan, ders oranları korunarak 7 set
+const KISA_GRUP=[{yil:["lgs2023","lgs2020"],plan:{"Matematik":[6,6,6,6,6,5,5],"Fen":[5,5,6,6,6,6,6],"Türkçe":[6,6,5,5,6,6,6],"İnkılap":[3,3,3,3,2,3,3]}},
+ {yil:["lgs2026","lgs2025","lgs2024"],plan:{"Matematik":[5,6,6,5,6,6,5,6,6,5],"Fen":[6,5,6,6,5,6,6,5,6,6],"Türkçe":[6,6,5,6,6,5,6,6,5,6],"İnkılap":[3,3,3,3,3,3,3,3,3,3]}}];
+function denKisaKur(full){const out=[];let no=0;
+ KISA_GRUP.forEach(g=>{const kaynak=g.yil.map(y=>full.find(d=>d.id===y)).filter(Boolean);if(kaynak.length<g.yil.length)return;
+  const ders=Object.keys(g.plan),kuyruk={};ders.forEach(k=>kuyruk[k]=kaynak.flatMap(d=>d.q.filter(q=>q.d===k)));
+  for(let i=0;i<g.plan[ders[0]].length;i++){const q=[];ders.forEach(k=>q.push(...kuyruk[k].splice(0,g.plan[k][i])));no++;
+   const yillar=[...new Set(q.map(x=>x.id.split(":")[1].replace("lgs","")))].sort().reverse();
+   const dk=Math.round(q.reduce((t,x)=>t+(["Matematik","Fen"].includes(x.d)?2:1.5),0)/5)*5;
+   out.push({id:"k"+no,kisa:true,ad:"Kısa deneme "+no,not:yillar.join(", ").replace(/, (\d+)$/," ve $1")+" LGS sorularından, dört ders karışık.",bolum:[{ad:q.length+" soru",dk,dersler:ders}],q})}});
+ return out}
+function denYukle(){fetch("deneme/denemeler.json").then(r=>r.json()).then(d=>{DEN=d.concat(denKisaKur(d));if(["deneme","denemesoru","denemeincele","hata","bugun"].includes(view))render()}).catch(()=>{})}
+function denBul(did){return (DEN||[]).find(x=>x.id===did)}
+function soruBul(id){id=String(id);if(id.startsWith("d:")){const d=denBul(id.split(":")[1]);return d?d.q.find(q=>q.id===id):null}return BANK?BANK.q.find(q=>q.id===id):null}
+function denSorular(d,b){return d.bolum[b].dersler.flatMap(k=>d.q.filter(q=>q.d===k))}
+function denKalan(){const a=S.denAktif;if(!a)return 0;return Math.max(0,a.kalan-(a.son?(Date.now()-a.son)/1000:0))}
+function denSure(s){s=Math.ceil(s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
+function denSonuc(did,b){return (S.denemeler||[]).filter(r=>r.did===did&&r.bolum===b).slice(-1)[0]}
+function denBasla(did,b){if(!DEN){toast("Denemeler yükleniyor, birkaç saniye sonra tekrar dene","#334155");return}
+ const a=S.denAktif,d=denBul(did),bo=d.bolum[b];
+ if(a&&a.did===did&&a.b===b){denDevam();return}
+ if(a){const e=denBul(a.did);openSheet(`<div class="big">⏸</div><h2 style="margin:0 0 6px">Yarım kalan bir deneme var</h2><div class="mut">${esc(e.ad)} · ${esc(e.bolum[a.b].ad)}: ${Object.keys(a.cev).length} soru işaretli, ${denSure(denKalan())} kaldı.</div><button class="btn" onclick="closeSheet();denDevam()">Ona devam et</button><button class="btn sec" onclick="S.denAktif=null;save();closeSheet();denBasla('${did}',${b})">Onu sil, bunu başlat</button>`);return}
+ const n=denSorular(d,b).length;
+ openSheet(`<div class="big">📝</div><h2 style="margin:0 0 6px">${esc(d.ad)} · ${esc(bo.ad)}</h2><div class="mut">${esc(bo.dersler.join(" + "))} · ${n} soru · ${bo.dk} dakika</div>
+ <div class="card">⏱ Başlayınca süre geri sayar, bitince deneme kendiliğinden biter.<br>✍️ Cevabını işaretle; doğru, yanlış ve net sonunda kendiliğinden hesaplanır.<br>📒 Yanlışların yanlış defterine girer, o gece son tekrarda karşına çıkar.<br>⏸ Gerekirse ara verebilirsin ama gerçek sınavda ara yok, dene ki hiç durma.</div>
+ <div class="mut" style="font-size:13px">${esc(d.not)} Sorular ve cevap anahtarı MEB'in resmî kitapçığından.</div>
+ <button class="btn" onclick="closeSheet();denBaslat('${did}',${b})">Başla ⏱</button><button class="btn sec" onclick="closeSheet()">Sonra</button>`)}
+function denBaslat(did,b){const d=denBul(did);S.denAktif={did,b,cev:{},kalan:d.bolum[b].dk*60,son:Date.now(),i:0,bas:todayISO()};save();view="denemesoru";render();scrollTo(0,0)}
+function denDevam(){const a=S.denAktif;if(!a)return;if(!a.son){a.son=Date.now();save()}view="denemesoru";render();scrollTo(0,0)}
+function denSaat(){clearInterval(DT);DT=setInterval(()=>{if(view!=="denemesoru"||!S.denAktif){clearInterval(DT);return}if(!S.denAktif.son)return;const k=denKalan();const el=document.getElementById("densaat");if(el){el.textContent="⏱ "+denSure(k);if(k<300)el.style.background="#DC2626"}if(k<=0){clearInterval(DT);denBitir(true)}},1000)}
+function denDur(){const a=S.denAktif;if(!a)return;if(a.son){a.kalan=denKalan();a.son=null}else a.son=Date.now();save();render()}
+function denCik(){const a=S.denAktif;if(a&&a.son){a.kalan=denKalan();a.son=null;save()}clearInterval(DT);go("deneme");toast("Ara verdin, süre durdu. Kaldığın yerden devam edebilirsin.","#334155")}
+function vDenemeSoru(){const a=S.denAktif;if(!a||!DEN)return vDeneme();const d=denBul(a.did),bo=d.bolum[a.b],qs=denSorular(d,a.b);if(a.i>=qs.length)a.i=qs.length-1;
+ const q=qs[a.i],c=SUB[q.d]||"#64748B",cv=a.cev[q.id],k=denKalan(),isa=qs.filter(x=>a.cev[x.id]).length;
+ if(a.son&&k<=0){setTimeout(()=>denBitir(true),0)}else setTimeout(denSaat,0);
+ let h=`<div style="position:sticky;top:0;z-index:5;background:#0F172A;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #ffffff1a"><div style="flex:1;min-width:0"><b>${esc(d.ad)} · ${esc(bo.ad)}</b><div class="mut" style="font-size:12px">${isa}/${qs.length} işaretli</div></div><span id="densaat" class="chip" style="font-size:16px;font-weight:700;${k<300?"background:#DC2626":""}">⏱ ${denSure(k)}</span><button class="chip" onclick="denDur()" aria-label="${a.son?"Ara ver":"Devam et"}">${a.son?"⏸":"▶️"}</button></div>`;
+ if(!a.son)return h+`<div class="card" style="text-align:center;margin-top:20px"><div class="big">⏸</div><b>Ara verdin, süre durdu.</b><div class="mut">Kalan süre ${denSure(k)}. Hazır olunca devam et.</div><button class="btn" onclick="denDur()">▶️ Devam et</button></div><button class="btn sec" onclick="denCik()">Denemelere dön</button>`;
+ h+=`<div class="mut" style="margin:8px 16px 4px">${ICO[q.d]||""} ${esc(q.d)} · soru ${q.no} <span style="float:right">${a.i+1}/${qs.length}</span></div>
+ <div style="margin:4px 4px;background:#fff;border-radius:12px;overflow:hidden;border-left:5px solid ${c}">${mebResim(q)}</div>
+ <div class="mut" style="margin:0 16px;font-size:12px">Soruya dokun, tam ekranda büyüsün. Seçtiğine tekrar dokunursan boş kalır.</div>
+ <div class="row" style="margin:10px 12px;gap:8px">${["A","B","C","D"].map(x=>`<button class="btn sec" style="margin:0;font-size:22px;${cv===x?"background:#2563EB;border-color:#93C5FD":""}" onclick="denSec('${x}')">${x}</button>`).join("")}</div>
+ <div class="row" style="margin:0 12px;gap:8px"><button class="btn sec" style="margin:0" ${a.i===0?"disabled":""} onclick="denGit(${a.i-1})">‹ Önceki</button><button class="btn sec" style="margin:0" onclick="denOptik()">📋 Optik</button>${a.i+1<qs.length?`<button class="btn" style="margin:0" onclick="denGit(${a.i+1})">Sonraki ›</button>`:`<button class="btn" style="margin:0" onclick="denBitirSor()">Bitir 🏁</button>`}</div>
+ <div class="row" style="margin:10px 12px;gap:8px"><button class="btn sec" style="margin:0" onclick="denCik()">⏸ Ara ver, çık</button><button class="btn sec" style="margin:0" onclick="denBitirSor()">Bitir 🏁</button></div>`;
+ return h}
+function denBuyut(){const a=S.denAktif;soruBuyut(denSorular(denBul(a.did),a.b)[a.i])}
+function denSec(x){const a=S.denAktif;if(!a)return;const qs=denSorular(denBul(a.did),a.b),q=qs[a.i];const bosti=!a.cev[q.id];if(a.cev[q.id]===x)delete a.cev[q.id];else a.cev[q.id]=x;save();render();
+ if(bosti&&a.cev[q.id]&&a.i+1<qs.length)setTimeout(()=>{if(S.denAktif===a&&view==="denemesoru"&&qs[a.i]===q){a.i++;save();render();scrollTo(0,0)}},350)}
+function denGit(i){const a=S.denAktif;if(!a)return;a.i=i;save();closeSheet();render();scrollTo(0,0)}
+function denOptik(){const a=S.denAktif,d=denBul(a.did),qs=denSorular(d,a.b);
+ openSheet(`<h2 style="margin:0 0 6px">📋 Optik form</h2><div class="mut">Bir numaraya dokun, o soruya git. Mavi: işaretli, gri: boş.</div>${d.bolum[a.b].dersler.map(k=>`<div style="margin-top:10px"><b>${ICO[k]||""} ${esc(k)}</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${qs.map((q,i)=>q.d!==k?"":`<button onclick="denGit(${i})" style="width:52px;padding:8px 0;border-radius:10px;border:2px solid ${i===a.i?"#FACC15":"#ffffff22"};background:${a.cev[q.id]?"#2563EB":"#ffffff14"};color:#fff;font-size:15px">${q.no}${a.cev[q.id]?" "+a.cev[q.id]:""}</button>`).join("")}</div></div>`).join("")}<button class="btn sec" onclick="closeSheet()">Kapat</button>`)}
+function denBitirSor(){const a=S.denAktif,qs=denSorular(denBul(a.did),a.b);const bos=qs.filter(q=>!a.cev[q.id]).length;
+ openSheet(`<div class="big">🏁</div><h2 style="margin:0 0 6px">Denemeyi bitirelim mi?</h2><div class="mut">${bos?`${bos} soru boş. Boş soru netini düşürmez ama puan da getirmez.`:"Bütün soruları işaretledin."} Kalan süre ${denSure(denKalan())}.</div><button class="btn" onclick="closeSheet();denBitir(false)">Evet, bitir ve puanla</button><button class="btn sec" onclick="closeSheet();${bos?`denGit(${qs.findIndex(q=>!a.cev[q.id])})`:""}">${bos?"İlk boş soruya git":"Devam et"}</button>`)}
+function denBitir(sureBitti){const a=S.denAktif;if(!a)return;clearInterval(DT);const d=denBul(a.did),bo=d.bolum[a.b],qs=denSorular(d,a.b);
+ const ders={};let toplam=0;const yanlis=[];
+ bo.dersler.forEach(k=>{const xs=qs.filter(q=>q.d===k);let dd=0,y=0,b=0;xs.forEach(q=>{const c=a.cev[q.id];if(!c)b++;else if(c===q.a)dd++;else{y++;yanlis.push(q)}});const net=dd-y/3;ders[k]={d:dd,y,b,net};toplam+=net});
+ const rec={ad:`${d.ad} · ${bo.ad}`,tarih:todayISO(),ders,toplam,did:a.did,bolum:a.b,cev:a.cev,sure:Math.round(bo.dk*60-denKalan())};
+ S.denemeler.push(rec);S.denAktif=null;S.xp+=100;yanlis.forEach(q=>defterEkle(q.id));denPlanIsaretle(rec);save();
+ kayit("deneme",{tarih:rec.tarih,baslik:rec.ad,not:Object.entries(ders).map(([k,v])=>`${k}: ${v.d}D ${v.y}Y ${v.b}B = ${v.net.toFixed(2)} net`).join(" · ")+` · Toplam ${toplam.toFixed(2)} net`});
+ const ix=S.denemeler.length-1;view="deneme";render();scrollTo(0,0);
+ openSheet(`<div class="big">${sureBitti?"⏰":"🏆"}</div><h2 style="margin:0 0 6px">${sureBitti?"Süre bitti! ":""}${esc(rec.ad)}</h2>
+ ${Object.entries(ders).map(([k,v])=>`<div class="card" style="border-left:6px solid ${SUB[k]};margin:6px 0">${ICO[k]||""} <b>${esc(k)}</b>: ${v.d} doğru, ${v.y} yanlış, ${v.b} boş · <b>${v.net.toFixed(2)} net</b></div>`).join("")}
+ <div style="font-size:20px;margin:8px 0">Toplam <b>${toplam.toFixed(2)} net</b></div><div class="mut">Süre: ${denSure(rec.sure)} / ${bo.dk}:00 · +100 XP${yanlis.length?` · ${yanlis.length} yanlış soru 📒 yanlış defterine girdi, bu gece son tekrarda karşına çıkacak.`:Object.keys(rec.cev).length?" · Hiç yanlış yok, efsane! 🎾":" · Hiç işaretleme yoktu. Hazır olunca tekrar çöz."}</div>
+ <button class="btn" onclick="closeSheet();denInceleAc(${ix})">🔍 Cevaplarımı incele</button><button class="btn sec" onclick="closeSheet()">Tamam</button>`)}
+function denPlanIsaretle(rec){const yil=rec.did.replace("lgs","");const re=new RegExp("^"+yil+" LGS "+(rec.bolum===0?"Matematik":"Türkçe"));
+ for(const g of P.faz1_gunluk){const p=dayPlan(g.date);if(!p)continue;const i=p.tasks.findIndex(t=>re.test(t.title));if(i<0)continue;const L=S.log[g.date]=S.log[g.date]||{};
+  if(!(L[i]&&L[i].done)){let d=0,y=0;Object.values(rec.ders).forEach(v=>{d+=v.d;y+=v.y});L[i]={done:true,d,y,at:Date.now()}}
+  const iki=[0,1].every(b=>denSonuc(rec.did,b));const k=p.tasks.findIndex(t=>t.kind==="deneme_kaydi");if(iki&&k>=0&&!(L[k]&&L[k].done))L[k]={done:true,d:0,y:0,at:Date.now()};break}}
+function denInceleAc(ix){DI=ix;view="denemeincele";render();scrollTo(0,0)}
+function vDenemeIncele(){const r=S.denemeler[DI];if(!r||!r.did||!DEN)return vDeneme();const d=denBul(r.did),qs=denSorular(d,r.bolum);
+ let h=`<header><h1>🔍 ${esc(r.ad)}</h1><div class="mut">${trDate(r.tarih)} · Toplam ${r.toplam.toFixed(2)} net. Bir numaraya dokun, soruyu ve doğru cevabı gör.</div></header>`;
+ h+=d.bolum[r.bolum].dersler.map(k=>{const v=r.ders[k];return `<div class="card" style="border-left:6px solid ${SUB[k]}"><b>${ICO[k]||""} ${esc(k)}</b> <span class="mut">${v.d}D ${v.y}Y ${v.b}B · ${v.net.toFixed(2)} net</span><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${qs.filter(q=>q.d===k).map(q=>{const c=r.cev[q.id];const bg=!c?"#475569":c===q.a?"#16A34A":"#DC2626";return `<button onclick="denSoruGoster('${q.id}',${DI})" style="width:52px;padding:8px 0;border-radius:10px;border:0;background:${bg};color:#fff;font-size:15px">${q.no}</button>`}).join("")}</div></div>`}).join("");
+ h+=`<div class="mut" style="margin:0 16px">Yeşil doğru, kırmızı yanlış, gri boş.</div><button class="btn sec" onclick="go('deneme')">Denemelere dön</button>`;return h}
+function denSoruGoster(id,ix){const q=soruBul(id),r=S.denemeler[ix],c=r.cev[id];
+ openSheet(`<div class="mut" style="margin-bottom:6px">${esc(mebAd(q))}</div><div style="background:#fff;border-radius:12px;overflow:hidden">${mebResim(q)}</div><div class="card">${!c?"Bu soruyu boş bıraktın.":c===q.a?"✅ Senin cevabın <b>"+c+"</b>, doğru!":"❌ Senin cevabın <b>"+c+"</b>."} Doğru cevap: <b>${q.a}</b>${c&&c!==q.a&&(S.defter||{})[id]?" · 📒 yanlış defterinde":""}</div><button class="btn sec" onclick="closeSheet()">Kapat</button>`)}
+function denemeKartlari(){
+ let h="";const a=S.denAktif;
+ if(a&&DEN){const e=denBul(a.did);if(a.son&&denKalan()<=0)setTimeout(()=>denBitir(true),0);else h+=`<div class="card" style="border-left:8px solid #FACC15" onclick="denDevam()">⏱ <b>Yarım kalan deneme: ${esc(e.ad)} · ${esc(e.bolum[a.b].ad)}</b><div class="mut">${Object.keys(a.cev).length} soru işaretli, ${denSure(denKalan())} kaldı. Devam etmek için dokun.</div></div>`}
+ if(!DEN)return h+`<h2>MEB denemeleri</h2><div class="card mut">Denemeler yükleniyor.</div>`;
+ h+=`<h2>Kısa denemeler · 20 soru</h2><div class="card"><div class="mut" style="font-size:13px">Her biri 35 dakika. Dört dersten karışık, gerçek LGS sorularıyla. Antrenman günlerine sığar.<br>1–7: 2020 ve 2023 LGS'den. O yıllar sınav yalnız 1. dönem konularından yapıldı, bursluluk için en uygunları bunlar.<br>8–17: 2024, 2025 ve 2026 LGS'den. Bunlarda 2. dönem konuları da var, Haziran'daki LGS için.</div>${DEN.filter(d=>d.kisa).map(d=>{const r=denSonuc(d.id,0),akt=a&&a.did===d.id,bo=d.bolum[0];return `<div style="display:flex;align-items:center;gap:8px;margin-top:10px"><div style="flex:1;min-width:0"><b>${r?"✅ ":""}${esc(d.ad)}</b> <span class="mut" style="font-size:13px">${bo.dk} dk</span>${r?`<div class="mut" style="font-size:13px">Son: <b>${r.toplam.toFixed(2)} net</b> · ${trDate(r.tarih)}</div>`:""}</div>${r&&!akt?`<button class="chip" onclick="denInceleAc(${S.denemeler.lastIndexOf(r)})">İncele</button>`:""}<button class="chip" style="background:#2563EB" onclick="denBasla('${d.id}',0)">${akt?"Devam ▶️":r?"Tekrar":"Başla"}</button></div>`}).join("")}</div>`;
+ h+=`<h2>Tam denemeler · sınav provası</h2><div class="mut" style="margin:0 16px 6px;font-size:13px">Kısa denemelerle aynı sorular. Sınav günü 150 dakika oturacağı için 17 Ocak'tan önce bir kez tam prova iyi olur.</div>`;
+ return h+DEN.filter(d=>!d.kisa).map(d=>`<div class="card"><b>📝 ${esc(d.ad)}</b><div class="mut" style="font-size:13px">${esc(d.not)}</div>${d.bolum.map((bo,b)=>{const r=denSonuc(d.id,b);const akt=a&&a.did===d.id&&a.b===b;return `<div style="display:flex;align-items:center;gap:8px;margin-top:10px"><div style="flex:1;min-width:0"><b>${esc(bo.ad)}</b> <span class="mut" style="font-size:13px">${esc(bo.dersler.join(" + "))} · ${denSorular(d,b).length} soru · ${bo.dk} dk</span>${r?`<div class="mut" style="font-size:13px">Son: <b>${r.toplam.toFixed(2)} net</b> · ${trDate(r.tarih)}</div>`:""}</div>${r&&!akt?`<button class="chip" onclick="denInceleAc(${S.denemeler.lastIndexOf(r)})">İncele</button>`:""}<button class="chip" style="background:#2563EB" onclick="denBasla('${d.id}',${b})">${akt?"Devam ▶️":r?"Tekrar çöz":"Başla"}</button></div>`}).join("")}</div>`).join("")}
+denYukle();
+
+// Akşam hatırlatma: uygulama açıldığında 21.30'u geçmişse ve bugün hiç görev yoksa
+function eveningCheck(){const n=new Date();if(typeof geceVakti==="function"&&geceVakti()&&Object.keys(S.defter||{}).length&&!(S.geceGun||[]).includes(todayISO())&&!S["gece"+todayISO()]){S["gece"+todayISO()]=1;save();setTimeout(()=>toast("🌙 Yatmadan önce gece tekrarı: defterinde "+Object.keys(S.defter).length+" soru var","#6366F1"),1500)}const st=dayStats(todayISO());const k="rem"+todayISO();if(n.getHours()*60+n.getMinutes()>=1290&&st.total&&st.done===0&&!S[k]){S[k]=1;save();toast(rnd(P.motivasyon.seri_koptu),"#F97316")}}
+try{if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+render();eveningCheck();
+</script>
+</body>
+</html>
