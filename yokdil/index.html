@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YÖKDİL Kampı</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YÖKDİL">
+<meta name="theme-color" content="#0F172A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0F172A;--card:#1E293B;--card2:#273449;--tx:#F1F5F9;--mut:#94A3B8;--ok:#22C55E;--bad:#EF4444;--gold:#FACC15;--acc:#38BDF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom));overflow-x:clip}
+#app{max-width:720px;margin:0 auto}
+header{padding:16px 16px 6px}
+h1{font-size:23px;margin:2px 0;line-height:1.2}
+h2{font-size:19px;margin:0}
+h3{font-size:16px;margin:14px 0 4px}
+.mut{color:var(--mut);font-size:14px}
+.chips{display:flex;gap:8px;padding:6px 16px;flex-wrap:wrap}
+.chip{background:var(--card);border-radius:12px;padding:6px 10px;font-size:14px}.chip b{color:var(--gold)}
+.nav{display:flex;gap:8px;align-items:center;margin:6px 16px}
+.nav button{background:var(--card);color:var(--tx);border:0;border-radius:12px;min-width:48px;min-height:44px;font-size:18px;cursor:pointer}
+.nav .mid{flex:1;text-align:center}
+.bar{height:8px;border-radius:5px;background:#0B1222;overflow:hidden;margin:8px 16px}.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.sec{background:var(--card);border-radius:18px;margin:10px 16px;overflow:hidden}
+.sec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;font-weight:700}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary .n{flex:1}.sec>summary small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.sec .ic{font-size:22px}
+.sec .ok{width:28px;height:28px;border-radius:50%;border:3px solid #475569;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.sec.done .ok{background:var(--ok);border-color:var(--ok)}
+.in{padding:0 14px 16px}
+.ders{background:#0F172A;border-radius:14px;padding:4px 14px;margin:8px 0}
+.ders p.ex,.ex{background:#0c2a3d;border-left:4px solid var(--acc);padding:8px 10px;border-radius:8px;font-style:italic}
+.ders table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}.ders td,.ders th{border:1px solid #334155;padding:5px}
+.btn{display:block;width:100%;margin:10px 0 0;padding:13px;border:0;border-radius:14px;font-size:17px;font-weight:700;color:#fff;background:#2563EB;min-height:48px;cursor:pointer}
+.btn.g{background:linear-gradient(135deg,#16A34A,#0D9488)}.btn.s{background:var(--card2)}.btn.r{background:#B91C1C}
+.q{background:#0F172A;border-radius:14px;padding:12px;margin:10px 0}
+.q .h{font-size:13px;color:var(--mut);margin-bottom:4px}
+.q .st{font-weight:600}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--card2);color:var(--tx);border:2px solid transparent;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px;cursor:pointer;min-height:44px}
+.opt b{flex:none;width:22px}
+.opt.dog{border-color:var(--ok);background:#14532d}.opt.yan{border-color:var(--bad);background:#450a0a}
+.opt:disabled{cursor:default}
+.ac{margin-top:8px;padding:10px;border-radius:10px;background:#1a2438;font-size:15px}
+.ac .kel{color:var(--mut);font-size:14px;margin-top:4px}
+.pas{background:#111c31;border-radius:10px;padding:10px;margin:6px 0;font-size:15px;max-height:300px;overflow:auto;white-space:pre-wrap}
+.metin{font-size:18px;line-height:1.7;white-space:pre-wrap}
+.w{border-bottom:2px dotted var(--gold);cursor:pointer}
+.pop{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#FACC15;color:#111;border-radius:14px;padding:12px 14px;font-weight:700;z-index:20;display:none}
+.steps label{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:16px}
+.steps input{width:24px;height:24px}
+.card{background:#0F172A;border-radius:16px;padding:22px 14px;text-align:center;margin:10px 0}
+.card .en{font-size:28px;font-weight:800}.card .tr{font-size:21px;color:var(--gold);margin-top:8px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.al{background:#422006;border:1px solid #B45309;border-radius:14px;padding:12px;margin:10px 16px}
+.hi{background:#052e16;border:1px solid #16A34A;border-radius:14px;padding:12px;margin:10px 16px}
+input[type=text],textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0F172A;color:var(--tx);font-size:16px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#0B1222;border-top:1px solid #1f2a3d;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:240px;background:none;border:0;color:var(--mut);padding:8px 0 10px;font-size:13px;cursor:pointer}
+nav button span{display:block;font-size:22px}nav button.on{color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:8px 16px}
+.grid div{aspect-ratio:1;border-radius:8px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer}
+.grid .ok{background:var(--ok);color:#052e16}.grid .kis{background:#B45309}.grid .ert{background:#7f1d1d}.grid .bg{outline:2px solid var(--gold)}
+table.t{width:calc(100% - 32px);margin:8px 16px;border-collapse:collapse;font-size:14px}table.t td,table.t th{padding:6px 4px;border-bottom:1px solid #334155;text-align:left}
+.timer{position:sticky;top:0;z-index:4;background:#0B1222;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));max-width:560px;margin:0 auto;background:#16A34A;color:#fff;padding:12px;border-radius:14px;font-weight:700;text-align:center;transform:translateY(-170%);transition:.3s;z-index:30}.toast.on{transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.toast,.bar i{transition:none}}
+#leoFab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:15;border:0;border-radius:24px;padding:12px 16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#7C3AED,#2563EB);box-shadow:0 6px 20px #0008;cursor:pointer}
+#leo{position:fixed;inset:0;z-index:30;background:var(--bg);flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#leo .lh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #1f2a3d}#leo .lh>div{flex:1}
+#leo .lh button{background:var(--card2);border:0;color:var(--tx);border-radius:12px;min-width:44px;min-height:44px;font-size:18px;cursor:pointer}
+#leo .lm{flex:1;overflow-y:auto;padding:12px 16px;max-width:720px;width:100%;margin:0 auto}
+#leo .lb{white-space:pre-wrap;padding:10px 12px;border-radius:16px;margin:8px 0;max-width:88%;font-size:17px}
+#leo .lb.a{background:var(--card);border-bottom-left-radius:4px}#leo .lb.u{background:#1D4ED8;margin-left:auto;border-bottom-right-radius:4px}
+#leo .lc{display:flex;gap:6px;overflow-x:auto;padding:6px 16px;max-width:720px;width:100%;margin:0 auto}
+#leo .lc button{flex:none;background:var(--card2);color:var(--tx);border:0;border-radius:16px;padding:8px 12px;font-size:14px;min-height:40px;cursor:pointer}
+#leo .li{display:flex;gap:6px;padding:8px 16px 12px;max-width:720px;width:100%;margin:0 auto;align-items:flex-end}
+#leo .li textarea{flex:1;resize:none;max-height:120px}
+#leo .li button{flex:none;border:0;border-radius:14px;min-width:48px;min-height:48px;font-size:20px;color:#fff;background:#2563EB;cursor:pointer}
+#leo .lh .lsm{font-size:14px;padding:0 10px}#leoTap{position:absolute;left:0;right:0;bottom:0;z-index:2;border:0;background:rgba(15,23,42,.94);color:var(--tx);font-size:24px;font-weight:800;line-height:1.5;cursor:pointer}#leoTap small{font-size:15px;font-weight:400;color:var(--mut)}#leo .lh .lsm.on{background:#DC2626}#leo .li .lmic{background:var(--card2)}#leo .li .lmic.on{background:#DC2626}
+</style>
+</head>
+<body>
+<div id="app"><header><h1>YÖKDİL Kampı</h1><div class="mut">Yükleniyor…</div></header></div>
+<div class="pop" id="pop"></div>
+<div class="toast" id="toast"></div>
+<nav id="nav"></nav>
+<script>
+(function(){
+  var m = /[#&]k=([A-Za-z0-9_-]{43})/.exec(location.hash || '');
+  if (m) { try { localStorage.setItem('yokdil-anahtar', m[1]) } catch (e) {} window.__ANAHTAR = m[1]; try { history.replaceState(null, '', location.pathname + location.search) } catch (e) {} }
+  else { try { window.__ANAHTAR = localStorage.getItem('yokdil-anahtar') } catch (e) {} }
+  if (!window.__ANAHTAR) { window.__KILIT = 1; document.addEventListener('DOMContentLoaded', function(){ document.body.innerHTML = '<div style="max-width:520px;margin:20vh auto;padding:24px;text-align:center"><div style="font-size:48px">🔒</div><h2>YÖKDİL Kampı</h2><p style="color:#94A3B8">Bu sayfa kilitli. Sana verilen tam bağlantıyla bir kez aç; bu cihaz sonra hatırlar.</p></div>' }) }
+})();
+</script>
+<script>
+if (window.__KILIT) throw new Error('kilitli');
+const __AK = (async () => { const s = window.__ANAHTAR.replace(/-/g, '+').replace(/_/g, '/'); const b = Uint8Array.from(atob(s + '='), c => c.charCodeAt(0)); return crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['decrypt']) })();
+async function __coz(yol) { const r = await fetch(yol, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); const b = new Uint8Array(await r.arrayBuffer()); const p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, await __AK, b.slice(12)); return JSON.parse(new TextDecoder().decode(p)) }
+
+{
+const IDX = [{"t": "2026-12-24", "n": 1, "h": 1, "konu": "Tenses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2026-12-25", "n": 2, "h": 1, "konu": "Tenses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2026-12-26", "n": 3, "h": 1, "konu": "Tenses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2026-12-27", "n": 4, "h": 1, "konu": "Tenses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2026-12-28", "n": 5, "h": 1, "konu": "Tenses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2026-12-29", "n": 6, "h": 1, "konu": "Tenses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2026-12-30", "n": 7, "h": 1, "konu": "Tenses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2026-12-31", "n": 8, "h": 2, "konu": "Modals", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-01", "n": 9, "h": 2, "konu": "Modals", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-02", "n": 10, "h": 2, "konu": "Modals", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-03", "n": 11, "h": 2, "konu": "Modals", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-04", "n": 12, "h": 2, "konu": "Modals", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-05", "n": 13, "h": 2, "konu": "Modals", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-06", "n": 14, "h": 2, "konu": "Modals", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-07", "n": 15, "h": 3, "konu": "Passive", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-08", "n": 16, "h": 3, "konu": "Passive", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-09", "n": 17, "h": 3, "konu": "Passive", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-10", "n": 18, "h": 3, "konu": "Passive", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-11", "n": 19, "h": 3, "konu": "Passive", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-12", "n": 20, "h": 3, "konu": "Passive", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-13", "n": 21, "h": 3, "konu": "Passive", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-14", "n": 22, "h": 4, "konu": "If & Wish Clauses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-15", "n": 23, "h": 4, "konu": "If & Wish Clauses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-16", "n": 24, "h": 4, "konu": "If & Wish Clauses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-17", "n": 25, "h": 4, "konu": "If & Wish Clauses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-18", "n": 26, "h": 4, "konu": "If & Wish Clauses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-19", "n": 27, "h": 4, "konu": "If & Wish Clauses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-20", "n": 28, "h": 4, "konu": "If & Wish Clauses", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-21", "n": 29, "h": 5, "konu": "Conjunctions 1", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-22", "n": 30, "h": 5, "konu": "Conjunctions 1", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-23", "n": 31, "h": 5, "konu": "Conjunctions 1", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-24", "n": 32, "h": 5, "konu": "Conjunctions 1", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-25", "n": 33, "h": 5, "konu": "Conjunctions 1", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-26", "n": 34, "h": 5, "konu": "Conjunctions 1", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-27", "n": 35, "h": 5, "konu": "Conjunctions 1", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-28", "n": 36, "h": 6, "konu": "Conjunctions 2", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-29", "n": 37, "h": 6, "konu": "Conjunctions 2", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-30", "n": 38, "h": 6, "konu": "Conjunctions 2", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-01-31", "n": 39, "h": 6, "konu": "Conjunctions 2", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-01", "n": 40, "h": 6, "konu": "Conjunctions 2", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-02", "n": 41, "h": 6, "konu": "Conjunctions 2", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-03", "n": 42, "h": 6, "konu": "Conjunctions 2", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-04", "n": 43, "h": 7, "konu": "Conjunctions 3", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-05", "n": 44, "h": 7, "konu": "Conjunctions 3", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-06", "n": 45, "h": 7, "konu": "Conjunctions 3", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-07", "n": 46, "h": 7, "konu": "Conjunctions 3", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-08", "n": 47, "h": 7, "konu": "Conjunctions 3", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-09", "n": 48, "h": 7, "konu": "Conjunctions 3", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-10", "n": 49, "h": 7, "konu": "Conjunctions 3", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-11", "n": 50, "h": 8, "konu": "Kalan gramer ve soru türleri", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-12", "n": 51, "h": 8, "konu": "Kalan gramer ve soru türleri", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-13", "n": 52, "h": 8, "konu": "Kalan gramer ve soru türleri", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-14", "n": 53, "h": 8, "konu": "Kalan gramer ve soru türleri", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-15", "n": 54, "h": 8, "konu": "Kalan gramer ve soru türleri", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-16", "n": 55, "h": 8, "konu": "Kalan gramer ve soru türleri", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-17", "n": 56, "h": 8, "konu": "Kalan gramer ve soru türleri", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-18", "n": 57, "h": 9, "konu": "Deneme ve analiz", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-19", "n": 58, "h": 9, "konu": "Deneme ve analiz", "b": ["kel", "ders", "soru"]}, {"t": "2027-02-20", "n": 59, "h": 9, "konu": "Deneme ve analiz", "b": ["den"]}, {"t": "2027-02-21", "n": 60, "h": 9, "konu": "Deneme ve analiz", "b": ["kel"]}, {"t": "2027-02-22", "n": 61, "h": 9, "konu": "Deneme ve analiz", "b": ["kel", "ders", "soru"]}, {"t": "2027-02-23", "n": 62, "h": 9, "konu": "Deneme ve analiz", "b": ["den"]}, {"t": "2027-02-24", "n": 63, "h": 9, "konu": "Deneme ve analiz", "b": ["den"]}, {"t": "2027-02-25", "n": 64, "h": 10, "konu": "Son tekrar", "b": ["kel", "ders", "soru", "oku"]}, {"t": "2027-02-26", "n": 65, "h": 10, "konu": "Son tekrar", "b": ["kel", "ders", "soru"]}, {"t": "2027-02-27", "n": 66, "h": 10, "konu": "Son tekrar", "b": ["kel"]}];
+const SINAV = '2027-02-28', KEY = 'yokdil2';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d) };
+const bugun = () => iso(new Date());
+const ekle = (t, n) => { const d = pd(t); d.setDate(d.getDate() + n); return iso(d) };
+const fark = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
+const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], GA = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const tr = t => { const d = pd(t); return d.getDate() + ' ' + AY[d.getMonth()] + ' ' + GA[d.getDay()] };
+const ILK = IDX[0].t, SON = IDX[IDX.length - 1].t, BY = {}; IDX.forEach(x => BY[x.t] = x);
+function toast(m, c) { const e = $('toast'); e.textContent = m; e.style.background = c || '#16A34A'; e.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(() => e.classList.remove('on'), 2300) }
+
+/* ---------- durum ---------- */
+let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}') } catch (e) {}
+const __BOS = !S.ts;
+const norm = () => { S.gun = S.gun || {}; S.kel = S.kel || {}; S.yan = S.yan || {}; S.den = S.den || {} }; norm();
+const G = t => (S.gun[t] = S.gun[t] || { b: {}, c: {}, sn: 0 });
+const localSave = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} };
+let DB = null, HAZIR = false, BEK = null, ZIN = Promise.resolve(), GON = {}, BULUT = '';
+const save = () => { S.ts = Date.now(); localSave(); if (DB && HAZIR && !BEK) BEK = setTimeout(gonder, 2500) };
+const BOL = ['kel', 'ders', 'soru', 'oku'];
+function bolumler(t) { const x = BY[t]; return x ? x.b : [] }
+function durum(t) {
+  const x = S.gun[t], b = bolumler(t); if (!b.length) return '';
+  const n = x ? b.filter(k => x.b[k]).length : 0;
+  if (n === b.length) return 'Tamamlandı'; if (n) return 'Kısmi'; return t < bugun() ? 'Ertelendi' : 'Bekliyor';
+}
+function ozet(t) {
+  const x = S.gun[t]; if (!x || !BY[t]) return null; const c = Object.values(x.c || {});
+  return { tarih: t, gunNo: BY[t].n, konu: BY[t].konu, durum: durum(t), bitenBolumler: bolumler(t).filter(k => x.b[k]), bolumler: bolumler(t), dakika: Math.round((x.sn || 0) / 60),
+    dogru: c.filter(v => v === 1).length, yanlis: c.filter(v => v === 0).length, cevaplanan: c.length, soruSayisi: x.qn || null, okumaAdim: (x.ok || []).filter(Boolean).length, kelimeTekrar: x.kt || 0, deneme: x.den || null, ekCevaplanan: Object.values(x.ec || {}).filter(v => v !== 2).length, ekDogru: Object.values(x.ec || {}).filter(v => v === 1).length, ekDeneme: x.ekden || null, leoMesaj: (x.leo || {}).m || 0, leoDogru: (x.leo || {}).d || 0, leoYanlis: (x.leo || {}).y || 0 };
+}
+function gonder() {
+  BEK = null; if (!DB) return; const yaz = [];
+  Object.keys(S.gun).forEach(t => { const o = ozet(t); if (!o) return; const j = JSON.stringify(o); if (GON[t] !== j) yaz.push([t, o, j]) });
+  const tam = JSON.stringify(S);
+  ZIN = ZIN.then(async () => { try {
+    for (const [t, o, j] of yaz) { await DB.doc('gunler/' + t).set(Object.assign({ guncelleme: new Date().toISOString() }, o)); GON[t] = j }
+    if (GON.__ !== tam) { await DB.doc('durum/v2').set({ ts: S.ts || 0, json: tam, guncelleme: new Date().toISOString() }); GON.__ = tam }
+    BULUT = 'ok' } catch (e) { BULUT = 'hata' } });
+}
+(async () => { try {
+  if (!window.claude || !window.claude.use) return; const db = await window.claude.use('db'); if (!db) return; DB = db;
+  const s = await db.doc('durum/v2').get();
+  if (s.exists) { const r = s.data(); if (r && r.json && (r.ts || 0) > (S.ts || 0)) { try { S = JSON.parse(r.json); norm(); localSave(); GON.__ = r.json; ciz() } catch (e) {} } }
+  else if (s.metadata && s.metadata.fromCache) return;
+  HAZIR = true; BULUT = 'ok'; if (S.ts) gonder();
+} catch (e) { BULUT = 'hata' } })();
+
+
+const __TASI = (async () => { try { if (!__BOS || localStorage.getItem('yokdil-tasindi')) return; const o = await __coz('s.bin'); if (o && o.gun) { S = o; norm(); localSave(); try { localStorage.setItem('yokdil-tasindi', '1') } catch (e) {} ciz() } } catch (e) {} })();
+/* ---------- süre: sayfa açık ve kullanılıyorken ---------- */
+let SON_HAREKET = Date.now();
+['pointerdown', 'keydown', 'scroll'].forEach(e => addEventListener(e, () => SON_HAREKET = Date.now(), { passive: true }));
+setInterval(() => { if (V !== 'gun' || document.visibilityState !== 'visible' || Date.now() - SON_HAREKET > 180000) return; G(T).sn += 15; localSave(); if (Date.now() - (S.ts || 0) > 60000) save() }, 15000);
+
+/* ---------- içerik yükleme ---------- */
+const PAK = {};
+async function paket(t) { if (PAK[t]) return PAK[t]; return PAK[t] = await __coz('g/' + t + '.bin') }
+async function denPak(id) { const k = 'd:' + id; if (PAK[k]) return PAK[k]; return PAK[k] = await __coz('d/' + id + '.bin') }
+
+/* ---------- kelime tekrarı (1, 3, 7, 14, 30 gün) ---------- */
+const ARA = [1, 3, 7, 14, 30];
+function kelTanit(p) { let y = 0; const ek = (en, m, es, kay) => { const k = en.toLowerCase(); if (!S.kel[k]) { S.kel[k] = { en, tr: m, ilk: p.tarih, k: 0, vade: p.tarih }; if (es) S.kel[k].es = es; if (kay) S.kel[k].kay = kay; y++ } }; (p.kelimeler || []).forEach(w => ek(w.en, w.tr, w.es, w.kay)); p.okuma.filter(o => o.tur === 'yeni').forEach(o => o.kelimeler.forEach(([en, m]) => ek(en, m, '', o.baslik))); if (y) save() }
+const kelBugun = t => Object.values(S.kel).filter(w => !w.ok && w.vade <= t).sort((a, b) => a.vade < b.vade ? -1 : 1);
+
+/* ---------- görünüm ---------- */
+let V = 'gun', T = null, P = null, KI = 0, KA = false, ACIK = {}, PR = null, DS = null;
+function secili() { if (T && BY[T]) return T; const b = bugun(); return b < ILK ? ILK : b > SON ? SON : b }
+function geride() { const b = bugun(); return IDX.filter(x => x.t < b && durum(x.t) !== 'Tamamlandı') }
+function seri() { let n = 0, t = bugun(); if (durum(t) !== 'Tamamlandı') t = ekle(t, -1); while (BY[t] && durum(t) === 'Tamamlandı') { n++; t = ekle(t, -1) } return n }
+function bitir(k) { const x = G(T); if (!x.b[k]) { x.b[k] = 1; save(); const tm = bolumler(T).every(z => x.b[z]); toast(tm ? 'Bugünün çalışması tamam 🎉' : 'Bölüm tamam ✓'); ACIK = {}; const nx = bolumler(T).find(z => !x.b[z]); if (nx) ACIK[nx] = 1; ciz().then(() => { const e = document.querySelector(`[data-k="${nx}"]`); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'start', behavior: 'smooth' }) }); return } ciz() }
+function sec(k, ic, ad, alt, ic2) { const x = G(T); return `<details class="sec ${x.b[k] ? 'done' : ''}" data-k="${k}" ${ACIK[k] ? 'open' : ''}><summary><span class="ic">${ic}</span><span class="n">${esc(ad)}<small>${esc(alt)}</small></span><span class="ok">${x.b[k] ? '✓' : ''}</span></summary><div class="in">${ic2}</div></details>` }
+
+function soruHtml(q, i, cev, yer) {
+  const harf = 'ABCDEFGHIJKLMNO';
+  let h = `<div class="q" id="q${yer}${i}"><div class="h">${esc([q.yil, q.egz, q.tur].filter(Boolean).join(' · '))}${q.ek ? ' · ek süre' : ''}</div>`;
+  if (q.yonerge) h += `<div class="mut">${esc(q.yonerge)}</div>`;
+  if (q.metin) h += `<div class="pas">${esc(q.metin)}</div>`;
+  h += `<div class="st">${i + 1}. ${esc(q.soru)}</div>`;
+  if (q.tip === 'yazili') {
+    if (cev == null) h += `<button class="btn s" data-goster="${yer}:${i}">Cevabımı düşündüm, göster</button>`;
+    else h += `<div class="ac"><b>Cevap:</b> ${esc(q.cevap)}${q.aciklama ? '<br>' + esc(q.aciklama) : ''}${kelH(q)}</div>${cev === 2 ? `<div class="row"><button class="btn r" data-oz="${yer}:${i}:0">Yanlış yaptım</button><button class="btn g" data-oz="${yer}:${i}:1">Doğru yaptım</button></div>` : `<div class="mut" style="margin-top:6px">${cev ? '✅ Doğru' : '❌ Yanlış · yanlışlara eklendi'}</div>`}`;
+  } else {
+    (q.sec || []).forEach((s, j) => { const L = harf[j]; let c = ''; if (cev != null) { if (L === q.cevap) c = 'dog'; else if (L === cev) c = 'yan' } h += `<button class="opt ${c}" data-cev="${yer}:${i}:${L}" ${cev != null ? 'disabled' : ''}><b>${L})</b><span>${esc(s)}</span></button>` });
+    if (cev != null) h += `<div class="ac">${cev === q.cevap ? '✅ Doğru.' : '❌ Doğru cevap ' + esc(q.cevap) + '.'} ${esc(q.aciklama || '')}${kelH(q)}${q.cevapKaynak === 'claude' ? '<div class="kel">Bu sorunun cevap anahtarı yoktu; cevabı Leo çözdü.</div>' : ''}</div>`;
+  }
+  return h + '</div>';
+}
+const kelH = q => (q.kel && q.kel.length) ? `<div class="kel">📌 ${q.kel.map(([a, b]) => esc(a) + ': ' + esc(b)).join(' · ')}</div>` : '';
+function metinHtml(o) {
+  let m = esc(o.metin); const ws = (o.kelimeler || []).slice().sort((a, b) => b[0].length - a[0].length);
+  ws.forEach(([en, t], i) => { const re = new RegExp('\\b(' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'i'); m = m.replace(re, `\u0001${i}\u0002$1\u0003`) });
+  return m.replace(/\u0001(\d+)\u0002(.*?)\u0003/g, (_, i, w) => `<span class="w" data-w="${i}">${w}</span>`);
+}
+async function vGun() {
+  T = secili(); const x = BY[T], g = G(T), b = bugun();
+  let h = `<header><div class="mut">Gün ${x.n}/66 · Hafta ${x.h}${T === b ? ' · bugün' : ''}</div><h1>${esc(tr(T))}</h1><div class="mut">${esc(x.konu)}</div></header>`;
+  h += `<div class="chips"><div class="chip">Sınava <b>${Math.max(0, fark(b, SINAV))}</b> gün</div><div class="chip">Seri <b>${seri()}</b></div><div class="chip">Bugün <b>${Math.round((g.sn || 0) / 60)}</b> dk</div></div>`;
+  const bl = bolumler(T), nb = bl.filter(k => g.b[k]).length;
+  h += `<div class="mut" style="margin:4px 16px">🎯 Bugünün hedefi: ${bl.map(k => ({ kel: 'kelimeler', ders: 'konu', soru: 'sorular', oku: 'okuma', den: 'deneme' })[k]).join(' → ')} · sırayla, yaklaşık ${bl.includes('den') ? '90–180' : 60} dk. Ek pratik isteğe bağlı.</div>`;
+  h += `<div class="bar"><i style="width:${bl.length ? nb / bl.length * 100 : 0}%"></i></div>`;
+  h += `<div class="nav"><button data-nav="-1" aria-label="Önceki gün">◀</button><div class="mid mut">${T !== b && BY[b] ? '<button class="btn s" style="margin:0" data-gun="' + b + '">Bugüne dön</button>' : esc(durum(T)) + ' · ' + nb + '/' + bl.length}</div><button data-nav="1" aria-label="Sonraki gün">▶</button></div>`;
+  const gr = geride(); if (T === b && gr.length) h += `<div class="al">⏪ ${gr.length} gün eksik kaldı (${gr.slice(0, 3).map(z => tr(z.t).split(' ').slice(0, 2).join(' ')).join(', ')}${gr.length > 3 ? '…' : ''}). Önce bugünü bitir, vaktin kalırsa eksik günün sorularını çöz.<button class="btn s" data-gun="${gr[0].t}">En eski eksik günü aç</button></div>`;
+  if (T >= '2027-01-12' && T <= '2027-01-28' && !S.basvuru) h += `<div class="al">📌 YÖKDİL başvurusu ÖSYM AİS'ten ${T <= '2027-01-20' ? '20 Ocak' : '28 Ocak (geç başvuru)'}'a kadar.<button class="btn s" data-act="basvurdum">Başvurdum</button></div>`;
+  if (T < b && durum(T) === 'Tamamlandı') h += `<div class="hi">Bu gün tamam ✅</div>`;
+  $('app').innerHTML = h + '<div id="ic" class="mut" style="margin:16px">İçerik yükleniyor…</div>';
+  const t0 = T; let pk; try { pk = await paket(t0) } catch (e) { const ie = $('ic'); if (ie) ie.textContent = 'İçerik yüklenemedi. İnternet bağlantını kontrol edip tekrar aç.'; return }
+  if (t0 !== T || V !== 'gun') return; P = pk;
+  const icx = $('ic'); if (!icx) return; kelTanit(P); icx.outerHTML = '<div id="ic2">' + icerik() + '</div>';
+}
+function icerik() {
+  const p = P, g = G(T), bl = bolumler(T); let h = '';
+  h += `<button class="btn g" style="margin:10px 16px 0;width:calc(100% - 32px)" data-act="leo">🎓 Leo ile dersi başlat<small style="display:block;font-weight:400;font-size:13px;opacity:.9">Leo anlatır, sorar, sen anlatırsın, düzeltir. Sesli de konuşabilirsin.</small></button>`;
+  h += `<div class="ders" style="margin:8px 16px"><p><b>📌 Bugün:</b> ${esc(p.gorev)}</p>${p.not ? `<p class="mut">💡 ${esc(p.not)}</p>` : ''}</div>`;
+  if (!Object.keys(ACIK).length) { const nx = bl.find(k => !g.b[k]); if (nx) ACIK[nx] = 1 }
+  if (p.deneme) {
+    const r = S.den[p.deneme.bank];
+    h += PLAN.replace('<details class="ders">', '<details class="ders" style="margin:8px 16px">'); h += sec('den', '📝', 'Deneme', p.deneme.bank === 'd25' ? '16 Şubat 2025 YÖKDİL Sağlık' : p.deneme.bank === 'd26' ? '8 Mart 2026 YÖKDİL Sağlık' : p.deneme.bank, `${r && r.bitti ? `<p><b>Sonuç: ${r.D} doğru · ${(r.D * 1.25).toFixed(2).replace('.', ',')} puan</b></p>` : ''}<button class="btn g" data-den="${p.deneme.bank}" data-bol="${p.deneme.bolum}">${r && Object.keys(r.c || {}).length && !r.bitti ? 'Denemeye devam et' : r && r.bitti ? 'Sonuçlara bak' : 'Denemeyi başlat'}</button>`);
+  }
+  if (bl.includes('kel')) {
+    const liste = kelBugun(T); let ic;
+    if (PR) { const w = PR.l[PR.i]; ic = `<div class="mut">Serbest tekrar · ${PR.i + 1}/${PR.l.length} · bilemediğin sona eklenir</div><div class="card"><div class="en">${esc(PR.y ? w.tr : w.en)}</div>${PR.ac ? `<div class="tr">${esc(PR.y ? w.en : w.tr)}</div>${w.es ? `<div class="mut">eş anlamlı: ${esc(w.es)}</div>` : ''}` : ''}</div>${PR.ac ? `<div class="row"><button class="btn r" data-pr="0">Bilemedim</button><button class="btn g" data-pr="1">Bildim</button></div>` : '<button class="btn" data-act="prac">Cevabı göster</button>'}<div class="row"><button class="btn s" data-act="pryon">${PR.y ? 'İngilizceden sor' : 'Türkçeden sor'}</button><button class="btn s" data-act="prbit">Tekrarı bitir</button></div>` }
+    else if (KI >= liste.length || !liste.length) ic = `<p>${G(T).kt ? 'Bugünün kelimeleri bitti 👏' : 'Bugün tekrar sırası gelen kelime yok.'}</p>${G(T).b.kel ? '' : '<button class="btn g" data-bit="kel">Kelimeler tamam</button>'}`;
+    else { const w = liste[KI]; ic = `<div class="mut">${KI + 1}/${liste.length} · ${w.ilk === T ? 'yeni' : 'tekrar'}${w.kay ? ' · ' + esc(w.kay) : ''}</div><div class="card"><div class="en">${esc(w.en)}</div>${KA ? `<div class="tr">${esc(w.tr)}</div>${w.es ? `<div class="mut">eş anlamlı: ${esc(w.es)}</div>` : ''}` : ''}</div>${KA ? `<div class="row"><button class="btn r" data-kel="0">Bilemedim</button><button class="btn g" data-kel="1">Bildim</button></div>` : '<button class="btn" data-act="kelac">Anlamını göster</button>'}` }
+    const bu = Object.values(S.kel).filter(w => w.ilk === T).length, hep = Object.keys(S.kel).length;
+    if (!PR) ic += `<h3>Ek desteler</h3><div class="row"><button class="btn s" data-deste="fiil">Düzensiz fiiller (144)</button><button class="btn s" data-deste="sw">Senior Words (ileri)</button></div>${DS ? `<div class="mut" style="margin-top:8px">${DS.ad}: ünite seç</div><div class="row" style="flex-wrap:wrap">${DS.l.map((u, i) => `<button class="btn s" style="flex:1 0 22%" data-deste-u="${i}">${u.u}</button>`).join('')}</div>` : ''}`;
+    if (!PR && hep) ic += `<h3>İstediğin kadar tekrar et</h3><div class="row">${bu ? `<button class="btn s" data-pr-bas="bugun">Bugünkü ${bu} kelime</button>` : ''}<button class="btn s" data-pr-bas="hepsi">Tüm kelimelerim (${hep})</button></div>${Object.values(S.kel).some(w => w.zor) ? `<button class="btn s" data-pr-bas="zor">Zorlandıklarım (${Object.values(S.kel).filter(w => w.zor).length})</button>` : ''}`;
+    h += sec('kel', '🔤', 'Kelimeler', `${liste.length} kelime · önce kendin söyle, sonra bak`, ic);
+  }
+  if (bl.includes('ders') && (p.ders.length || p.temel)) {
+    const tm = p.temel, tcv = g.tcv || {};
+    let ic = '';
+    if (tm) ic += `<h3>🧱 Önce temel: ${esc(tm.konu)}</h3><p class="mut">Konuyu sıfırdan anlatır. Önce bunu oku, sonra kendini dene.</p>` + tm.bolumler.map(d => `<div class="ders"><h3>${esc(d.baslik)}</h3>${d.html}</div>`).join('') + (tm.alistirma.length ? `<h3>✍️ Kendini dene</h3>` + tm.alistirma.map((q, i) => soruHtml(q, i, tcv[i], 't')).join('') : '');
+    if (p.ders.length) ic += `<h3 style="margin-top:22px">🎯 ${tm ? 'Şimdi taktikler ve sınav ipuçları' : 'Konu ve taktikler'}</h3>` + p.ders.map(d => `<div class="ders"><h3>${esc(d.baslik)}</h3>${d.html}</div>`).join('');
+    h += sec('ders', '📘', 'Konu anlatımı', tm ? 'Önce temel: ' + tm.konu : p.ders[0].ders, ic + `<button class="btn g" data-bit="ders">Okudum, anladım</button>`);
+  }
+  if (bl.includes('soru')) {
+    const qs = soruListe(); g.qn = qs.length; const c = g.c || {}, cv = g.cv || {}; const nc = qs.filter((q, i) => c[i] != null && c[i] !== 2).length, nd = qs.filter((q, i) => c[i] === 1).length;
+    h += sec('soru', '✏️', 'Sorular', `${nc}/${qs.length} çözüldü · ${nd} doğru`, qs.map((q, i) => soruHtml(q, i, q.tip === 'yazili' ? c[i] : cv[i], 's')).join('') + (qs.length && nc === qs.length ? `<button class="btn g" data-bit="soru">Soruları bitirdim</button>` : qs.length ? '' : '<button class="btn g" data-bit="soru">Tamam</button>'));
+  }
+  if (bl.includes('oku')) {
+    const yeni = p.okuma.filter(o => o.tur === 'yeni'), tek = p.okuma.filter(o => o.tur === 'tekrar'), ok = g.ok || [];
+    let ic = `<p class="mut">${esc(p.okumaGorev)}</p>`;
+    yeni.forEach((o, oi) => { ic += `<h3>${esc(o.baslik)}</h3><div class="mut">${esc(o.seviye)} · altı çizili kelimeye dokun</div><div class="ders"><div class="metin" data-m="${oi}">${metinHtml(o)}</div></div>` });
+    if (yeni.length) ic += `<div class="steps">${['1. okuma: sözlüksüz, sadece ana fikir', '2. okuma: yine sözlüksüz, bağlamdan anlam çıkar', '3. okuma: takıldığın kelimelere bak'].map((s, i) => `<label><input type="checkbox" data-ok="${i}" ${ok[i] ? 'checked' : ''}> ${s}</label>`).join('')}</div>` + yeni.map((o, oi) => `<details><summary class="mut">Ana fikri göster</summary><p>${esc(o.anafikir)}</p></details>`).join('');
+    if (tek.length) ic += `<h3>Hızlı tekrar (${tek.length} metin)</h3>` + tek.map(o => `<details><summary>${esc(o.baslik)}</summary><div class="ders"><div class="metin">${esc(o.metin)}</div></div></details>`).join('');
+    ic += `<button class="btn g" data-bit="oku">Okuma tamam</button>`;
+    h += sec('oku', '📖', 'Okuma', yeni.length ? yeni.map(o => o.baslik).join(', ') : 'Tekrar günü', ic);
+  }
+  if ((p.ek && p.ek.length) || p.ekDeneme) {
+    const ec = g.ec || {}, ecv = g.ecv || {}, E = p.ek || [], nc = E.filter((q, i) => ec[i] != null && ec[i] !== 2).length, nd = E.filter((q, i) => ec[i] === 1).length;
+    let ic = '<p class="mut">Çekirdek bölümler bitince, vaktin varsa. Günü tamamlamak için şart değil ama her soru sınavda bir puan demek.</p>';
+    if (p.ekDeneme) { const k = p.ekDeneme.bank, r = S.den[k]; ic += `<div class="ders"><h3>📝 Ek deneme: ${esc(p.ekDeneme.ad)}</h3><p class="mut">${p.ekDeneme.yds ? 'YDS formatı YÖKDİL Sağlık’tan biraz farklı (diyalog, yakın anlam soruları var) ama gramer, kelime ve okuma aynı beceriyi ölçer.' : 'Gerçek YÖKDİL Sağlık sorusu. 180 dakika, sınav gibi tek oturumda çöz; parça parça da çözebilirsin, cevapların kaydedilir.'}</p>${r && r.bitti ? `<p><b>Sonuç: ${r.D} doğru · ${(r.D * 1.25).toFixed(2).replace('.', ',')} puan</b></p>` : ''}<button class="btn" data-den="${k}" data-bol="1-80" data-ekden="1">${r && Object.keys(r.c || {}).length && !r.bitti ? 'Denemeye devam et' : r && r.bitti ? 'Sonuçlara bak' : 'Ek denemeyi başlat'}</button></div>`; }
+    ic += E.map((q, i) => soruHtml(q, i, q.tip === 'yazili' ? ec[i] : ecv[i], 'e')).join('');
+    h += sec('ek', '➕', 'Ek pratik (isteğe bağlı)', `${E.length ? nc + '/' + E.length + ' çözüldü · ' + nd + ' doğru' : ''}${p.ekDeneme ? (E.length ? ' · ' : '') + 'ek deneme var' : ''}`, ic);
+  }
+  if (p.yanlislar) { const n = Object.keys(S.yan).length; h += `<div class="al">🔁 Bugün önceki yanlışlarının tekrarı da var: ${n} soru.<button class="btn s" data-v="yan">Yanlışlarımı çöz</button></div>` }
+  if (bl.length && bl.every(k => g.b[k])) h += `<div class="hi">🎉 Bugün tamam. Yarın: ${BY[ekle(T, 1)] ? esc(BY[ekle(T, 1)].konu) : 'sınav günü'}.</div>`;
+  if (T === SON) h += `<div class="hi">Yarın sınav: 28 Şubat Pazar. Kimliğini ve giriş belgeni hazırla, erken uyu.</div>`;
+  return h;
+}
+function soruListe() { return P.sorular }
+
+/* ---------- yanlışlar ---------- */
+async function vYan() {
+  const L = Object.entries(S.yan);
+  let h = `<header><h1>Yanlışlarım</h1><div class="mut">${L.length} soru · iki kez doğru yapınca listeden çıkar</div></header>`;
+  if (!L.length) { $('app').innerHTML = h + '<p class="mut" style="margin:16px">Yanlış sorun yok. Çözdüğün sorularda yanlış yaptıkların buraya kendiliğinden gelir.</p>'; return }
+  h += L.map(([k, y], i) => soruHtml(y.q, i, YC[k], 'y').replace('class="q"', 'class="q" style="margin:10px 16px"').replace('<div class="h">', `<div class="h">${esc(y.t)} · ${y.d || 0}/2 doğru · `)).join('');
+  $('app').innerHTML = h;
+}
+let YC = {};
+
+/* ---------- deneme ---------- */
+const PLAN = `<details class="ders"><summary><b>⏱ Sınav günü süre planı (180 dk)</b></summary><table class="t"><tr><th>Soru türü</th><th>Soru</th><th>Süre</th></tr><tr><td>Kelime + Gramer (1–20)</td><td>20</td><td>25 dk</td></tr><tr><td>Cloze Test (21–30)</td><td>10</td><td>15 dk</td></tr><tr><td>Cümle Tamamlama (31–41)</td><td>11</td><td>15 dk</td></tr><tr><td>Çeviri (42–53)</td><td>12</td><td>25 dk</td></tr><tr><td>Paragraf Tamamlama (54–59)</td><td>6</td><td>10 dk</td></tr><tr><td>Anlam Akışı (60–65)</td><td>6</td><td>10 dk</td></tr><tr><td>Reading (66–80)</td><td>15</td><td>50 dk</td></tr><tr><td>Kontrol ve optik</td><td></td><td>30 dk</td></tr></table><p>Yanlış doğruyu götürmez: <b>hiçbir soruyu boş bırakma</b>. Bir soruda 2 dakikayı geçtiysen işaretle, geç, sona dön. Reading'e en az 50 dakika kalsın. Hedef 52 doğru: kelime-gramer, cümle tamamlama ve çeviriden (43 soru) en az 35, geri kalan 37 sorudan (cloze, paragraf, anlam akışı, reading) en az 17.</p></details>`;
+let DN = null;
+async function vDen() {
+  const d = await denPak(DN.bank), r = S.den[DN.bank] = S.den[DN.bank] || { c: {}, sn: 0 }; if (!r.ad) r.ad = d.ad.replace('.pdf', '');
+  const [a, z] = (DN.bol || '1-80').split('-').map(Number), qs = d.sorular.filter(q => q.no >= a && q.no <= z);
+  let h = `<div class="timer"><button class="btn s" style="width:auto;margin:0;padding:8px 14px" data-v="gun">◀</button><span id="sure">${sureY(r.sn)}</span><span>${Object.keys(r.c).length}/80</span></div><header><h1>${esc(d.ad.replace('.pdf', ''))}</h1><div class="mut">80 soru · 180 dakika · soru ${a}–${z}</div></header><div style="margin:0 16px">${PLAN}</div>`;
+  if (r.bitti) {
+    const tur = {}; d.sorular.forEach(q => { const t = tur[q.tur] = tur[q.tur] || { s: 0, d: 0 }; t.s++; if (r.c[q.no] === q.cevap) t.d++ });
+    h += `<div class="hi"><b>${r.D} doğru · ${(r.D * 1.25).toFixed(2).replace('.', ',')} puan</b> · hedef 65 puan = 52 doğru${r.D >= 52 ? ' ✅ hedefin üstündesin' : ' · hedefe ' + (52 - r.D) + ' doğru kaldı'}</div><p class="mut" style="margin:0 16px">En çok puan kaybettiğin türleri tabloda gör; bir sonraki günlerde o türün sorularına ve Yanlışlarım'a ağırlık ver.</p><table class="t"><tr><th>Soru türü</th><th>Doğru</th><th>%</th></tr>${Object.entries(tur).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.d}/${v.s}</td><td>${Math.round(v.d / v.s * 100)}</td></tr>`).join('')}</table>`;
+    h += qs.map(q => soruHtml(q, q.no - 1, r.c[q.no] || '–', 'd').replace('class="q"', 'class="q" style="margin:10px 16px"')).join('');
+  } else {
+    h += qs.map(q => { const c = r.c[q.no]; return `<div class="q" style="margin:10px 16px"><div class="h">${esc(q.tur)}</div>${q.metin && (q.no === a || !qs.find(x => x.no === q.no - 1 && x.metin === q.metin)) ? `<div class="pas">${esc(q.metin)}</div>` : ''}<div class="st">${q.no}. ${esc(q.soru)}</div>${q.sec.map((s, j) => { const L = 'ABCDE'[j]; return `<button class="opt" style="${c === L ? 'border-color:#38BDF8;background:#0c2a3d' : ''}" data-dc="${q.no}:${L}"><b>${L})</b><span>${esc(s)}</span></button>` }).join('')}</div>` }).join('');
+    h += `<div style="margin:16px">${z < 80 ? '<button class="btn" data-act="denYarim">Bugünkü kısmı bitirdim</button>' : ''}<button class="btn g" data-act="denBitir">Denemeyi bitir ve puanla</button><p class="mut">Cevapların kaydediliyor; çıkıp sonra devam edebilirsin.</p></div>`;
+  }
+  $('app').innerHTML = h;
+}
+const sureY = s => { const k = Math.max(0, 180 * 60 - s); return Math.floor(k / 3600) + ':' + String(Math.floor(k % 3600 / 60)).padStart(2, '0') + ' kaldı' };
+setInterval(() => { if (V !== 'den' || !DN || document.visibilityState !== 'visible') return; const r = S.den[DN.bank]; if (!r || r.bitti) return; r.sn += 5; G(T).sn += 5; localSave(); const e = $('sure'); if (e) e.textContent = sureY(r.sn) }, 5000);
+
+/* ---------- ilerleme ---------- */
+function vIl() {
+  const b = bugun(), ok = IDX.filter(x => durum(x.t) === 'Tamamlandı').length, dk = Object.values(S.gun).reduce((s, x) => s + (x.sn || 0), 0) / 60;
+  let D = 0, Y = 0; Object.values(S.gun).forEach(x => Object.values(x.c || {}).forEach(v => { if (v === 1) D++; else if (v === 0) Y++ }));
+  let h = `<header><h1>İlerleme</h1><div class="mut">Hedef: YÖKDİL Sağlık 65 puan (52 doğru)</div></header><div class="chips"><div class="chip">Tamam <b>${ok}</b>/66</div><div class="chip">Toplam <b>${Math.round(dk)}</b> dk</div><div class="chip">Soru <b>${D}</b>✓ <b>${Y}</b>✗</div><div class="chip">Kelime <b>${Object.keys(S.kel).length}</b></div><div class="chip">Seri <b>${seri()}</b></div></div>`;
+  const hb = ekle(b, -6), hg = IDX.filter(x => x.t >= hb && x.t <= b), hs = hg.reduce((s, x) => s + ((S.gun[x.t] || {}).sn || 0), 0) / 60;
+  let hD = 0, hY = 0, eC = 0; hg.forEach(x => { const g = S.gun[x.t] || {}; Object.values(g.c || {}).forEach(v => { if (v === 1) hD++; else if (v === 0) hY++ }); Object.values(g.ec || {}).forEach(v => { if (v === 1) hD++; else if (v === 0) hY++; if (v !== 2) eC++ }) });
+  h += `<div class="ders" style="margin:12px 16px"><h3>Son 7 gün</h3><p>${hg.filter(x => durum(x.t) === 'Tamamlandı').length}/${hg.length} gün tamam · ${Math.round(hs)} dk · ${hD + hY ? '%' + Math.round(hD / (hD + hY) * 100) + ' doğru' : 'henüz soru yok'}${eC ? ' · ' + eC + ' ek soru' : ''}</p><p class="mut">Disiplin kuralı: her gün en az çekirdek bölümler (yaklaşık 60 dk). Gün kaçarsa ertesi gün önce o günün kendisini bitir, kaçan günün sadece sorularını çöz. Cumartesi ek denemeyi sınav gibi 180 dakikada çöz.</p></div>`;
+  h += `<div class="grid">${IDX.map(x => { const d = durum(x.t); return `<div class="${d === 'Tamamlandı' ? 'ok' : d === 'Kısmi' ? 'kis' : d === 'Ertelendi' ? 'ert' : ''} ${x.t === b ? 'bg' : ''}" data-gun="${x.t}" title="${esc(tr(x.t) + ' · ' + d)}">${pd(x.t).getDate()}</div>` }).join('')}</div><p class="mut" style="margin:0 16px">Yeşil tamam · turuncu yarım · kırmızı yapılmadı. Güne dokun, açılır.</p>`;
+  const dn = Object.entries(S.den).filter(([, r]) => r.bitti); if (dn.length) h += `<table class="t"><tr><th>Deneme</th><th>Doğru</th><th>Puan</th></tr>${dn.map(([k, r]) => `<tr><td>${esc(r.ad || k)}</td><td>${r.D}</td><td>${(r.D * 1.25).toFixed(2).replace('.', ',')}</td></tr>`).join('')}</table>`;
+  h += `<div style="margin:16px"><p class="mut">İlerlemen bu cihazda, bu tarayıcıda kayıtlı. Telefonla bilgisayar arasında kendiliğinden taşınmaz: diğer cihaza geçerken yedek kodunu kopyala, öbür cihazda yapıştır.</p><button class="btn s" data-act="yedekKopya">Yedek kodunu kopyala</button><textarea id="yedekGir" rows="3" placeholder="Yedek kodunu buraya yapıştır" style="margin-top:10px"></textarea><button class="btn s" data-act="yedekYukle">Yedeği geri yükle</button><p class="mut"></p><button class="btn r" data-act="sifirla">Her şeyi sıfırla</button></div>`;
+  $('app').innerHTML = h;
+}
+
+/* ---------- çizim ---------- */
+async function ciz() {
+  $('nav').innerHTML = [['gun', '☀️', 'Bugün'], ['yan', '🔁', 'Yanlışlarım'], ['il', '📊', 'İlerleme']].map(([k, i, a]) => `<button class="${V === k || (V === 'den' && k === 'gun') ? 'on' : ''}" data-v="${k}"><span>${i}</span>${a}</button>`).join('');
+  if (V === 'yan') return vYan(); if (V === 'il') return vIl(); if (V === 'den') return vDen(); return vGun();
+}
+function yerel() { const e = $('ic2'); if (V === 'gun' && P && e) { const y = scrollY; e.outerHTML = '<div id="ic2">' + icerik() + '</div>'; scrollTo(0, y) } else ciz() }
+
+/* ---------- Leo: öğretmen ---------- */
+const LEO = { sm: false, ac: false, m: [], yaz: false, ses: true, dic: null, tts: null, smp: undefined, ctl: null };
+(async () => { try { LEO.tts = await window.claude.use('tts') } catch (e) {} try { LEO.dic = await window.claude.use('dictation') } catch (e) {} try { LEO.smp = await window.claude.use('sample') } catch (e) { LEO.smp = null } leoCiz() })();
+const LK = t => 'yokdil2-leo-' + t;
+function leoYukle() { try { LEO.m = JSON.parse(localStorage.getItem(LK(secili())) || '[]') } catch (e) { LEO.m = [] } }
+function leoKaydet() { try { localStorage.setItem(LK(secili()), JSON.stringify(LEO.m.slice(-60))) } catch (e) {} }
+const duz = h => { const d = document.createElement('div'); d.innerHTML = String(h || '').replace(/<(br|\/p|\/tr|\/li|\/h3)>/gi, '\n'); return (d.textContent || '').replace(/\n{2,}/g, '\n').trim() };
+async function leoBaglam() {
+  const t = secili(), x = BY[t]; let p = P && P.tarih === t ? P : null; if (!p) { try { p = await paket(t) } catch (e) {} }
+  const g = G(t); let s = `GÜN ${x.n}/66 · ${tr(t)} · Konu: ${x.konu}\nSınava ${Math.max(0, fark(bugun(), SINAV))} gün var. Hedef 65 puan = 52/80 doğru.\n`;
+  s += `öğrencinin şu anki ekranı: ${V === 'gun' ? 'Bugün' : V === 'yan' ? 'Yanlışlarım' : V === 'il' ? 'İlerleme' : 'Deneme'}${Object.keys(ACIK).length ? ', açık bölüm: ' + Object.keys(ACIK).join(', ') : ''}. Biten bölümler: ${bolumler(t).filter(k => g.b[k]).join(', ') || 'yok'} / ${bolumler(t).join(', ')}.\n`;
+  if (!p) return s;
+  s += `Bugünün görevi: ${p.gorev}\n`;
+  if (p.temel) s += `\nTEMEL KONU ANLATIMI (öğrenci konuyu bilmiyor; önce bunu sıfırdan öğret): ${p.temel.konu}\n` + p.temel.bolumler.map(d => '## ' + d.baslik + '\n' + duz(d.html)).join('\n').slice(0, 5000) + '\nAlıştırmalar: ' + p.temel.alistirma.map(q => q.soru + ' (' + q.sec.join(' / ') + ') cevap ' + q.cevap).join(' | ') + '\n';
+  if (p.ders.length) s += `\nTAKTİKLER VE SINAV İPUÇLARI:\n` + p.ders.map(d => '## ' + d.baslik + '\n' + duz(d.html)).join('\n').slice(0, 6000) + '\n';
+  const kl = kelBugun(t).slice(0, 30); if (kl.length) s += `\nBUGÜN TEKRAR SIRASI GELEN KELİMELER (en = tr):\n` + kl.map(w => w.en + ' = ' + w.tr).join('; ') + '\n';
+  if (p.sorular.length) s += `\nGÜNÜN SORULARI (öğrenci bunları uygulamada da çözebilir):\n` + p.sorular.slice(0, 14).map((q, i) => `${i + 1}) [${q.tur || ''}] ${q.soru.slice(0, 300)}${q.sec ? ' | ' + q.sec.map((o, j) => 'ABCDEFGHIJ'[j] + ') ' + o).join(' ').slice(0, 400) : ''} | Cevap: ${q.cevap}${(g.c || {})[i] === 1 ? ' (öğrenci doğru yaptı)' : (g.c || {})[i] === 0 ? ' (öğrenci yanlış yaptı)' : ''}`).join('\n') + '\n';
+  const yo = p.okuma.filter(o => o.tur === 'yeni'); if (yo.length) s += `\nOKUMA METNİ: ${yo[0].baslik}\n${yo[0].metin.slice(0, 2500)}\nAna fikir: ${yo[0].anafikir}\n`;
+  const yl = Object.values(S.yan).slice(-5); if (yl.length) s += `\nSON YANLIŞLARI:\n` + yl.map(y => `${y.q.soru.slice(0, 200)} → doğru: ${y.q.cevap}`).join('\n') + '\n';
+  return s;
+}
+const LEO_KIM = `Sen Leo'sun: öğrencinin YÖKDİL Sağlık sınavı için birebir İngilizce öğretmenisin. öğrenci programı seninle çalışıyor; sen dersi yürütürsün, uygulamadaki bölümler malzemendir.
+Kurallar:
+- Türkçe konuş; İngilizce kelime ve örnekleri İngilizce yaz.
+- Cevapların sesli okunuyor: kısa tut (en fazla 5 cümle), markdown, yıldız, madde işareti, emoji ve tablo kullanma.
+- Her mesajda tek bir şey yap ve sonunda öğrenciye tek bir soru sor ya da sıradaki adımı söyle; cevabını bekle.
+- öğrenci konuları bilmiyor: konu anlatırken önce temel kuralı sade Türkçe ve basit örnekle öğret, taktiğe ancak temel oturunca geç.
+- Önce sor, sonra düzelt. Yanlışında nedenini bir cümleyle açıkla, doğru örneği ver, aynı noktayı bir kez daha sor. Doğrusunda kısaca onayla ve ilerle.
+- Ezber için: kelimeyi İngilizce sor, Türkçesini iste; bilemezse anlamını, bir sağlık örneği ve hafıza ipucu ver, birkaç adım sonra tekrar sor.
+- Sınav taktiği ver: ipucu kelimeyi bulmak, şık elemek, süre.
+- Yalnız aşağıdaki günün malzemesini ve genel İngilizce bilgini kullan; emin olmadığın sınav bilgisini uydurma.
+- Araçlar: öğrenci bir kelimeyi bildi ya da bilemediyse "kelime" aracını; sorduğun bir soruyu değerlendirdiğinde "sonuc" aracını; bir bölümü (kel, ders, soru, oku) seninle gerçekten bitirdiğinde "isaretle" aracını çağır. Araçları öğrenciye söyleme.`;
+const LEO_ARAC = [
+  { name: 'kelime', description: 'öğrenci bir kelimeyi bildi mi kaydeder (aralıklı tekrar).', inputSchema: { type: 'object', properties: { en: { type: 'string' }, bildi: { type: 'boolean' } }, required: ['en', 'bildi'] }, execute: ({ en, bildi }) => { const w = S.kel[String(en).toLowerCase()]; const g = G(secili()); g.kt = (g.kt || 0) + 1; if (w) { if (bildi) { w.k++; if (w.k >= ARA.length) w.ok = 1; else w.vade = ekle(secili(), ARA[w.k]) } else { w.k = 0; w.vade = ekle(secili(), 1); w.zor = (w.zor || 0) + 1 } } save(); return { kaydedildi: true, listede: !!w } } },
+  { name: 'sonuc', description: 'Leo ile çalışmada öğrencinin bir soruya verdiği cevabın doğru mu yanlış mı olduğunu kaydeder.', inputSchema: { type: 'object', properties: { dogru: { type: 'boolean' } }, required: ['dogru'] }, execute: ({ dogru }) => { const g = G(secili()); g.leo = g.leo || { m: 0, d: 0, y: 0 }; dogru ? g.leo.d++ : g.leo.y++; save(); return { ok: true } } },
+  { name: 'isaretle', description: 'öğrenci bir bölümü Leo ile bitirdiğinde o bölümü tamamlandı yapar. bolum: kel, ders, soru veya oku.', inputSchema: { type: 'object', properties: { bolum: { type: 'string', enum: ['kel', 'ders', 'soru', 'oku'] } }, required: ['bolum'] }, execute: ({ bolum }) => { const t = secili(); if (!bolumler(t).includes(bolum)) return { ok: false, neden: 'bugün bu bölüm yok' }; G(t).b[bolum] = 1; save(); if (V === 'gun') yerel(); return { ok: true } } }
+];
+const LEO_HAZIR = { ders: 'Bugünün dersini sen yürüt. Sırayla: önce tekrar sırası gelen kelimelerden 6-8 tanesini sorarak ezberlet; sonra konuyu sıfırdan, temel kuraldan başlayarak basit örneklerle anlat ve beni sorgula, ben anladıktan sonra taktiklere geç; sonra günün sorularından 3-4 tanesini benimle çöz; en son okuma metninin ana fikrini bana anlattır. Her adımda cevabımı bekle. Başla.', sorgula: 'Bugünün konusundan beni sorgula: bana bir soru sor, ben anlatayım, sen değerlendir ve düzelt.', kelime: 'Bugünün kelimelerini bana ezberlet: tek tek sor, ben Türkçesini söyleyeyim; bilemediklerimi sonra yeniden sor.', anlat: 'Şu an açık olan bölümü bana sade bir dille anlat ve anladığımı kontrol etmek için bir soru sor.' };
+const LEO_ETIKET = { ders: 'Dersi başlat', sorgula: 'Beni sorgula', kelime: 'Kelime ezberlet', anlat: 'Bunu anlat' };
+function leoAc() { if (!LEO.ac) { leoYukle(); LEO.ac = true } leoCiz(); const i = $('leoGir'); if (i && !matchMedia('(pointer:coarse)').matches) i.focus() }
+function leoKapat() { LEO.ac = false; try { LEO.tts && LEO.tts.stop() } catch (e) {} leoCiz() }
+function leoCiz() {
+  let k = $('leo'); if (!k) { k = document.createElement('div'); k.id = 'leo'; document.body.appendChild(k) }
+  let f = $('leoFab'); if (!f) { f = document.createElement('button'); f.id = 'leoFab'; f.textContent = '🎓 Leo'; f.setAttribute('aria-label', 'Leo ile çalış'); f.onclick = leoAc; document.body.appendChild(f) }
+  f.style.display = LEO.ac ? 'none' : ''; k.style.display = LEO.ac ? 'flex' : 'none'; document.body.style.overflow = LEO.ac ? 'hidden' : '';
+  if (!LEO.ac) return;
+  const x = BY[secili()];
+  if (LEO.smp === null) { k.innerHTML = `<div class="lh"><b>🎓 Leo</b><button class="lx" aria-label="Kapat">✕</button></div><div class="lm"><p>Leo bu sayfada konuşamıyor; Leo yalnız Claude'un içinde çalışıyor. Leo ile ders yapmak istediğinde kampın Claude'daki sürümünü aç.</p><p><a class="btn s" style="display:block;text-align:center;text-decoration:none" href="https://claude.ai/artifact/6Jxw3LxKyUatqHYrJNik83" target="_blank" rel="noopener">Leo ile Claude'da aç</a></p></div>`; k.querySelector('.lx').onclick = leoKapat; return }
+  k.innerHTML = `<div class="lh"><div><b>🎓 Leo</b><div class="mut">Gün ${x.n} · ${esc(x.konu)}</div></div>${LEO.dic ? `<button class="lsm ${LEO.sm ? 'on' : ''}" aria-label="Sesli mod">${LEO.sm ? '⏹ Sesli modu kapat' : '🎙 Sesli mod'}</button>` : ''}${LEO.tts ? `<button class="ls" aria-label="Sesli cevap">${LEO.ses ? '🔊' : '🔇'}</button>` : ''}<button class="lx" aria-label="Kapat">✕</button></div>
+<div class="lm" id="leoM">${LEO.m.length ? '' : `<p class="mut">Ben Leo, öğretmeninim. Dersi ben yürütürüm: anlatırım, sorarım, sen anlatırsın, düzeltirim. Takıldığın her şeyi bana sor. Aşağıdan başla ya da yaz${LEO.dic ? ', mikrofona basıp konuş' : ''}.${LEO.dic ? '' : ' Telefonda klavyedeki mikrofon tuşuyla da konuşabilirsin.'}</p>`}</div>
+<div class="lc">${Object.entries(LEO_ETIKET).map(([a, b]) => `<button data-leo="${a}">${b}</button>`).join('')}</div>
+<div class="li"><textarea id="leoGir" rows="1" placeholder="Leo'ya yaz…"></textarea>${LEO.dic ? '<button class="lmic" aria-label="Konuş">🎙</button>' : ''}<button class="lg" aria-label="Gönder">➤</button></div>`;
+  const M = $('leoM'); LEO.m.forEach(m => leoBalon(m.role, m.goster || m.content)); if (LEO.yaz) leoBalon('assistant', '…', 'leoAkis');
+  k.querySelector('.lx').onclick = leoKapat;
+  const sb = k.querySelector('.ls'); if (sb) sb.onclick = () => { LEO.ses = !LEO.ses; if (!LEO.ses) try { LEO.tts.stop() } catch (e) {} sb.textContent = LEO.ses ? '🔊' : '🔇' };
+  k.querySelectorAll('[data-leo]').forEach(b => b.onclick = () => leoGonder(LEO_HAZIR[b.dataset.leo], LEO_ETIKET[b.dataset.leo]));
+  const gi = $('leoGir'); k.querySelector('.lg').onclick = () => { const v = gi.value.trim(); if (v) { gi.value = ''; leoGonder(v) } };
+  gi.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); k.querySelector('.lg').click() } };
+  const mic = k.querySelector('.lmic'); if (mic) mic.onclick = () => leoMik(mic, gi);
+  const smb = k.querySelector('.lsm'); if (smb) smb.onclick = () => { LEO.sm = !LEO.sm; if (LEO.sm) { LEO.ses = true; smb.classList.add('on'); smb.textContent = '⏹ Sesli modu kapat'; const s2 = k.querySelector('.ls'); if (s2) s2.textContent = '🔊'; if (!LEO.yaz) leoMik(mic, gi) } else { smb.classList.remove('on'); smb.textContent = '🎙 Sesli mod'; leoDokun(false); try { LEO.dic.stop().catch(() => {}) } catch (e) {} try { LEO.tts && LEO.tts.stop() } catch (e) {} leoDurum('') } };
+  if (LEO.sm) leoDurum(LEO.yaz ? 'Leo düşünüyor…' : MIK ? 'Dinliyorum… konuşman bitince kendiliğinden gönderirim' : 'Sıra sende: mikrofona dokun');
+  M.scrollTop = M.scrollHeight;
+}
+function leoDokun(on) {
+  const k = $('leo'); if (!k) return; let o = $('leoTap');
+  if (!on) { if (o) o.remove(); return }
+  if (!o) { o = document.createElement('button'); o.id = 'leoTap'; o.innerHTML = '<span style="font-size:44px">🎙</span><br>Sıra sende<br><small>Konuşmak için ekranın herhangi bir yerine dokun</small>'; o.onclick = () => { leoDokun(false); leoMik(k.querySelector('.lmic'), $('leoGir')) }; k.appendChild(o) }
+  const h = k.querySelector('.lh'); o.style.top = (h ? h.offsetHeight : 70) + 'px';
+}
+function leoDurum(t) { leoDokun(LEO.sm && /^Sıra sende/.test(t)); let e = $('leoDur'); const M = $('leoM'); if (!M) return; if (!e) { e = document.createElement('div'); e.id = 'leoDur'; e.className = 'mut'; e.style.cssText = 'text-align:center;padding:6px 16px'; M.parentNode.insertBefore(e, M.nextSibling) } e.textContent = t; e.style.display = t ? '' : 'none' }
+function leoBalon(r, t, id) { const M = $('leoM'); if (!M) return; const b = document.createElement('div'); b.className = 'lb ' + (r === 'user' ? 'u' : 'a'); if (id) b.id = id; b.textContent = t; M.appendChild(b); M.scrollTop = M.scrollHeight; return b }
+let MIK = false;
+function leoMik(btn, gi) {
+  const d = LEO.dic; if (!d) return;
+  if (MIK) { d.stop().catch(() => {}); return }
+  try { LEO.tts && LEO.tts.stop() } catch (e) {}
+  const bas = gi.value ? gi.value.trim() + ' ' : ''; let son = '', sus = null;
+  const bekle = () => { clearTimeout(sus); if (LEO.sm) sus = setTimeout(() => { if (MIK && gi.value.trim()) d.stop().catch(() => {}) }, 1800) };
+  d.onPartial(({ text }) => { gi.value = bas + son + text; bekle() });
+  d.onFinal(({ text }) => { son += text + ' '; gi.value = bas + son; bekle() });
+  d.onState(({ state }) => { MIK = state === 'listening'; if (btn) btn.classList.toggle('on', MIK); if (LEO.sm) leoDurum(MIK ? 'Dinliyorum… konuşman bitince kendiliğinden gönderirim' : LEO.yaz ? 'Leo düşünüyor…' : 'Sıra sende: mikrofona dokun'); if (state === 'idle' && gi.value.trim() && !LEO.yaz) { const v = gi.value.trim(); gi.value = ''; leoGonder(v) } });
+  if (LEO.sm) leoDurum('Dinliyorum… konuşman bitince kendiliğinden gönderirim');
+  d.start().catch(e => { MIK = false; if (btn) btn.classList.remove('on'); if (LEO.sm) leoDurum('Sıra sende: mikrofona dokun'); if (e && e.code === 'not_granted') { LEO.dic = null; leoCiz() } });
+}
+async function leoGonder(metin, goster) {
+  if (LEO.smp === undefined) { toast('Leo hazırlanıyor, birkaç saniye sonra tekrar dene', '#B45309'); return } if (LEO.yaz || !LEO.smp) return; LEO.yaz = true;
+  try { LEO.tts && LEO.tts.stop() } catch (e) {}
+  const u = { role: 'user', content: metin }; if (goster) u.goster = goster; LEO.m.push(u); leoBalon('user', goster || metin);
+  const b = leoBalon('assistant', '…', 'leoAkis');
+  const g = G(secili()); g.leo = g.leo || { m: 0, d: 0, y: 0 }; g.leo.m++; save();
+  const bag = await leoBaglam();
+  const gec = LEO.m.slice(-24).map(m => ({ role: m.role, content: m.content })); while (gec.length && gec[0].role !== 'user') gec.shift();
+  gec[0] = { role: 'user', content: LEO_KIM + '\n\n=== BUGÜNÜN MALZEMESİ ===\n' + bag + '\n=== BİLAL ===\n' + gec[0].content };
+  LEO.ctl = new AbortController(); let cev = '';
+  try {
+    const r = await LEO.smp(gec, { tools: LEO_ARAC, modelTier: 'default', cache: false, signal: LEO.ctl.signal, onText: ({ text }) => { cev = text; const e = $('leoAkis'); if (e) { e.textContent = text; const M = $('leoM'); M.scrollTop = M.scrollHeight } } });
+    cev = (r && r.text) || cev || '…';
+  } catch (e) { cev = e && e.code === 'not_granted' ? 'Leo ile konuşmaya izin verilmedi. İzin verirsen tekrar dene.' : e && e.code === 'rate_limited' ? 'Biraz yoğunluk var. Bir dakika sonra tekrar yaz.' : (e && e.text) || 'Bağlantı koptu. Tekrar yaz.'; if (e && e.code === 'not_granted') LEO.smp = null }
+  LEO.yaz = false; const e2 = $('leoAkis'); if (e2) { e2.textContent = cev; e2.removeAttribute('id') }
+  LEO.m.push({ role: 'assistant', content: cev }); leoKaydet();
+  const tekrarDinle = () => { if (LEO.sm && LEO.ac && LEO.dic && !MIK) { const k = $('leo'); leoMik(k && k.querySelector('.lmic'), $('leoGir')) } };
+  if (LEO.ses && LEO.tts && LEO.ac) { if (LEO.sm) leoDurum('Leo konuşuyor…'); LEO.tts.speak(cev.replace(/[*#_`>]/g, '').slice(0, 2000)).then(tekrarDinle, tekrarDinle) } else tekrarDinle();
+}
+
+/* ---------- olaylar ---------- */
+document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('sec')) { if (d.open) ACIK[d.dataset.k] = 1; else delete ACIK[d.dataset.k] } }, true);
+document.addEventListener('change', e => { const el = e.target; if (el.dataset.ok != null) { const g = G(T); g.ok = g.ok || []; g.ok[+el.dataset.ok] = el.checked ? 1 : 0; save() } });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-deste],[data-deste-u],[data-pr-bas],[data-pr],[data-v],[data-gun],[data-nav],[data-bit],[data-cev],[data-goster],[data-oz],[data-kel],[data-act],[data-w],[data-den],[data-dc]');
+  if (!el || el.disabled) { $('pop').style.display = 'none'; return }
+  const d = el.dataset;
+  if (d.w != null) { const m = el.closest('[data-m]'), o = P.okuma.filter(x => x.tur === 'yeni')[+m.dataset.m], w = o.kelimeler[+d.w]; const pp = $('pop'); pp.textContent = w[0] + ' = ' + w[1]; pp.style.display = 'block'; clearTimeout(pp.k); pp.k = setTimeout(() => pp.style.display = 'none', 3000); return }
+  $('pop').style.display = 'none';
+  if (d.v) { V = d.v; YC = {}; scrollTo(0, 0); return ciz() }
+  if (d.gun) { T = d.gun; V = 'gun'; ACIK = {}; PR = null; KI = 0; KA = false; scrollTo(0, 0); return ciz() }
+  if (d.nav) { const i = BY[T].n - 1 + (+d.nav); if (IDX[i]) { T = IDX[i].t; ACIK = {}; PR = null; KI = 0; KA = false; ciz() } return }
+  if (d.bit) return bitir(d.bit);
+  if (d.den) { DN = { bank: d.den, bol: d.bol, ek: !!d.ekden }; V = 'den'; scrollTo(0, 0); return ciz() }
+  if (d.dc) { const [no, L] = d.dc.split(':'), r = S.den[DN.bank]; r.c[no] = L; save(); el.parentNode.querySelectorAll('.opt').forEach(b => b.style.cssText = ''); el.style.cssText = 'border-color:#38BDF8;background:#0c2a3d'; return }
+  if (d.cev || d.goster || d.oz) {
+    const [yer, i, v] = (d.cev || d.goster || d.oz).split(':'), n = +i;
+    if (yer === 's') {
+      const g = G(T), q = P.sorular[n]; g.c = g.c || {}; g.cv = g.cv || {};
+      if (d.goster) g.c[n] = 2; else if (d.oz) g.c[n] = +v; else { g.c[n] = v === q.cevap ? 1 : 0; g.cv[n] = v }
+      const k = q.b + ':' + q.no; if (g.c[n] === 0) S.yan[k] = { q, t: T, d: 0 };
+      save(); const box = $('qs' + n); if (box) box.outerHTML = soruHtml(q, n, q.tip === 'yazili' ? g.c[n] : g.cv[n], 's'); else yerel();
+      const qs = P.sorular, c = g.c; if (qs.every((q2, j) => c[j] != null && c[j] !== 2) && !g.b.soru) { const sm = document.querySelector('[data-k="soru"] .in'); if (sm && !sm.querySelector('[data-bit]')) sm.insertAdjacentHTML('beforeend', '<button class="btn g" data-bit="soru">Soruları bitirdim</button>') }
+      return;
+    }
+    if (yer === 't') {
+      const g = G(T), q = P.temel.alistirma[n]; g.tc = g.tc || {}; g.tcv = g.tcv || {};
+      g.tc[n] = v === q.cevap ? 1 : 0; g.tcv[n] = v; if (g.tc[n] === 0) S.yan[q.b + ':' + q.no] = { q, t: T, d: 0 };
+      save(); const box = $('qt' + n); if (box) box.outerHTML = soruHtml(q, n, g.tcv[n], 't'); else yerel(); return;
+    }
+    if (yer === 'e') {
+      const g = G(T), q = P.ek[n]; g.ec = g.ec || {}; g.ecv = g.ecv || {};
+      if (d.goster) g.ec[n] = 2; else if (d.oz) g.ec[n] = +v; else { g.ec[n] = v === q.cevap ? 1 : 0; g.ecv[n] = v }
+      const k = q.b + ':' + q.no; if (g.ec[n] === 0) S.yan[k] = { q, t: T, d: 0 };
+      save(); const box = $('qe' + n); if (box) box.outerHTML = soruHtml(q, n, q.tip === 'yazili' ? g.ec[n] : g.ecv[n], 'e'); else yerel(); return;
+    }
+    if (yer === 'y') {
+      const [k, y] = Object.entries(S.yan)[n]; const q = y.q; let dog;
+      if (d.goster) { YC[k] = 2; return vYan() } dog = d.oz ? v === '1' : v === q.cevap; YC[k] = d.cev ? v : (dog ? 1 : 0);
+      if (dog) { y.d = (y.d || 0) + 1; if (y.d >= 2) { toast('Bu yanlış öğrenildi, listeden çıktı 🎯'); delete S.yan[k]; save(); YC = {}; return vYan() } } else y.d = 0;
+      save(); const box = $('qy' + n); if (box) box.outerHTML = soruHtml(q, n, YC[k], 'y').replace('class="q"', 'class="q" style="margin:10px 16px"'); return;
+    }
+  }
+  if (d.deste) { denPak(d.deste).then(l => { if (d.deste === 'fiil') { DS = null; PR = { l: l.slice().sort(() => Math.random() - .5), i: 0, ac: false, y: false } } else DS = { ad: 'Senior Words', l }; ACIK.kel = 1; yerel() }); return }
+  if (d.desteU != null) { const u = DS.l[+d.desteU]; PR = { l: u.w.slice().sort(() => Math.random() - .5), i: 0, ac: false, y: false }; DS = null; return yerel() }
+  if (d.prBas) { let l = Object.values(S.kel); if (d.prBas === 'bugun') l = l.filter(w => w.ilk === T); if (d.prBas === 'zor') l = l.filter(w => w.zor); l = l.slice().sort(() => Math.random() - .5); PR = { l, i: 0, ac: false, y: PR ? PR.y : false }; ACIK.kel = 1; return yerel() }
+  if (d.pr != null) { const w = PR.l[PR.i]; G(T).kt = (G(T).kt || 0) + 1; if (+d.pr) { if (w.zor) w.zor = Math.max(0, w.zor - 1) } else { w.zor = (w.zor || 0) + 1; PR.l.push(w); if (w.k > 0) { w.k = 0; w.vade = ekle(T, 1) } } save(); PR.i++; PR.ac = false; if (PR.i >= PR.l.length) { PR = null; toast('Tekrar bitti 👏') } return yerel() }
+  if (d.kel != null) { const L = kelBugun(T), w = L[KI]; if (w) { if (+d.kel) { w.k++; if (w.k >= ARA.length) w.ok = 1; else w.vade = ekle(T, ARA[w.k]) } else { w.k = 0; w.vade = ekle(T, 1) } G(T).kt = (G(T).kt || 0) + 1; save() } KA = false; KI = 0; return yerel() }
+  const a = d.act;
+  if (a === 'leo') { leoAc(); if (!LEO.m.length) leoGonder(LEO_HAZIR.ders, LEO_ETIKET.ders); return }
+  if (a === 'kelac') { KA = true; return yerel() }
+  if (a === 'prac') { PR.ac = true; return yerel() }
+  if (a === 'pryon') { PR.y = !PR.y; PR.ac = false; return yerel() }
+  if (a === 'prbit') { PR = null; return yerel() }
+  if (a === 'basvurdum') { S.basvuru = bugun(); save(); return ciz() }
+  if (a === 'denBitir') { denPak(DN.bank).then(dd => { const r = S.den[DN.bank]; r.D = dd.sorular.filter(q => r.c[q.no] === q.cevap).length; if (r.c && Object.keys(r.c).length >= 40 || confirmEt()) { r.bitti = bugun(); dd.sorular.forEach(q => { if (r.c[q.no] && r.c[q.no] !== q.cevap) S.yan[q.b + ':' + q.no] = { q, t: T, d: 0 } }); const g = G(T); if (DN.ek) g.ekden = { bank: DN.bank, dogru: r.D, puan: r.D * 1.25 }; else { g.den = { bank: DN.bank, dogru: r.D, puan: r.D * 1.25 }; g.b.den = 1 } save(); scrollTo(0, 0); ciz() } }); return }
+  if (a === 'denYarim') { const g = G(T); g.b.den = 1; save(); toast('Bugünkü kısım tamam ✓ Yarın devam.'); V = 'gun'; return ciz() }
+  if (a === 'yedekKopya') { const k = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); navigator.clipboard.writeText(k).then(() => toast('Yedek kodu kopyalandı'), () => { const t = $('yedekGir'); if (t) { t.value = k; t.select() } toast('Kopyalanamadı; kod kutuda, elle kopyala', '#B45309') }); return }
+  if (a === 'yedekYukle') { try { const o = JSON.parse(decodeURIComponent(escape(atob(($('yedekGir').value || '').trim())))); if (!o || typeof o !== 'object' || !o.gun) throw 0; S = o; norm(); save(); toast('Yedek yüklendi'); ciz() } catch (e) { toast('Bu yedek kodu okunamadı', '#B45309') } return }
+  if (a === 'sifirla') { if (!el.dataset.emin) { el.dataset.emin = 1; el.textContent = 'Emin misin? Tekrar dokun, her şey silinir'; return } S = {}; norm(); save(); toast('Sıfırlandı'); return ciz() }
+});
+function confirmEt() { toast('En az 40 soruyu cevapla, sonra bitir', '#B45309'); return false }
+window.__S = () => S;
+__TASI.finally(ciz);
+}
+</script>
+</body>
+</html>
