@@ -99,6 +99,7 @@ table.t{width:calc(100% - 32px);margin:8px 16px;border-collapse:collapse;font-si
   var m = /[#&]k=([A-Za-z0-9_-]{43})/.exec(location.hash || '');
   if (m) { try { localStorage.setItem('yokdil-anahtar', m[1]) } catch (e) {} window.__ANAHTAR = m[1]; try { history.replaceState(null, '', location.pathname + location.search) } catch (e) {} }
   else { try { window.__ANAHTAR = localStorage.getItem('yokdil-anahtar') } catch (e) {} }
+  addEventListener('hashchange', function(){ if (/[#&]k=/.test(location.hash)) location.reload() });
   if (!window.__ANAHTAR) { window.__KILIT = 1; document.addEventListener('DOMContentLoaded', function(){ document.body.innerHTML = '<div style="max-width:520px;margin:20vh auto;padding:24px;text-align:center"><div style="font-size:48px">🔒</div><h2>YÖKDİL Kampı</h2><p style="color:#94A3B8">Bu sayfa kilitli. Sana verilen tam bağlantıyla bir kez aç; bu cihaz sonra hatırlar.</p></div>' }) }
 })();
 </script>
@@ -223,7 +224,7 @@ async function vGun() {
 }
 function icerik() {
   const p = P, g = G(T), bl = bolumler(T); let h = '';
-  h += `<button class="btn g" style="margin:10px 16px 0;width:calc(100% - 32px)" data-act="leo">🎓 Leo ile dersi başlat<small style="display:block;font-weight:400;font-size:13px;opacity:.9">Leo anlatır, sorar, sen anlatırsın, düzeltir. Sesli de konuşabilirsin.</small></button>`;
+  h += `<button class="btn g" style="margin:10px 16px 0;width:calc(100% - 32px)" data-act="leo">🎓 Leo ile dersi başlat<small style="display:block;font-weight:400;font-size:13px;opacity:.9">Leo, Claude'daki kampta çalışır; dokununca oraya geçersin.</small></button>`;
   h += `<div class="ders" style="margin:8px 16px"><p><b>📌 Bugün:</b> ${esc(p.gorev)}</p>${p.not ? `<p class="mut">💡 ${esc(p.not)}</p>` : ''}</div>`;
   if (!Object.keys(ACIK).length) { const nx = bl.find(k => !g.b[k]); if (nx) ACIK[nx] = 1 }
   if (p.deneme) {
